@@ -1,0 +1,70 @@
+{
+  "id": 4997,
+  "tags": [
+    "C/C++"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KLTH005",
+  "title": "Tần suất xuất hiện của các chữ số từ 0 đến 9",
+  "description": "<p>Cho hai số nguyên a, b. Viết tất cả các số nằm giữa a và b tính cả 2 số này. Tính xem mỗi chữ số 0, 1, ..., 9 mỗi số xuất hiện bao nhiêu lần.</p><p>Ví dụ, nếu a=1024 và b=1032, dãy sẽ là1024 1025 1026 1027 1028 1029 1030 1031 1032 và có 10 số 0,10 số 1,7 số 2, ...</p>",
+  "input_description": "<p>Dòng đầu tiên nhập vào số lượng bộ test T (0&lt;T&lt;1001)</p><p>Các dòng tiếp theo với mỗi bộ test nhập vào hai số nguyên a, b với 0&lt;a,b&lt;100000000.</p>",
+  "output_description": "<p>Với mỗi bộ test, in ra một dòng10 số nguyên là số chữ số 0, 1, ..., 9 tương ứng.<br /></p>",
+  "samples": [
+    {
+      "input": "10\n1 10 \n44 497 \n346 542 \n1199 1748 \n1496 1403 \n1004 503 \n1714 190 \n1317 854 \n1976 494 \n1001 1960",
+      "output": "1 2 1 1 1 1 1 1 1 1 \n85 185 185 185 190 96 96 96 95 93 \n40 40 40 93 136 82 40 40 40 40 \n115 666 215 215 214 205 205 154 105 106 \n16 113 19 20 114 20 20 19 19 16 \n107 105 100 101 101 197 200 200 200 200 \n413 1133 503 503 503 502 502 417 402 412 \n196 512 186 104 87 93 97 97 142 196 \n398 1375 398 398 405 499 499 495 488 471 \n294 1256 296 296 296 296 287 286 286 247"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:42.675718+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 182,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "1": 1,
+    "4": 1,
+    "8": 150,
+    "-1": 17,
+    "-2": 9
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

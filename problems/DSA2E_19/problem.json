@@ -1,0 +1,66 @@
+{
+  "id": 6541,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_19",
+  "title": "MÔ PHỎNG STACK (PUSH VÀ POP)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng Stack đơn giản (push, pop). Nhận dãy lệnh push(số) và pop(). Cho biết kết quả sau cùng trên đỉnh stack và các số được pop ra. Stack tuân thủ LIFO (Last-In,First-Out).</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumOperations (1 &lt;= &lt;= 100). NumOperations dòng tiếp theo, mỗi dòng là một lệnh: push x (0 &lt;= x &lt;= 100), pop.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case): Dòng đầu tiên in &quot;Popped: &quot;, theo sau là các số đã pop (thứ tự pop, cách nhau dấu cách). Nếu không pop, in &quot;Popped: &quot; và dòng trống. Dòng thứ hai in &quot;Final Stack: &quot;, theo sau là các số còn lại trong stack (đáy lên đỉnh, cách nhau dấu cách). Nếu rỗng, in &quot;Final Stack:&quot; và dòng trống. Nếu pop khi stack rỗng, bỏ qua lệnh.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\npush 10\npush 20\npop\npush 30\npop",
+      "output": "Popped: 20 30\nFinal Stack: 10"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:38:40.387949+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 16,
+  "accepted_number": 1,
+  "statistic_info": {
+    "0": 1,
+    "8": 15
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

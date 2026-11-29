@@ -1,0 +1,66 @@
+{
+  "id": 6514,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_16",
+  "title": "LỊCH SỬ GIAO DỊCH NGÂN HÀNG",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Mô phỏng việc quản lý lịch sử giao dịch cho một tài khoản ngân hàng sử dụng cấu trúc dữ liệu danh sách liên kết đơn (DSLK). Mỗi giao dịch sẽ là một nút trong DSLK. Mỗi giao dịch cần lưu trữ các thông tin: Ngày (số nguyên), Số tiền (số nguyên), Loại giao dịch (chuỗi). Danh sách liên kết đơn của các giao dịch cho một tài khoản phải được duy trì sao cho giao dịch mới nhất luôn nằm ở đầu danh sách. Khi một giao dịch mới xảy ra, nó sẽ được thêm vào đầu DSLK (prepend). Chương trình sẽ nhận vào một chuỗi các thao tác thêm giao dịch và sau đó in ra toàn bộ lịch sử giao dịch của tài khoản theo thứ tự từ giao dịch mới nhất đến cũ nhất.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case):</span></p><ul><li><p>Dòng đầu tiên chứa một số nguyên không âm NumTransactions, là tổng số giao dịch cần thêm vào lịch sử (0 &lt;= NumTransactions &lt;= 100).</p></li><li><p>NumTransactions dòng tiếp theo, mỗi dòng mô tả một giao dịch cần thêm, có định dạng: Date Amount Type. Date: Số nguyên dương (1 &lt;= Date &lt;= 1000). Amount: Số nguyên nằm trong khoảng [-10000, 10000]. Type: Chuỗi không chứa dấu cách, độ dài không quá 20 ký tự. Các giao dịch được cung cấp theo thứ tự thời gian tăng dần của Date.</p></li></ul>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau khi đã thêm tất cả các giao dịch, in ra toàn bộ lịch sử giao dịch của tài khoản. Mỗi giao dịch được in trên một dòng riêng, có định dạng: [Date] [Amount] [Type]. Các giao dịch phải được in theo thứ tự từ giao dịch mới nhất (ở đầu DSLK) đến giao dịch cũ nhất (ở cuối DSLK).</span></p>",
+  "samples": [
+    {
+      "input": "1\n3\n101 1000 Deposit\n102 -200 Withdrawal\n103 500 Transfer",
+      "output": "103 500 Transfer\n102 -200 Withdrawal\n101 1000 Deposit"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-12T18:49:46.425172+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 9,
+  "accepted_number": 7,
+  "statistic_info": {
+    "0": 7,
+    "-1": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

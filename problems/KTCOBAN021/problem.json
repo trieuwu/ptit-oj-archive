@@ -1,0 +1,70 @@
+{
+  "id": 4940,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN021",
+  "title": "Số có hai chữ số A và B",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương N và hai chữ số A và B (với 0&lt;N≤$10^{16}$,0≤A, B≤9 và A+B&gt;0). Hãy tìm số nhỏ nhất thoả mãn điều kiện:</p><p style=\"margin-left: 0.5in; text-align: justify;\">1)Lớn hơn hoặc bằng N</p><p style=\"margin-left: 0.5in; text-align: justify;\">2)Chỉ gồm các chữ số A và B với tổng số chữ số A bằng tổng số chữ số B</p><p>Ví dụ:N=4500, A=4 và B=7 thì số cần tìm là 4747 (có 2 chữ số 4 và 2 chữ số 7,4747&gt;4500).</p>",
+  "input_description": "<p><span style=\"color: rgb(51, 51, 51);\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</span></p><p>- Với mỗi testcase, mỗi dòng chứa số nguyên dương N và 2 chữ số A và B, trong đó 0&lt;N≤$10^{16}$.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n4500 4 7\n100 1 2\n",
+      "output": "4747\n1122\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:50:11.074362+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 710,
+  "accepted_number": 197,
+  "statistic_info": {
+    "0": 197,
+    "1": 63,
+    "4": 30,
+    "8": 77,
+    "-1": 280,
+    "-2": 63
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

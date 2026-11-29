@@ -1,0 +1,66 @@
+{
+  "id": 6625,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_16",
+  "title": "SUDOKU",
+  "description": "<p>Cài đặt một giải thuật để giải một ô Sudoku đơn giản. Ô Sudoku được cho là có kích thước 9x9, một số ô được điền sẵn các số từ 1 đến 9, các ô còn lại là trống (được biểu diễn bằng số 0). Nhiệm vụ của bạn là điền các số còn thiếu vào các ô trống sao cho thỏa mãn các quy tắc của Sudoku:</p><p>*Mỗi hàng phải chứa các số từ 1 đến 9, không lặp lại.</p><p>*Mỗi cột phải chứa các số từ 1 đến 9, không lặp lại.</p><p>*Mỗi khối 3x3 (trong tổng số 9 khối) phải chứa các số từ 1 đến 9, không lặp lại.</p>",
+  "input_description": "<p>Dòng đầu tiên: Chứa 9 dòng, mỗi dòng là một chuỗi 9 chữ số (từ 0 đến 9), biểu diễn một hàng của ô Sudoku. Số 0 biểu thị ô trống.<br /></p>",
+  "output_description": "<p>Nếu Sudoku có thể giải được, in ra 9 dòng, mỗi dòng là một chuỗi 9 chữ số, biểu diễn ô Sudoku đã giải.</p><p>Nếu Sudoku không có lời giải, in ra -1.</p>",
+  "samples": [
+    {
+      "input": "530070000\n600195000\n098000060\n800060003\n400803001\n700020006\n060000280\n000419005\n000080079",
+      "output": "534678912\n672195348\n198342567\n859761423\n426853791\n713924856\n961537284\n287419635\n345286179"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:31:23.739400+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 22,
+  "accepted_number": 15,
+  "statistic_info": {
+    "0": 15,
+    "8": 7
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

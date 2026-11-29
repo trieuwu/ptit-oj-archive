@@ -1,0 +1,66 @@
+{
+  "id": 6649,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5E_4",
+  "title": "Đổi tiền Tham lam",
+  "description": "<p>Cho một hệ thống tiền tệ với các mệnh giá là {1, 5, 10, 25}. Khi cần đổi một số tiền có tổng giá trị là S, chúng ta áp dụng một chiến lược &quot;tham lam&quot;: ở mỗi bước, luôn chọn đồng tiền có mệnh giá lớn nhất mà không vượt quá số tiền còn lại cần đổi. Bài toán đặt ra là, với một tổng số tiền S cho trước, hãy tính xem chiến lược tham lam này sẽ sử dụng tổng cộng bao nhiêu đồng tiền để đổi lấy số tiền S.<br /></p>",
+  "input_description": "<p>Chương trình sẽ đọc một số nguyên duy nhất S.<br /></p>",
+  "output_description": "<p>In ra trên một dòng duy nhất tổng số đồng tiền được sử dụng bởi chiến lược tham lam để đổi lấy số tiền S.</p><p>Nếu S là số âm, in ra -1. (Với các mệnh giá{1, 5, 10, 25}, mọi S &gt;= 0 đều có thể đổi được bằng chiến lược tham lam).</p>",
+  "samples": [
+    {
+      "input": "67",
+      "output": "6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:19:14.364248+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 6,
+  "accepted_number": 5,
+  "statistic_info": {
+    "0": 5,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,65 @@
+{
+  "id": 6611,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_16",
+  "title": "Chọn đường ít trạm xe buýt nhất",
+  "description": "<p>Trong một hệ thống giao thông công cộng giả định, các trạm xe buýt được kết nối với nhau bởi các tuyến xe buýt trực tiếp. Khi bạn muốn đi từ một trạm xuất phát (nhà) đến một trạm đích (trường), bạn có thể phải chuyển nhiều tuyến xe buýt và dừng lại ở nhiều trạm trung gian. Mỗi lần bạn di chuyển từ một trạm này sang một trạm khác trên cùng một tuyến xe buýt hoặc khi chuyển tuyến, đó được coi là một &quot;trạm dừng&quot; (tương đương với một &quot;hop&quot; trong mạng máy tính). Bài toán đặt ra là tìm cách đi từ trạm xuất phát đến trạm đích sao cho tổng số &quot;trạm dừng&quot; là ít nhất.</p><p>Chúng ta có thể mô hình hóa hệ thống này bằng một đồ thị vô hướng, trong đó mỗi trạm xe buýt là một đỉnh, và mỗi kết nối trực tiếp giữa hai trạm (bởi một tuyến xe buýt) là một cạnh. Vì số lượng trạm dừng là như nhau trên mọi kết nối trực tiếp (mỗi cạnh có &quot;trọng số&quot; bằng 1), bài toán trở thành tìm đường đi ngắn nhất trong đồ thị không trọng số, tính bằng số lượng cạnh.</p><p>Với thông tin về cấu trúc mạng lưới xe buýt (các kết nối giữa các trạm) và một danh sách các yêu cầu đi lại (từ trạm này đến trạm kia), hãy xác định số trạm dừng tối thiểu cho mỗi yêu cầu.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là `t`, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (`t` sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng đầu tiên: Chứa hai số, `N` và `M`, cách nhau bởi dấu cách.</p><p>-`N` là tổng số trạm xe buýt trong hệ thống. Số này sẽ từ 1 đến 100. Các trạm sẽ được đánh số lần lượt là 0, 1, 2, ..., đến N-1.</p><p>-`M` là tổng số kết nối trực tiếp giữa các trạm (tức là số tuyến xe buýt trực tiếp giữa hai trạm). Số này sẽ từ 0 đến N*(N-1)/2.</p><p>- `M` dòng tiếp theo: Mỗi dòng chứa hai số `u` và `v`, cách nhau bởi dấu cách, biểu thị có một kết nối trực tiếp giữa trạm `u` và trạm `v`. Kết nối là hai chiều (vô hướng).</p><p>- Dòng tiếp theo: Chứa một số, gọi là `Q`, chobiết có bao nhiêu yêu cầu đi lại bạn cần trả lời cho bộ dữ liệu này. (`Q` sẽ từ 1 đến 100).</p><p>- `Q` dòng tiếp theo: Mỗi dòng chứa hai số, `xuat_phat` và `dich`, cách nhau bởi dấu cách. Đây là ID của trạm xuất phát và trạm đích cho một hành trình. `xuat_phat` và `dich` sẽ luôn nằm trong khoảng từ 0 đến N-1. `xuat_phat` có thể trùng với `dich`.</p>",
+  "output_description": "<p>Với mỗi yêu cầu đi lại (`xuat_phat`, `dich`), in ra trên một dòng riêng số lượng trạm dừng tối thiểu cần thiết để đi từ `xuat_phat` đến `dich`. Nếu không có đường đi nào giữa hai trạm này, in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n6 4\n0 1\n0 2\n1 3\n2 3\n2\n0 3\n0 4",
+      "output": "2\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T17:17:34.424971+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

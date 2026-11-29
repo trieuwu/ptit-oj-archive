@@ -1,0 +1,71 @@
+{
+  "id": 4908,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTFIBO004",
+  "title": "Biểu diễn số N dưới dạng tổng của 2 số Fibonacci",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương $N$ ($1≤N≤10^6$). Hãy tìm cặp số Fibonacci có tổng bằng $N$. Nếu có nhiều hơn một cặp thì chỉ hiển thị cặp đầu tiên (cặp có chứa số Fibonacci nhỏ nhất khác 0). Nếu không tìm được cặp số như vậy thìhiển thị kết quả là -1.</p><p style=\"text-align: justify;\">Ví dụ: $N=13$, các cặp số Fibonacci có tổng là 13 bao gồm: (0, 13) và (5, 8). Kết quả là (5, 8).</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test $t$ (0&lt;t&lt;$10^3$).</p><p>- Với mỗi test, nhập vào số nguyên dương $N$.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một test cho biết kết quả tìm được. Mỗi số viết cách nhau bởi 1 dấu cách.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n13\n17\n",
+      "output": "0 13\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:37:21.194916+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 791,
+  "accepted_number": 356,
+  "statistic_info": {
+    "0": 356,
+    "1": 5,
+    "3": 2,
+    "4": 7,
+    "8": 227,
+    "-1": 116,
+    "-2": 78
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

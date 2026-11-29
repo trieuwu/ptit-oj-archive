@@ -1,0 +1,67 @@
+{
+  "id": 6568,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4H_4",
+  "title": "BÀI TOÁN CÁI TÚI 0/1 (ĐỆ QUY CÓ NHỚ)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Giải bài toán Cái túi (0/1 Knapsack) bằng hàm đệ quy kết hợp kỹ thuật có nhớ (memoization). Cho túi sức chứa W, N vật phẩm (wi, vi). Tìm tổng giá trị lớn nhất của tập con vật phẩm có tổng trọng lượng &lt;= W. Hàm đệ quy Solve (index, remaining_weight): max giá trị sử dụng vật phẩm từ index đến N-1 với remaining_weight. Các lựa chọn: không chọn vật phẩm index, hoặc chọn (nếu wi &lt;= remaining_weight). Sử dụng bảng memo để lưu kết quả các lời gọi đệ quy.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa hai số nguyên dương, cách nhau bởi dấu cách: N (số lượng vật phẩm, 1 &lt;= N &lt;=100) và W (sức chứa tối đa của túi, 1 &lt;= W &lt;= 100). N dòng tiếp theo, mỗi dòng chứa hai số nguyên dương, cách nhau bởi dấu cách: wi (trọng lượng vật phẩm i) và vi (giá trị vật phẩm i). 1 &lt;= wi, vi &lt;= 100.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên là tổng giá trị lớn nhất có thể bỏ vào túi.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 50\n10 60\n20 100\n30 120",
+      "output": "220"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:35:33.094525+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 10,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "8": 1,
+    "-1": 6
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

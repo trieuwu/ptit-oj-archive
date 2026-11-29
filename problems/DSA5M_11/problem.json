@@ -1,0 +1,67 @@
+{
+  "id": 6630,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_11",
+  "title": "Cài đặt bài toán tìm độ dài dãy con tăng dài nhất (Longest Increasing Subsequence - LIS) của một mảng.",
+  "description": "<p>Cho một mảng các số nguyên. Nhiệm vụ của bạn là tìm độ dài của dãy con tăng dài nhất (LIS) của mảng này. Một dãy con được gọi là tăng nếu các phần tử của nó tăng dần. Độ dài của dãy con là số lượng phần tử trong dãy con đó.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên`t`, cho biết số lượng bộ test case. (t &lt;= 100)</p><p>Sau đó, đối với mỗi test case:</p><p>- Dòng đầu tiên chứa một số nguyên `n` (1&lt;= n &lt;= 1000) là số lượng phần tử trong mảng.</p><p>- Dòng thứ hai chứa `n` số nguyên, mỗi số cách nhau bởi một dấu cách, đại diện cho các phần tử của mảng.</p>",
+  "output_description": "<p>Với mỗi test case, in ra độ dài của dãy con tăng dài nhất.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n1 3 2 4 5",
+      "output": "4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:42:03.867352+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 5,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "4": 1,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

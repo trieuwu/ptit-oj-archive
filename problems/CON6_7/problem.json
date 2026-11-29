@@ -1,0 +1,70 @@
+{
+  "id": 5769,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_7",
+  "title": "Sắp xếp dãy con liên tục",
+  "description": "<p>Cho mảng A[] gồm n phần tử. Hãy tìm dãy con liên tục của mảng A[R], .., A[L] sao cho khi sắp xếp lại dãy con ta nhận được một mảng được sắp xếp. Ví dụ với A[] = {10, 12, 20, 30, 25, 40, 32, 31, 35, 50, 60} ta chỉ cần sắp xếp lại dãy con từ A[4],.., A[9]: {30, 25, 40, 32, 31, 35} để có mảng được sắp.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào T bộ test. Mỗi bộ test gồm hai dòng: dòng đầu tiên đưavào n là số phần tử của mảng A[]; dòng tiếp theo là n số A [i] của mảng A []các số</p><p>được viết cách nhau một vài khoảng trống.</p><p>T, n, A[i] thỏa mãn ràng buộc: 1≤ T ≤100; 1≤ n ≤10^6; 0≤ A[i] ≤10^7.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng<br /></p>",
+  "samples": [
+    {
+      "input": "2\n11\n10 12 20 30 25 40 32 31 35 50 60\n9\n0 1 15 25 6 7 30 40 50",
+      "output": "4 9\n3 6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:28:23.630607+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 291,
+  "accepted_number": 220,
+  "statistic_info": {
+    "0": 220,
+    "1": 13,
+    "4": 4,
+    "8": 1,
+    "-1": 41,
+    "-2": 12
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

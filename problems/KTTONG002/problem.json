@@ -1,0 +1,68 @@
+{
+  "id": 4956,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTTONG002",
+  "title": "Tổng dãy số liên tiếp",
+  "description": "<p>Với hai số nguyên dương l và r (1≤l≤r≤$10^9$). Tính tổng tất cả các số trong đoạn từ l đến r.</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). Với mỗi testcase, nhập vào 2 số theo tuần tự số nguyên dương l và r. Hai số cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase ghi giá trị tổng tìm được.</p>",
+  "samples": [
+    {
+      "input": "2\n1 10\n7 9",
+      "output": "55\n24"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:14:29.933534+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 606,
+  "accepted_number": 259,
+  "statistic_info": {
+    "0": 259,
+    "8": 194,
+    "-1": 75,
+    "-2": 78
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

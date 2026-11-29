@@ -1,0 +1,70 @@
+{
+  "id": 1110,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "COBAN103",
+  "title": "ĐẾM GIAI THỪA",
+  "description": "<p>Một ngày nọ, tại lớp học đội tuyển, Natodel và các học sinh khác đang làm bài tập thì bỗng dưng mất điện. Đây là trường hợp vô cùng bất ngờ đối với mọi người trong lớp đội tuyển tin. Để các học sinh của mình không có thời gian để &quot;chém gió&quot;, Ktun đã nghĩ ra một bài tập để các học sinh của mình phải giải ra được, bài tập đó có nội dung như sau:</p><p>&quot;Cho một số nguyên dương N, bài toán đặt ra là phải tìm tất cả các số không âm X thoả mãn X! có số chữ số bằng N.&quot;</p><p>Ban đầu Ktun chỉ cho giới hạn rất nhỏ để thử các học sinh của mình, thế nên rất nhanh chóng Natodel và các bạn đã giải bài tập này bằng cách bấm máy tính cầm tay. Nhưng rồi oái oăm hơn, Ktun nhất quyết không cho học sinh chơi nên đã tăng giới hạn của N lên rất cao, điều đó làm cho cả lớp phải run sợ (do không có máy vi tính bên cạnh). Bạn đang sẵn máy tính, hãy giúp các Natodel giải bài tập này để họ có thời gian &quot;chém gió&quot; với nhau.</p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test t (0&lt;t&lt;$10^3$)</p><p>Ứng với mỗi test nhập số nguyên dương N</p>",
+  "output_description": "<p>Nếu không có số X nào thỏa mãn thì in ra &quot;NO&quot;.</p><p>Nếu có số X thỏa mãn thì in ra nhiều dòng:</p><ul><li>Dòng thứ nhất chứa số S là số lượng     số X.</li></ul><p>S dòng tiếp theo chứa 1 số X ghi theo thứ tự tăng dần. Tương ứng với mỗi test</p>",
+  "samples": [
+    {
+      "input": "2\n45\n5\n",
+      "output": "1 38\n1 8"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2022-09-29T13:40:42.910751+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 950,
+  "accepted_number": 176,
+  "statistic_info": {
+    "0": 176,
+    "1": 9,
+    "4": 7,
+    "8": 518,
+    "-1": 75,
+    "-2": 165
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

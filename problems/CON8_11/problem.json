@@ -1,0 +1,69 @@
+{
+  "id": 5700,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_11",
+  "title": "BIẾN ĐỔI SỐ NGUYÊN TỐ",
+  "description": "<p>Cho cặp số S và T là các số nguyên tố có 4 chữ số (Ví dụ S = 1033, T = 8197 là các số nguyêntố có 4 chữ số). Hãy viết chương trình tìm cách dịch chuyển S thành T thỏa mãn đồng thời nhữngđiều kiện dưới đây:</p><p>a) Mỗi phép dịch chuyển chỉ được phép thay đổi một chữ số của số ở bước trước đó (ví dụnếu S=1033 thì phép dịch chuyển S thành 1733 là hợp lệ);</p><p>b) Số nhận được cũng là một số nguyên tố có 4 chữ số (ví dụ nếu S=1033 thì phép dịchchuyển S thành 1833 là không hợp lệ, và S dịch chuyển thành 1733 là hợp lệ);</p><p>c) Số các bước dịch chuyển là ít nhất.</p><p>Ví dụ số các phép dịch chuyển ít nhất để S = 1033 thành T = 8179 là 6 bao gồm cácphép dịch chuyển như sau:</p><p>8179 &lt;- 8779 &lt;- 3779 &lt;- 3739 &lt;- 3733 &lt;- 1733 &lt;- 1033.</p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng test T (T≤100)</p><p>- Những dòng kế tiếp mỗi dòng đưa vào một test. Mỗi test là một bộ đôi S, T.</p>",
+  "output_description": "<p>-Đưa ra kết quả mỗi test theo từng dòng.</p>",
+  "samples": [
+    {
+      "input": "2\n1033 8179\n1033 8779",
+      "output": "6\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:13:22.757443+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 89,
+  "accepted_number": 57,
+  "statistic_info": {
+    "0": 57,
+    "1": 2,
+    "8": 2,
+    "-1": 8,
+    "-2": 20
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

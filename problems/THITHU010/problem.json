@@ -1,0 +1,68 @@
+{
+  "id": 5647,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "THITHU010",
+  "title": "Đồ thị 02",
+  "description": "<p>Trong bài toán này, cây có gốc là một đồ thị có hướng sao cho có chính xác một nút (gốc) mà tất cả các nút khác là con cháu của nút này, cộng với mỗi nút có chính xác một nút cha, ngoại trừ nút gốc không có nút gốc (nút cha mẹ). Đầu vào đã cho là một đồ thị có hướng bắt đầu dưới dạng cây có gốc với n các nút (với các giá trị riêng biệt từ 1 đến n), với một cạnh có hướng bổ sung được thêm vào. Cạnh được thêm vào có hai đỉnh khác nhau được chọn từ 1đến n, và không phải là cạnh đã tồn tại. Biểu đồ kết quả được đưa ra dưới dạng mảng 2D của edges. Mỗi phần tử của edges là một cặp đại diện cho một cạnh có hướng kết nối các nút  [ui,vi]. Trả về một cạnh có thể bị loại bỏ sao cho đồ thị thu được là một cây có gốc của n các nút . Nếu có nhiều câu trả lời, hãy trả về câu trả lời xuất hiện cuối cùng trong mảng 2D đã cho.<img alt=\"image.png\" src=\"/public/upload/50b8ef7856.png\" width=\"728\" height=\"514\" /><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcaset(t≥1).</p><p style=\"margin-left: 0cm;\">- Với mỗi testcase, nhập n số lượng cạnhđồ thị và sau đó nhập vào số cạnh của đồ thị</p><p style=\"margin-left: 0cm;\">n == edges.length</p><p style=\"margin-left: 0cm;\">3 &lt;= n &lt;= 1000</p><p style=\"margin-left: 0cm;\">edges[i].length == 2</p><p style=\"margin-left: 0cm;\">1 &lt;= ui, vi &lt;= n</p><p>ui !=vi.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase in ra kết quảtìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3\n1 2\n1 3\n2 3\n",
+      "output": "2 3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:00:48.800154+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 164,
+  "accepted_number": 133,
+  "statistic_info": {
+    "0": 133,
+    "4": 3,
+    "-1": 19,
+    "-2": 9
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

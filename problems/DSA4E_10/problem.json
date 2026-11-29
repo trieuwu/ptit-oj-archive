@@ -1,0 +1,65 @@
+{
+  "id": 6578,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_10",
+  "title": "SỐ MŨ CỦA 2 (ĐỆ QUY)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết một hàm đệ quy để kiểm tra xem một số nguyên dương N có phải là lũy thừa của 2 hay không (tức là N có dạng 2^k</span>vớiklà số nguyên không âm).</p><p><span style=\"color: rgb(26, 28, 30);\">Chương trình của bạn sẽ nhận vào một số nguyên dương N và sử dụng hàm đệ quy đã viết để kiểm tra.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa một số nguyên dương N (1 &lt;= N &lt;= 1000).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất &quot;YES&quot; nếu N là lũy thừa của 2, ngược lại in ra &quot;NO&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n8",
+      "output": "YES"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:56:43.341434+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

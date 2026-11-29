@@ -1,0 +1,70 @@
+{
+  "id": 4958,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTUOCSO005",
+  "title": "Phân tích số",
+  "description": "<p>Cho số nguyên dương $n$. Hãy phân tích $n$ ra thừa số nguyên tố. Tức là tìm các số nguyên tố $p_1​, p_2​,…, p_k$​ đôi một phân biệt và các số nguyên dương $α_1​, α_2,…, α_k$​ sao cho:</p><p>$n = p_1^{α_1} \\times p_2^{α_2} \\times ... \\times p_k^{α_k}$</p>",
+  "input_description": "<p>Số lượng testcase $t$ ($t$≥1)</p><p>Với mỗi testcase, nhập vào một số nguyên dương $n$ ($1≤n≤10^{18}$).</p>",
+  "output_description": "<p>Tương ứng với mỗi testcase ghi kết quả như sau:</p><p>- Dòng đầu ghi số nguyên dương $k$ (số các thừa số nguyên tố phân biệt).</p><p>- $k$ dòng sau, dòng thứ $i$ ghi hai số $p_i$​ và $α_i$​ cách nhau một dấu cách, các số $p_i$​ được sắp xếp tăng dần.</p>",
+  "samples": [
+    {
+      "input": "2\n10\n12",
+      "output": "2\n2 1\n5 1\n2\n2 2\n3 1"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:14:29.976472+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 761,
+  "accepted_number": 165,
+  "statistic_info": {
+    "0": 165,
+    "1": 13,
+    "4": 8,
+    "8": 324,
+    "-1": 160,
+    "-2": 91
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

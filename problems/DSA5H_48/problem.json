@@ -1,0 +1,65 @@
+{
+  "id": 6641,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5H_48",
+  "title": "Bài toán nhân chuỗi ma trận tối ưu (Matrix Chain Multiplication)",
+  "description": "<p><span style=\"color: rgb(27, 28, 29);\">Phép nhân ma trận có tính chất kết hợp, nghĩa là thứ tự thực hiện các phép nhân trong một chuỗi không ảnh hưởng đến kết quả cuối cùng. Ví dụ, để tính tích của ba ma trận A, B, và C, ta có thể tính theo hai cách:</span><span style=\"color: rgb(87, 91, 95);\">(A * B) * C</span><span style=\"color: rgb(27, 28, 29);\">hoặc</span><span style=\"color: rgb(87, 91, 95);\">A * (B * C)</span><span style=\"color: rgb(27, 28, 29);\">. Kết quả ma trận cuối cùng là như nhau.</span></p><p><span style=\"color: rgb(27, 28, 29);\">Tuy nhiên, số lượng phép tính nhân vô hướng (phép toán cơ bản) có thể khác nhau rất nhiều tùy thuộc vào cách ta đặt dấu ngoặc. Chi phí để nhân một ma trận kích thước</span><span style=\"color: rgb(87, 91, 95);\">p x q</span><span style=\"color: rgb(27, 28, 29);\">với một ma trận</span><span style=\"color: rgb(87, 91, 95);\">q x r</span><span style=\"color: rgb(27, 28, 29);\">là</span><span style=\"color: rgb(87, 91, 95);\">p * q * r</span><span style=\"color: rgb(27, 28, 29);\">phép nhân vô hướng.Việc tìm ra thứ tự nhân tối ưu có thể làm giảm đáng kể tổng chi phí tính toán.</span></p><p><span style=\"color: rgb(27, 28, 29);\">Đây là một bài toán tối ưu hóa kinh điển có thể được giải quyết bằng quy hoạch động.</span></p><p><b><span style=\"color: rgb(27, 28, 29);\">Yêu cầu</span></b><span style=\"color: rgb(27, 28, 29);\">: Cho một chuỗi</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">ma trận cần nhân, được biểu diễn bằng kích thước của chúng. Nhiệm vụ của bạn không phải là thực hiện phép nhân, mà là tìm ra số phép nhân vô hướng tối thiểu cần thiết để tính tích của toàn bộ chuỗi.</span></p>",
+  "input_description": "<p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa một số nguyên</span><span style=\"color: rgb(87, 91, 95);\">t</span><span style=\"color: rgb(27, 28, 29);\">(1 &lt;=</span><span style=\"color: rgb(87, 91, 95);\">t</span><span style=\"color: rgb(27, 28, 29);\">&lt;= 10)– số lượng bộ dữ liệu.</span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Đối với mỗi bộ dữ liệu:</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa một số nguyên</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">(1 &lt;=</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">&lt;= 100)– số lượng ma trận trong chuỗi.</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(27, 28, 29);\">Dòng thứ hai chứa</span><span style=\"color: rgb(87, 91, 95);\">N + 1</span><span style=\"color: rgb(27, 28, 29);\">số nguyên, tạo thành mảng</span><span style=\"color: rgb(87, 91, 95);\">p</span><span style=\"color: rgb(27, 28, 29);\">. Mảng này biểu diễn kích thước của</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">ma trận. Ma trận thứ</span><span style=\"color: rgb(87, 91, 95);\">i</span><span style=\"color: rgb(27, 28, 29);\">(ký hiệu là</span><span style=\"color: rgb(87, 91, 95);\">Ai</span><span style=\"color: rgb(27, 28, 29);\">, với</span><span style=\"color: rgb(87, 91, 95);\">i</span><span style=\"color: rgb(27, 28, 29);\">từ 1 đến</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">) có kích thước là</span><span style=\"color: rgb(87, 91, 95);\">p[i-1] x p[i]</span><span style=\"color: rgb(27, 28, 29);\">.</span></p>",
+  "output_description": "<p><span style=\"color: rgb(27, 28, 29);\">Với mỗi bộ dữ liệu, in ra trên một dòng duy nhất một số nguyên là tổng số phép nhân vô hướng tối thiểu.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n3\n10 30 5 60",
+      "output": "4500"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:02:58.526618+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 1113,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "COBAN107",
+  "title": "LŨY THỪA MA TRẬN",
+  "description": "<p>Cho ma trận vuông A kích thước N x N. Nhiệm vụ của bạn là hãy tính ma trận X = $A^k$ với K là số nguyên cho trước.</p><p>Đáp số có thể rất lớn, hãy in ra kết quả theo modulo $10^9$ +7.</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">Dòng đầu tiên là số lượng bộ test T(T ≤ 100).</p><p>Mỗi test bắt gồm một số nguyên N và K (1 ≤ N ≤ 10, 1 ≤ K ≤ $10^9$) là kích thước của ma trận và số mũ.</p>",
+  "output_description": "<p>Với mỗi test, in ra kết quả của ma trận X.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n2 5 \n1 1 \n1 0 \n3 1000000000 \n1 2 3 \n4 5 6\n7 8 9\n",
+      "output": "8 5 \n5 3 \n597240088 35500972 473761863 \n781257150 154135232 527013321 965274212 272769492 580264779\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2022-09-29T13:48:47.046813+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 591,
+  "accepted_number": 292,
+  "statistic_info": {
+    "0": 292,
+    "1": 2,
+    "4": 6,
+    "8": 18,
+    "-1": 178,
+    "-2": 95
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

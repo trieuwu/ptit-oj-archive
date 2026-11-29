@@ -1,0 +1,69 @@
+{
+  "id": 4994,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KT_11520221",
+  "title": "Lũy thừa ma trận 2",
+  "description": "<p>Cho ma trận vuông A kích thước N x N. Nhiệm vụ của bạn là hãy tính ma trận X = A^K với K là số nguyên cho trước. Sau đó tính tổng các phần tử trên đường chéo phụ. Đáp số có thể rất lớn, hãy in ra kết quả theo modulo 10^9 +7.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng bộ test T (T ≤ 100).</p><p>Mỗi test bắt gồm một số nguyên N và K (1 ≤ N ≤ 10, 1 ≤ K ≤ 10^9) là kích thước của ma trận và số mũ.</p>",
+  "output_description": "<p>Với mỗi test, in ra kết quả của ma trận X.<br /></p>",
+  "samples": [
+    {
+      "input": "2 \n2 5  \n1 1  \n1 0  \n3 1000000000  \n1 2 3  \n4 5 6 \n\n7 8 9 ",
+      "output": "10 \n593171300 "
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:28:31.223162+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 175,
+  "accepted_number": 130,
+  "statistic_info": {
+    "0": 130,
+    "1": 2,
+    "8": 11,
+    "-1": 23,
+    "-2": 9
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

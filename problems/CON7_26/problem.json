@@ -1,0 +1,71 @@
+{
+  "id": 5814,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_26",
+  "title": "Nhịp chứng khoán",
+  "description": "<p>Bạn là một nhà đầu tư chứng khoán nổi tiếng. Nhiệm vụ hàng ngày của bạn là tính nhịp tăng</p><p>giảm của phiên chứng khoán trong N ngày để có thể bắt kịp thị trường. Nhịp chứng khoán của</p><p>ngày thứ i được định nghĩa là số ngày liên tiếp từ ngày thứ i trở về mà giá chứng khoán bé hơn</p><p>hoặc bằng với giá chứng khoán của ngày i.</p>",
+  "input_description": "<p>- Dòng đầu tiên gồm 1 số nguyên N (1 ≤ N ≤ 105) là số ngày.</p><p>- Dòng tiếp theo gồm N số nguyên A1, A2, ..., AN (1 ≤ Ai ≤ 106) là giá chứng khoán của các ngày.</p>",
+  "output_description": "<p>-In ra N số B1, B2, ..., BN trong đó Bi là nhịp chứng khoán của ngày thứ i.</p>",
+  "samples": [
+    {
+      "input": "7\n100 80 60 70 60 75 85",
+      "output": "1 1 1 2 1 4 6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:37:18.569864+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 814,
+  "accepted_number": 18,
+  "statistic_info": {
+    "0": 18,
+    "1": 5,
+    "2": 1,
+    "4": 16,
+    "8": 2,
+    "-1": 728,
+    "-2": 44
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

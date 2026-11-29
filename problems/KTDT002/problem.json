@@ -1,0 +1,70 @@
+{
+  "id": 4915,
+  "tags": [
+    "ktlt"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDT002",
+  "title": "Biểu diễn giai thừa",
+  "description": "<p><span style=\"color: rgb(39, 50, 57);\">Cho hai số N và M. Tìm số cáchbiểu diễn giai thừa của N thành tổng của hai hay nhiều số liên tiếp. In kết quả modulo M.</span><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Dòng đầu tiên là số lượng bộ test T (T &lt;= 20).</p><p>-Các dòng tiếp theo mỗi một dòng nhập vào 2 số N, M (0&lt;M,N&lt;10^6);</p>",
+  "output_description": "<p><span style=\"color: rgb(51, 51, 51);\">- Vớimỗi test,</span><span style=\"color: rgb(51, 51, 51);\">ghi ra kết quả tìm được.</span><br /></p>",
+  "samples": [
+    {
+      "input": "2\n4 7\n5 7\n",
+      "output": "1\n3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:37:21.362731+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 317,
+  "accepted_number": 41,
+  "statistic_info": {
+    "0": 41,
+    "1": 11,
+    "4": 3,
+    "8": 176,
+    "-1": 77,
+    "-2": 9
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

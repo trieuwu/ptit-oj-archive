@@ -1,0 +1,70 @@
+{
+  "id": 4954,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTBIN2DC",
+  "title": "Chuyển đổi nhị phân sang thập phân",
+  "description": "<p>Cho một số nguyên dương trong hệ nhị phân (hệ cơ số 2). Hãy chuyển đổi số đó sang hệ cơ số 10.<br /></p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test T (0&lt;T&lt;$10^3$).</p><p>- Với mỗi test ứng với mỗi dòng chứa một xâu nhị phân có độ dài không vượt quá 63.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một test ghi kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n101\n111\n1010\n",
+      "output": "5\n7\n10"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:08:36.916485+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 821,
+  "accepted_number": 365,
+  "statistic_info": {
+    "0": 365,
+    "1": 1,
+    "4": 3,
+    "8": 323,
+    "-1": 80,
+    "-2": 49
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

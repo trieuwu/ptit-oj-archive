@@ -1,0 +1,69 @@
+{
+  "id": 4912,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTBT002",
+  "title": "Khoảng cách hoán vị",
+  "description": "<p>Cho A và B là hai hoán vị của dãy số gồm N phần tử với các số từ 1 đến N với 0&lt;N ≤15. Khoảng cách hoán vị giữa hai hoán vị A và B được tính bằng số hoán vị từ A đến B. Hãy viết chương trình tính khoảng cách hoán vị của hai hoán vị đầu vào.<br /></p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). - Với mỗi testcase, nhập số nguyên dương N và 2 hoán vị N phần tử A và B. Mỗi hoán vị trên một dòng và các phần tử cách nhau bởi ít nhất một dấu cách.<br /></p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi khoảngcách tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3\n1 2 3\n2 1 3\n",
+      "output": "2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:37:21.314719+08:00",
+  "last_update_time": null,
+  "time_limit": 60000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 249,
+  "accepted_number": 96,
+  "statistic_info": {
+    "0": 96,
+    "1": 2,
+    "8": 77,
+    "-1": 59,
+    "-2": 15
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

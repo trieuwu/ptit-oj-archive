@@ -1,0 +1,70 @@
+{
+  "id": 5701,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_12",
+  "title": "KHOẢNG CÁCH XÂU KÝ TỰ",
+  "description": "<p>Cho tập n xâu ký tự S và hai xâu s, t€S. Ta giả thiết các xâu ký tự S[i]€S có độ dài bằng nhau.Hãy tìm khoảng cách đường đi ngắn nhất từ s đến t. Biết từ một xâu ký tự bất kỳ ta chỉ đượcphép dịch chuyển đến xâu khác với nó duy nhất 1 ký tự. Ví dụ ta có tập các từ S = { POON,TOON, PLEE, SAME, POIE, PLEA, PLIE, POIN }, s = TOON, t = PLEA ta có độ dài đườngđi ngắn nhất là 7 tương ứng với các phép dịch chuyển :</p><p>TOON -&gt; POON –&gt; POIN –&gt; POIE –&gt;PLIE –&gt; PLEE –&gt; PLEA.</p>",
+  "input_description": "<p>-Dòng đầu tiên đưa vào số lượng test T (T≤100).</p><p>- Mỗi test được tổ chức thành 2 dòng. Dòng thứ nhất ghi lại n là số từ trong S và haitừ s, t. Dòng thứ 2 đưa vào n xâu xâu ký tự của S; các xâu ký tự được viết cáchnhau một vài khoảng trống, có độ dài không vượt quá 10 kí tự.</p>",
+  "output_description": "<p>-Đưa ra kết quả mỗi test theo từng dòng.</p>",
+  "samples": [
+    {
+      "input": "1\n8 TOON PLEA\nPOON TOON PLEE SAME POIE PLEA PLIE POIN",
+      "output": "7"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:13:22.783151+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 773,
+  "accepted_number": 266,
+  "statistic_info": {
+    "0": 266,
+    "1": 10,
+    "4": 3,
+    "8": 5,
+    "-1": 436,
+    "-2": 53
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

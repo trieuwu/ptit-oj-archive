@@ -1,0 +1,65 @@
+{
+  "id": 6547,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_6",
+  "title": "XẾP CHỒNG SÁCH (MINH HỌA STACK)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng việc xếp sách lên chồng và lấy sách ra. Liên hệ với Stack. Xếp sách mới lên trên cùng -&gt; Push. Lấy sách trên cùng ra -&gt; Pop. Minh họa bằng ID sách.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumOperations (1 &lt;= &lt;= 100). NumOperations dòng tiếp theo, mỗi dòng là một lệnh: PUSH &lt;book_id&gt; (1 &lt;= book_id &lt;= 100), POP.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: PUSH &lt;book_id&gt;: In các ID sách trong chồng (đáy lên đỉnh), cách nhau dấu cách, 1 dòng. POP: Nếu chồng không trống, in&quot;Popped: [book_id]&quot;, 1 dòng. Dòng tiếp theo in trạng thái chồng còn lại (đáy lên đỉnh, cách nhau dấu cách, hoặc dòng trống nếu rỗng). Nếu chồng rỗng trước POP, in &quot;Stack is empty&quot;, 1 dòng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\nPUSH 101\nPUSH 102\nPOP\nPUSH 103\nPOP",
+      "output": "101\n101 102\nPopped: 102\n101\nPopped: 103\n101"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:49:49.698839+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

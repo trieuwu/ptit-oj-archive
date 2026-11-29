@@ -1,0 +1,68 @@
+{
+  "id": 6626,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_15",
+  "title": "N-Queens",
+  "description": "<p>Bài toán N-Queens là một bài toán kinh điển trong lĩnh vực trí tuệ nhân tạo và thuật toán. Mục tiêu của bài toán là đặt N quân hậu (queen) lên một bàn cờ kích thước N x N sao cho không có hai quân hậu nào &#039;ăn&#039; nhau. Hai quân hậu được coi là &#039;ăn&#039; nhau nếu chúng cùng nằm trên một hàng, một cột, hoặc một đường chéo.<br /></p>",
+  "input_description": "<p>Chương trình sẽ nhận một số nguyên dương N (1&lt;= N &lt;= 10) là kích thước của bàn cờ.<br /></p>",
+  "output_description": "<p>Chương trình cần in ra một trong hai kết quảsau:</p><p>- Nếu có lời giải, in ra một ma trận N x N biểu diễn vị trí các quân hậu. Mỗi ô trên bàn cờ được biểu diễn bằng một ký tự. Quân hậu được biểu diễn bằng ký tự &#039;Q&#039;, các ô còn lại là dấu chấm &#039;.&#039;</p><p>- Nếu không có lời giải, in ra -1.</p>",
+  "samples": [
+    {
+      "input": "4",
+      "output": ".Q..\n...Q\nQ...\n..Q."
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:33:08.363154+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 35,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "8": 28,
+    "-1": 2,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

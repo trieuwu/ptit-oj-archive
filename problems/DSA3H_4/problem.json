@@ -1,0 +1,66 @@
+{
+  "id": 6661,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA3H_4",
+  "title": "CÂY NHỊ PHÂN CÂN BẰNG - PHÂN LOẠI MẤT CÂN BẰNG AVL",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Cho một cây nhị phân tìm kiếm (BST) và một giá trị x mới được chèn vào.<br />Sau khi chèn x vào BST, kiểm tra xem có nút nào bị mất cân bằng theo chuẩn AVL (chênh lệch chiều cao con trái và con phải &gt; 1) không.<br />Nếu có, tìm nút mất cân bằng đầu tiên (gần nút x nhất khi đi ngược lên gốc).<br />Xác định loại mất cân bằng tại nút đó: LL, LR, RR, hoặc RL.<br />Xuất tên nút mất cân bằng và loại mất cân bằng.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Dòng 1: Số nguyên t (1&lt;= t &lt;= 10) - số lượng bộ test.<br />Mỗi bộ test gồm 3 dòng:</span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(26, 28, 30);\">●</span><span style=\"color: rgb(26, 28, 30);\">Dòng 1 (trong bộ test): Số nguyên n (1 &lt;= n&lt;= 1000) - số lượng nút ban đầu.<br /><br /></span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(26, 28, 30);\">●</span><span style=\"color: rgb(26, 28, 30);\">Dòng 2 (trong bộ test): n số nguyên - giá trị các nút ban đầu (chèn vào một BST rỗng theo thứ tự).<br /><br /></span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(26, 28, 30);\">●</span><span style=\"color: rgb(26, 28, 30);\">Dòng 3 (trong bộ test): Số nguyên x - giá trị nút mới cần chèn (sau khi cây ban đầu đã được xây dựng).</span></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ test, in ra trên một dòng riêng:<br />Nếu cây không mất cân bằng sau khi chèn x: Balanced<br />Nếu cây mất cân bằng: Unbalanced at node y: Type Rotation<br />Trong đó y là giá trị nút mất cân bằng đầu tiên (tổ tiên gần nhất của x với|balance factor| &gt; 1), Type là LL, LR, RR hoặc RL. Luôn kèm theo chuỗi&quot; Rotation&quot; ở cuối.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n4\n10 5 15 2\n1",
+      "output": "Unbalanced at node 5: LL Rotation"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:46:07.772794+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 175,
+  "accepted_number": 0,
+  "statistic_info": {
+    "8": 170,
+    "-2": 5
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

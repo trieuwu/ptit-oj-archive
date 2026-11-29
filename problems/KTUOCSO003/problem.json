@@ -1,0 +1,70 @@
+{
+  "id": 4851,
+  "tags": [
+    "Cơ bản",
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTUOCSO003",
+  "title": "Số hoàn hảo",
+  "description": "<p style=\"text-align: justify;\">Số hoàn hảo (hay còn gọi là số hoàn chỉnh, số hoàn thiện hoặc số hoàn thành) là một số nguyên dương mà tổng các ước nguyên dương chính thức của số đó (ngoại trừ số đó) bằng chính nó. Ví dụ: 6 có tổng các ước số không tính nó là: 1+2+3 =6 nên 6 là số hoàn hảo.</p><p>Cho số nguyên n (1≤n≤10^${18}$). Hãy kiểm tra xem n có phải là số hoàn hảo hay không?</p>",
+  "input_description": "<p>- Số lượng testcase t(t≥1).</p><p>- Với mỗi testcase, nhập vào một số nguyên dương n.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi số x với x=1 nếu đó là số hoàn hảo, x=0 nếu không phải.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n15\n6",
+      "output": "0\n1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:03:34.453608+08:00",
+  "last_update_time": null,
+  "time_limit": 13000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 4397,
+  "accepted_number": 1085,
+  "statistic_info": {
+    "0": 1085,
+    "1": 630,
+    "4": 1511,
+    "-1": 833,
+    "-2": 338
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": 0
+}

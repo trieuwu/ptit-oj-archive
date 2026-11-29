@@ -1,0 +1,68 @@
+{
+  "id": 4932,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDAYSO007",
+  "title": "Đếm nhóm chữ số",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho một dãy N chữ số từ 0 đến 9. Chúng ta có thể nhóm thành các nhóm chữ số nhưng vẫn giữ nguyên trật tự của các chữ số. Hãy đếm số cách nhóm sao cho tổng các chữ số của mỗi nhóm phải nhỏ hơn hoặc bằng tổng các chữ số của nhóm bên phải của nó.</p><p>Ví dụ:N=4 và dãy số đầu vào là 1234, kết quả đưa ra là 6. Vì ta có thể nhóm theo 6 cách như sau: [1234], [1-234], [12-34], [1-2-3-4], [12-3-4] và [1-2-34]</p>",
+  "input_description": "<p><span style=\"color: rgb(51, 51, 51);\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</span></p><p>- Với mỗi testcase, nhập vào số nguyên dương N (1≤N≤40) và dãy N chữ số.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết số cách tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n1234\n1119\n",
+      "output": "6\n7\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:46:22.640627+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 230,
+  "accepted_number": 125,
+  "statistic_info": {
+    "0": 125,
+    "4": 7,
+    "-1": 69,
+    "-2": 29
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

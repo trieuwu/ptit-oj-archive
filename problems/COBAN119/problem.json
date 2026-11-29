@@ -1,0 +1,70 @@
+{
+  "id": 1116,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "COBAN119",
+  "title": "Đếm dãy nhị phân thỏa mãn điều kiện",
+  "description": "<p>Cho số nguyên không âm N(N&lt;2${31}$). Hãy xác định xem trong phạm vi từ 0 tới N có bao nhiêu số mà trong dạng biểu diễn nhị phân của nó có đúng K chữ số 0 có nghĩa.</p><p>Ví dụ: N=18,K=3 có 3 số:</p><p>1. 8: 1000</p><p>2. 17:10001</p><p>3. 18:10010</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test t (t≥1).</p><p>- Với mỗi test, nhập vào hai số nguyên N và K cách nhau một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một test đưa ra số lượng tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n18   3\n",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2022-09-29T14:08:00.842138+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 489,
+  "accepted_number": 255,
+  "statistic_info": {
+    "0": 255,
+    "1": 4,
+    "4": 2,
+    "8": 103,
+    "-1": 72,
+    "-2": 53
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

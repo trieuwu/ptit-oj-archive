@@ -1,0 +1,69 @@
+{
+  "id": 6583,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_4",
+  "title": "TÍNH TỔNG TỪ 1 ĐẾN N",
+  "description": "<p>Yêu cầu: Viết một hàm đệ quy để tính tổng của tất cả các số nguyên từ 1 đến N. Tổng này được định nghĩa là 1 + 2 + ... + N. Định nghĩa hàm đệ quy tính tổng Sum(N): Trường hợp cơ sở: Sum(0) = 0. Trường hợp đệ quy: Sum(N) = N + Sum(N-1) với N &gt; 0. Chương trình của bạn sẽ nhận vào một số nguyên không âm N và sử dụng hàm đệ quy đã viết để tính tổng từ 1 đến N.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa một số nguyên không âm N (0 &lt;= N&lt;= 1000). Kết quả tổng sẽ nằm trong giới hạn của kiểu số nguyên 32-bit.<br /></p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên của tổng các số từ 1 đến N đã tính được bằng hàm đệ quy.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3",
+      "output": "6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T17:05:31.026010+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 216,
+  "accepted_number": 166,
+  "statistic_info": {
+    "0": 166,
+    "1": 1,
+    "4": 7,
+    "-1": 16,
+    "-2": 26
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,65 @@
+{
+  "id": 6627,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_14",
+  "title": "Tính khoảng cách Levenshtein (Edit Distance)",
+  "description": "<p>Khoảng cách Levenshtein giữa hai chuỗi là số phép biến đổi (chèn, xóa, thay thế) tối thiểu cần thiết để biến đổi chuỗi này thành chuỗi kia. Hãy viết chương trình tính khoảng cách Levenshtein giữa hai chuỗi cho trước.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên: Chứa số nguyên T (1 &lt;= T &lt;= 100), là số lượng bộ testcase.</p><p>Với mỗi bộ testcase:</p><p>*Dòng đầu tiên: Chứa chuỗi thứ nhất, `s1`. Độ dài của `s1` không quá 1000.</p><p>*Dòng thứ hai: Chứa chuỗi thứ hai, `s2`. Độ dài của `s2` không quá 1000.</p>",
+  "output_description": "<p>Với mỗi bộ testcase, in ra khoảng cách Levenshtein giữa `s1` và `s2`.<br /></p>",
+  "samples": [
+    {
+      "input": "2\nkitten\nsitting\nintention\nexecution",
+      "output": "3\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:36:39.096318+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

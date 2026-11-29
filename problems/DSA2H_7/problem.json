@@ -1,0 +1,68 @@
+{
+  "id": 6533,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2H_7",
+  "title": "PHÁT HIỆN VÀ XÓA VÒNG LẶP TRONG DSLK",
+  "description": "<p>Yêu cầu: Viết hàm phát hiện và xóa vòng lặp trong danh sách liên kết đơn (DSLK). Phát hiện vòng lặp: dùng thuật toán &quot;thợ săn và thỏ&quot; (Floyd&#039;s Cycle-Finding Algorithm) - 2 con trỏ tốc độ 1x và 2x. Nếu gặp nhau thì có vòng lặp.<br />Xác định điểm bắt đầu: Sau khi gặp nhau, di chuyển 1 con trỏ về head, cả hai đi 1 bước cho đến khi gặp lại. Điểm gặp lại là điểm bắt đầu.<br />Xóa vòng lặp: Tìm nút ngay trước điểm bắt đầu trong vòng lặp, đặt con trỏ next của nó về NULL.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên dương t,cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case):</p><ul><li>Dòng đầu tiên chứa một số nguyên dương N (số nút, 1 &lt;= N &lt;= 100).</li><li>Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách, là giá trị N nút từ head.</li><li>Dòng thứ ba chứa một số nguyên ChiSoBatDauVongLap, là chỉ số (0-indexed) của nút mà con trỏ next của nút cuối cùng (nút thứ N) trong danh sách sẽ trỏ tới để tạo vòng lặp. -1 nghĩa là không có vòng lặp (0 &lt;= ChiSoBatDauVongLap &lt; N hoặc ChiSoBatDauVongLap = -1).</li></ul>",
+  "output_description": "<p>Với mỗi bộ dữ liệu (test case), in trên một dòng giátrị các nút trong DSLK sau xử lý. Nếu không vòng lặp, in nguyên trạng. Nếu xóa vòng lặp, in phần &quot;đuôi&quot; và các nút trong vòng lặp (sau khi phá vỡ). Giá trị cách nhau dấu cách.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n1 2 3 4 5\n2",
+      "output": "1 2 3 4 5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:15:22.536595+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 300,
+  "submission_number": 139,
+  "accepted_number": 0,
+  "statistic_info": {
+    "1": 1,
+    "4": 1,
+    "-1": 134,
+    "-2": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

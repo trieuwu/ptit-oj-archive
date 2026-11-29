@@ -1,0 +1,73 @@
+{
+  "id": 4980,
+  "tags": [
+    "cp"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KT_MN001",
+  "title": "Đếm số kí tự nhìn thấy trong mã nguồn",
+  "description": "<p>Chương trình viết bằng $C++$  muốn chạy được trên máy tính phải trải qua quá trình biên dịch mã nguồn thành mã máy.</p><p>Mã nguồn $C++$ là các file có định dạng $.cpp$ cấu thành từcác kí tự trong bảng mã ASCII.</p><p>Cho một file mã nguồn C++ có tên là $main.cpp$. Hãy viết chương trình đếm số lượng kí tự nhìn thấy được trong file đó.</p>",
+  "input_description": "<p>File mã nguồn $main.cpp$</p>",
+  "output_description": "<p>Số lượng kí tự nhìn thấy trong file $main.cpp$</p>",
+  "samples": [
+    {
+      "input": "main(){\n}",
+      "output": "8"
+    },
+    {
+      "input": "#include <iostream>\nmain(){\n    std::cout << \"Hello\";\n}",
+      "output": "45"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:22:25.215634+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 228,
+  "accepted_number": 72,
+  "statistic_info": {
+    "0": 72,
+    "4": 76,
+    "8": 2,
+    "-1": 54,
+    "-2": 24
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

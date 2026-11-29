@@ -1,0 +1,66 @@
+{
+  "id": 6640,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_1",
+  "title": "Giải bài toán đổi tiền",
+  "description": "<p>Bạn được giao nhiệm vụ viết chương trình để giải bài toán đổi tiền. Giả sử bạn có sẵn không giới hạn số lượng các tờ tiền với các mệnh giá cụ thể là {1, 2, 5, 10, 20, 50, 100, 200, 500}. Cho trước một số tiền cần đổi, bạn cần tìm cách đổi số tiền đó ra thành các tờ tiền có sẵn sao cho tổng số tờ tiền sử dụng là ít nhất. Giả định rằng với mọi số tiền cần đổi được đưa ra trong dữ liệu vào, luôn có cách đổi bằng cách sử dụng các mệnh giá đã cho.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên dương `t`, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng duy nhất chứa một số nguyên dương `S`, là số tiền cần đổi. Số tiền này sẽ nằm trong khoảng từ 1 đến 1,000,000.</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra trên một dòng riêng số lượng tờ tiền tối thiểu cần thiết để đổi số tiền `S`. Nếu không có cách đổi nào (theo giả định của đề bài, trường hợp này sẽ không xảy ra với các test case hợp lệ, nhưng nếu có yêu cầu kiểm tra, hãy in ra -1), in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n123",
+      "output": "4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:00:28.769401+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 4,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

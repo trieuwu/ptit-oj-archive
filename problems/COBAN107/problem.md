@@ -1,0 +1,44 @@
+# [COBAN107] LŨY THỪA MA TRẬN
+
+- **Internal ID:** `1113`
+- **Time Limit:** 1000 ms
+- **Memory Limit:** 256 MB
+- **Difficulty:** Low
+- **Tags:** Kỹ thuật lập trình
+- **AC / Submissions:** 292 / 591
+
+---
+
+## Đề bài
+<p>Cho ma trận vuông A kích thước N x N. Nhiệm vụ của bạn là hãy tính ma trận X = $A^k$ với K là số nguyên cho trước.</p><p>Đáp số có thể rất lớn, hãy in ra kết quả theo modulo $10^9$ +7.</p>
+
+## Input
+<p style="margin-left: 0in;">Dòng đầu tiên là số lượng bộ test T(T ≤ 100).</p><p>Mỗi test bắt gồm một số nguyên N và K (1 ≤ N ≤ 10, 1 ≤ K ≤ $10^9$) là kích thước của ma trận và số mũ.</p>
+
+## Output
+<p>Với mỗi test, in ra kết quả của ma trận X.<br /></p>
+
+## Sample Tests
+### Ví dụ 1
+**Input:**
+```text
+2
+2 5 
+1 1 
+1 0 
+3 1000000000 
+1 2 3 
+4 5 6
+7 8 9
+```
+**Output:**
+```text
+8 5 
+5 3 
+597240088 35500972 473761863 
+781257150 154135232 527013321 965274212 272769492 580264779
+```
+
+
+## Hint
+Không có

@@ -1,0 +1,70 @@
+{
+  "id": 5820,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "SCTDLTree006",
+  "title": "Độ sâu cây",
+  "description": "<p>Cho một cây nhị phân, hãy tìm độ sâu tối đa của nó. Độ sâu tối đa của cây nhị phân là số lượng nút dọc theo con đường dài nhất từ nút gốc xuống nút lá xa nhất.<br /></p><p><img alt=\"image.png\" src=\"/public/upload/9549d6ad09.png\" width=\"659\" height=\"456\" /><br /></p>",
+  "input_description": "<p>- Số lượng testcaset $(t≥1)$.</p><p>- Mỗi testcase nhập vào một mảng biểu diễn cây nhị phân trong đó -1 biểu thị nút cha không có nút lá.</p>",
+  "output_description": "<p>Với mỗi test in ra kết quả tìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n3 9 20 -1 -1 15 7\n",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:39:30.287015+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 328,
+  "accepted_number": 214,
+  "statistic_info": {
+    "0": 214,
+    "1": 1,
+    "4": 6,
+    "8": 7,
+    "-1": 74,
+    "-2": 26
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

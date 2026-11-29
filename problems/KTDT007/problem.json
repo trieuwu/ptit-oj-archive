@@ -1,0 +1,71 @@
+{
+  "id": 4884,
+  "tags": [
+    "ktlt"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDT007",
+  "title": "Loại số",
+  "description": "<p>Xét dãy số: số thứ i được tạo bởi việc ghép i số nguyên tố đầu tiên lại. Ví dụ: 2, 23, 235, 2357, 235711, ... Gọi A(n) là số thứ n của dãy. Tìm cách xóa k chữ số ra khỏi số A(n) sao cho số còn lại thu được là lớn nhất có thể.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng bộ test T (T &lt;= 20). - Các dòng tiếp theo mỗi dòng nhập vào hai số n và k, với 1≤n≤50000 và k không quá số chữ số của n.<br /></p>",
+  "output_description": "<p>- Vớimỗi test,ghi kết quả tìm được trên 1 dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5 4 \n",
+      "output": "71"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:20:30.113476+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 382,
+  "accepted_number": 39,
+  "statistic_info": {
+    "0": 39,
+    "1": 3,
+    "2": 2,
+    "4": 11,
+    "8": 6,
+    "-1": 301,
+    "-2": 20
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

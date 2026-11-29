@@ -1,0 +1,70 @@
+{
+  "id": 4953,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN017",
+  "title": "Dãy con liên tiếp tổng lớn nhất",
+  "description": "<p style=\"text-align: justify;\">Cho mảng các số nguyên A có n phần tử (0≤n≤$10^{15}$). Hãy tìm giá trị tổng của dãy con liên tiếp có tổng lớn nhất trong A.</p><p>Ví dụ: Dãy A với n=8: A={-5, -3, 4, -1, -1,1, 4, -2}, tổng dãy liên tiếp lớn nhất là 7.</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test T (0&lt;T&lt;$10^3$).</p><p>- Với mỗi test, dòng đầu là số nguyên dương n, dòng sau là các phần tử của dãy số nguyên A, mỗi số cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một test ghi kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n10\n2 -3 2 -1 5 3 -4 -1 6 -1 \n5\n1 2 3 4 5\n",
+      "output": "10\n15"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:08:36.890777+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 1082,
+  "accepted_number": 600,
+  "statistic_info": {
+    "0": 600,
+    "1": 8,
+    "4": 24,
+    "8": 172,
+    "-1": 146,
+    "-2": 132
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

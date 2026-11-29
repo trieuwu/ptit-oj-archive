@@ -1,0 +1,65 @@
+{
+  "id": 6542,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_16",
+  "title": "DUYỆT ẢNH (NÚT NEXT)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng chức năng duyệt ảnh (nút &quot;Next&quot;) dùng DSLK đơn. Danh sách ảnh trong DSLK. Khi nhấn &quot;Next&quot;, hiển thị ảnh tiếp theo.<br />Hỗ trợ: LOAD &lt;image_name&gt; (thêm ảnh cuối DSLK), VIEW (hiển thị ảnh đầu), NEXT (hiển thị ảnh kế tiếp nếu có). NEXT chỉ sau VIEW.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumCommands (1 &lt;= &lt;= 100). NumCommands dòng tiếp theo, mỗi dòng là một lệnh: LOAD &lt;image_name&gt; (chuỗi không dấu cách, độ dài 1-20), VIEW, NEXT.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: LOAD &lt;image_name&gt;: Không in. VIEW: Nếu playlist không rỗng, in &quot;Viewing: [image_name]&quot; (ảnh đầu). Rỗng, in&quot;Playlist is empty&quot;. NEXT: Nếu đang xem và có ảnh tiếp theo, in &quot;Viewing: [next_image_name]&quot;. Đang cuối hoặc rỗng, in &quot;No nextimage&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\nLOAD image1.jpg\nLOAD image2.png\nVIEW\nNEXT\nNEXT",
+      "output": "Viewing: image1.jpg\nViewing: image2.png\nNo next image"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:40:48.137854+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

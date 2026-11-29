@@ -1,0 +1,71 @@
+{
+  "id": 2533,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "COBAN11620222",
+  "title": "DÃY XÂU FIBONACI",
+  "description": "<p>Một dãy xâu ký tự G chỉ bao gồm các chữ cái A và B được gọi là dãy xâu Fibonacci nếu thỏa mãn tính chất: G(1) = A; G(2) = B; G(n) = G(n-2)+G(n-1). Với phép cộng (+) là phép nối hai xâu với nhau. Bài toán đặt ra là tìm ký tự ở vị trí thứ i (tính từ 1) của xâu Fibonacci thứ n.<br /></p>",
+  "input_description": "<p>Dòng 1 ghi số bộ test. Mỗi bộ test ghi trên một dòng 2 số nguyên N và i (1&lt;N&lt;93). Số i đảm</p><p>bảo trong phạm vi của xâu G(N) và không quá 18 chữ số.</p>",
+  "output_description": "<p>Ghi ra màn hình kết quả tương ứng với từng bộ test.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n6 4\n8 19",
+      "output": "A\nB"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2023-09-08T16:23:26.561920+08:00",
+  "last_update_time": null,
+  "time_limit": 60000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 310,
+  "accepted_number": 158,
+  "statistic_info": {
+    "0": 158,
+    "1": 4,
+    "3": 12,
+    "4": 32,
+    "8": 6,
+    "-1": 57,
+    "-2": 41
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

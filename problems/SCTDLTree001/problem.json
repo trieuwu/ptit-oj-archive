@@ -1,0 +1,71 @@
+{
+  "id": 5815,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "SCTDLTree001",
+  "title": "Duyệt cây nhị phân 001",
+  "description": "<p>Đưa ra root một cây nhị phân, trả về thứ tự cấp độ truyền tải của các giá trị nút của nó.(nghĩa là từ trái sang phải, theo cấp độ).<br /></p><p>Ví dụ</p><p><img alt=\"image.png\" src=\"http://laptrinh.ptit.edu.vn/public/upload/90e4f2909a.png\" width=\"388\" height=\"330\" /><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcaset(t≥1).</p><p>- Mỗi testcase nhập vào một số tự nhiên N là kíchthước của mảng biểu diễn cây nhị phân sau đó nhập các giá trị cho mảng lưu ý giá trị -1 biểu thị nút cha không cónút lá. Với N &lt; 10$^3$</p>",
+  "output_description": "<p>- Vớimỗi test đưa ra kết quả tìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 9 20 -1 -1 15 7\n",
+      "output": "3\n9 20\n15 7\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-03-02T17:39:30.121729+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 652,
+  "accepted_number": 239,
+  "statistic_info": {
+    "0": 239,
+    "1": 5,
+    "2": 1,
+    "4": 58,
+    "8": 27,
+    "-1": 276,
+    "-2": 46
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

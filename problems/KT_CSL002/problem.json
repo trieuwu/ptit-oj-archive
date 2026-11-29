@@ -1,0 +1,74 @@
+{
+  "id": 4981,
+  "tags": [
+    "cp"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KT_CSL002",
+  "title": "Phép toán cộng số lớn",
+  "description": "<p>Hãy viết chương trình tính tổng của một số nguyên dương $n$ với $2022$</p><p>Điều kiện: $ 10^{99} \\geq n \\geq 0 $</p>",
+  "input_description": "<p>Dòng đầu tiên là số testcase.</p><p>Các dòng tiếp theo mỗi dòng là một số $n$</p>",
+  "output_description": "<p>Tổng của $n$ và $2022$</p>",
+  "samples": [
+    {
+      "input": "1\n10",
+      "output": "2032"
+    },
+    {
+      "input": "2\n1\n2",
+      "output": "2023\n2024"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:22:25.229266+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 307,
+  "accepted_number": 140,
+  "statistic_info": {
+    "0": 140,
+    "1": 4,
+    "4": 7,
+    "8": 16,
+    "-1": 99,
+    "-2": 41
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

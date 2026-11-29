@@ -1,0 +1,65 @@
+{
+  "id": 6628,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_13",
+  "title": "Cài đặt bài toán xếp ba lô 0/1 (0/1 Knapsack Problem) bằng Quy hoạch động",
+  "description": "<p>Bài toán xếp ba lô 0/1 là một bài toán tối ưu hóa tổ hợp quan trọng, trong đó chúng ta có một ba lô có sức chứa tối đa (khối lượng) và một tập các vật phẩm. Mỗi vật phẩm có một giá trị và một khối lượng. Mục tiêu là chọn một tập các vật phẩm để cho vào ba lô sao cho tổng giá trị của chúng là lớn nhất mà không vượt quá sức chứa của ba lô. Mỗi vật phẩm chỉ có thể được chọn một lần (0 hoặc 1).<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là t, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>-Dòng đầu tiên: Chứa hai số, N và W, cách nhau bởi dấu cách.</p><p>-N là số lượng vật phẩm. Số này sẽ từ 1 đến 100.</p><p>-W là sức chứa tối đa của balô. Số này sẽ từ 1 đến 1000.</p><p>-N dòng tiếp theo: Mỗi dòng chứa hai số, giá trị và khối lượng của một vật phẩm, cách nhau bởi dấu cách. Giá trị và khối lượng sẽ là các số nguyên dương.</p>",
+  "output_description": "<p>Với mỗi testcase, in ra trên một dòng duy nhất tổng giá trị lớn nhất có thể đạt được.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 50\n60 10\n100 20\n120 30",
+      "output": "220"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:38:38.662010+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

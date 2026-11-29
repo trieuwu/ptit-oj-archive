@@ -1,0 +1,70 @@
+{
+  "id": 5774,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_12",
+  "title": "Tìm k phần tử max đầu tiên",
+  "description": "<p>Cho mảng A[] gồm n phần tử, hãy tìm k phần tử lớn nhất của mảng. Các phần tử được đưa ra theo thứ tự giảm dần.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm hai dòng: dòng thứ nhất đưavào N và K; dòng tiếp theo đưa vào n số A[i]; các số được viết cách nhau một vài</p><p>khoảng trống.</p><p>T, N, K, A[i] thỏa mãn ràng buộc: 1≤T≤100; 1≤K &lt; N ≤10^3, 1≤A[i] ≤10^6.</p>",
+  "output_description": "<p>Đưa ra k phần tử lớn nhất trên một dòng<br /></p>",
+  "samples": [
+    {
+      "input": "2\n5 3\n10 7 9 12 6\n6 2\n9 7 12 8 6 5",
+      "output": "12 10 9\n12 9"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:28:23.769880+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 361,
+  "accepted_number": 224,
+  "statistic_info": {
+    "0": 224,
+    "1": 1,
+    "4": 4,
+    "8": 1,
+    "-1": 112,
+    "-2": 19
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

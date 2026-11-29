@@ -1,0 +1,70 @@
+{
+  "id": 5004,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN105",
+  "title": "GẮN DÂY",
+  "description": "<p>Có N sợi dây cần nối lại với nhau thành một sợi duy nhất. Mỗi lần chỉ được phép nối 2 sợi dây với nhau. Thời gian để nối hai sợi dây có độ dài a và b mất tổng cộng a + b phút. Hãy tính xem cần ít nhất bao nhiêu thời gian để có thể nối xong N sợi dây?<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T (0&lt;T&lt;$10^3$)</p><p>Với mỗi test nhập vào số nguyên N (N ≤ 2*$10^6$). Dòng tiếp theo gồm N số nguyên dương c[i] (1 ≤ c[i] ≤ $10^9$).</p>",
+  "output_description": "<p>In ra kết quả của bài toán theo modulo $10^9$ +7.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n7 \n2 4 1 2 10 2 3\n",
+      "output": "59"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:42.781992+08:00",
+  "last_update_time": null,
+  "time_limit": 3000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 483,
+  "accepted_number": 388,
+  "statistic_info": {
+    "0": 388,
+    "1": 2,
+    "4": 7,
+    "8": 23,
+    "-1": 30,
+    "-2": 33
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

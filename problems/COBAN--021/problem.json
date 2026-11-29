@@ -1,0 +1,70 @@
+{
+  "id": 1503,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "COBAN--021",
+  "title": "Mã Nhị Phân 1",
+  "description": "<p>Số nhị phân được xem là cách mặc định biểu diễn các số. Tuy nhiên, trong nhiều ứng dụng của điện tử và truyền thông lại dùng một biến thể của mã nhị phân đó là mã Gray. Mã Gray độ dài n có mã đầu tiên là n số 0, mã kế tiếp của nó là một xâu nhị phân độ dài n khác biệt với 5 xâu trước đó một bít. Ví dụ với n=3 ta có $2^3$ mã Gray như sau: 000, 001, 011, 010, 110, 111, 101, 100. Hãy viết chương trình liệt kê các mã Gray có độ dài n.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng test T.</p><p>T dòng kế tiếp ghi lại mỗi dòng một test.Mỗi test là một số tự nhiên n.</p><p>T, n thỏa mãn ràng buộc: 1≤T, n≤10.<br /></p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n3\n4",
+      "output": "000 001 011 010 110 111 101 100\n0000 0001 0011 0010 0110 0111 0101 0100 1100 1101 1111 1110 1010 1011 1001 1000"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2022-10-27T15:32:47.668930+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 530,
+  "accepted_number": 230,
+  "statistic_info": {
+    "0": 230,
+    "1": 6,
+    "3": 1,
+    "4": 10,
+    "-1": 235,
+    "-2": 48
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

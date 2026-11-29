@@ -1,0 +1,68 @@
+{
+  "id": 5001,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN102",
+  "title": "Tính 2004^X MOD 29",
+  "description": "<p>Xét số nguyên dương X và gọi S là tổng tất cả các ước dương của $2004^X.$</p><p>Cần tính phần dư của S cho 29. Ví dụ,với X=1, các ước dương của $2004^1$ là 1,2,3,4,6,12,167,334,501,668,1002 và 2004.Do đó S=4704 và số dư của S chia cho 29 là 6.</p>",
+  "input_description": "<p>Dòng đầu tiên nhập vào số lượng bộ test T (0&lt;T&lt;100)</p><p>ứng với mỗi bộ là một số nguyên X (1≤X≤$10^8$).<br /></p>",
+  "output_description": "<p>Với mỗi bộ test, in ra một kết quả của số dư S chia cho 29 trên 1 dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n1 \n10000 \n",
+      "output": "6\n10"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:42.740483+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 196,
+  "accepted_number": 117,
+  "statistic_info": {
+    "0": 117,
+    "8": 25,
+    "-1": 37,
+    "-2": 17
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

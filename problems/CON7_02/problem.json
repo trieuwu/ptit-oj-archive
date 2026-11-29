@@ -1,0 +1,69 @@
+{
+  "id": 5811,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_02",
+  "title": "Ngăn xếp 2",
+  "description": "<p>Yêu cầu bạn xây dựng một stack với các truy vấn sau đây:</p><p>“PUSH x”: Thêm phần tử x vào stack (0 ≤ x ≤ 1000).</p><p>“PRINT”: In ra phần tử đầu tiên của stack. Nếu stack rỗng, in ra “NONE”.</p><p>“POP”: Xóa phần tử đầu tiên của stack. Nếu stack rỗng, không làm gì cả.</p>",
+  "input_description": "<p>- Dòng đầu tiên là số lượng truy vấn Q (Q ≤ 100000).</p><p>- Mỗi truy vấn có dạng như trên.</p>",
+  "output_description": "<p>- Với mỗi truy vấn “PRINT”, hãy in ra phần tử đầu tiên của stack. Nếu stack rỗng, in ra “NONE”.<br /></p>",
+  "samples": [
+    {
+      "input": "9\nPUSH 1\nPUSH 2\nPOP\nPRINT\nPUSH 3\nPRINT\nPOP\nPOP\nPRINT",
+      "output": "1\n3\nNONE"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:37:18.432208+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 478,
+  "accepted_number": 349,
+  "statistic_info": {
+    "0": 349,
+    "4": 3,
+    "8": 73,
+    "-1": 28,
+    "-2": 25
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

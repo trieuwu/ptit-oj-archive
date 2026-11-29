@@ -1,0 +1,65 @@
+{
+  "id": 6586,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_1",
+  "title": "TÍNH GIAI THỪA BẰNG ĐỆ QUY",
+  "description": "<p style=\"margin-left: 0cm;\">Viết một hàm đệ quy để tính giai thừa của một số nguyên không âm N. Giai thừa của N (ký hiệu là N!) được định nghĩa như sau:</p><ul><li>Nếu N =0, N! = 1</li><li>Nếu N &gt; 0, N! = N * (N-1)!</li></ul>",
+  "input_description": "<p>Dòng đầu tiên chứa số lượng testcase t (t≥1). Với mỗi testcase: - Một dòng duy nhất chứa một số nguyên N (0≤N≤12).<br /></p>",
+  "output_description": "<p>Với mỗi testcase, in ra trên một dòng riêng giá trị của N!.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n0\n1\n5",
+      "output": "1\n1\n120"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T17:10:41.383993+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

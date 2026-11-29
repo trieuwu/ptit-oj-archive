@@ -1,0 +1,70 @@
+{
+  "id": 5817,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "SCTDLTree003",
+  "title": "Duyệt cây nhị phân 003",
+  "description": "<p style=\"margin-left: 0cm; text-align: justify;\">Đưara root một cây nhị phân, hãy trả về thứ tự duyệt từ cấp độ từ dưới lên của cácgiá trị nút của nó. (tức là từ trái sang phải, theo cấp độ từ lá đến gốc).</p><p style=\"margin-left: 0cm; text-align: justify;\">Ví dụ:</p><p style=\"margin-left: 0cm; text-align: justify;\"><img alt=\"image.png\" src=\"/public/upload/a5397d7ee4.png\" width=\"388\" height=\"330\" /><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcaset(t≥1).</p><p>- Mỗi testcase nhập vào một mảng biểu diễn cây nhịphân trong đó -1 biểu thị nút cha không có nút lá.</p>",
+  "output_description": "<p>- Vớimỗi test đưa ra kết quả tìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 9 20 -1 -1 15 7\n",
+      "output": "15 7\n9 20\n3\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:39:30.202067+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 335,
+  "accepted_number": 154,
+  "statistic_info": {
+    "0": 154,
+    "1": 8,
+    "4": 7,
+    "8": 18,
+    "-1": 120,
+    "-2": 28
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

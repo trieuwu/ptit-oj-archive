@@ -1,0 +1,70 @@
+{
+  "id": 4926,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDAYSO004",
+  "title": "Dãy con đơn điệu tăng dài nhất",
+  "description": "<p>Cho dãy số nguyên n phần tử a1, a2, … an với 1≤n≤$10^5$và 0≤|ai|≤$10^9$.Một dãy con đơn điệu tăng của dãy trên là dãy $ai1​​,ai2​​,…,aik$ ​​sao cho: $i1​&lt;i2​&lt;…&lt;ik $​và $ai1​​&lt;ai2​​&lt;…&lt;aik​​$.Hãy tìm số phần tử của dãy con tăng dài nhất.<br /></p>",
+  "input_description": "<p style=\"margin-left: 0in;\">-Số lượng testcase t (t&gt;0).</p><p>- Với mỗi testcase, nhập vào số nguyên n và n phần tử của dãy số.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết độ dài dãy con tăng dài nhất.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n6\n1 2 5 4 6 2\n",
+      "output": "4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:46:22.471584+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 446,
+  "accepted_number": 286,
+  "statistic_info": {
+    "0": 286,
+    "1": 1,
+    "4": 10,
+    "8": 17,
+    "-1": 94,
+    "-2": 38
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

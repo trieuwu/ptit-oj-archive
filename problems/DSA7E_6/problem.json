@@ -1,0 +1,65 @@
+{
+  "id": 6598,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_6",
+  "title": "KIỂM TRA TÍNH ĐỐI XỨNG CỦA ĐỒ THỊ",
+  "description": "<p><span style=\"color: rgb(27, 28, 29);\">Cho một đồ thị vô hướng gồm N đỉnh và M cạnh. Hãy viết chương trình kiểm tra xem đồ thị này có tính đối xứng hay không. Một đồ thị được coi là đối xứng nếu ma trận kề của nó là một ma trận đối xứng. Vì đây là đồ thị vô hướng, ma trận kề sẽ luôn đối xứng. Tuy nhiên, bài tập này muốn bạn kiểm tra một tính chất khác: liệu có một phép đổi nhãn các đỉnh sao cho cấu trúc của đồ thị không thay đổi khi ta đảo ngược thứ tự của các đỉnh (ví dụ, đỉnh 1 thành đỉnh N, đỉnh 2 thành đỉnh N-1, ..., đỉnh i thành đỉnh N-i+1).</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa số lượng testcase t (t≥1).</span></p><p><span style=\"color: rgb(27, 28, 29);\">Với mỗi testcase:</span></p><p><span style=\"color: rgb(27, 28, 29);\">- Dòng đầu tiên chứa hai số nguyên N và M (1≤N≤50, 0≤M≤N×(N−1)/2).</span></p><p><span style=\"color: rgb(27, 28, 29);\">- M dòng tiếp theo, mỗi dòng chứa hai số nguyên u và v (1≤u,v≤N, u=v) biểu thị một cạnh nối giữa đỉnh u và đỉnh v.</span></p>",
+  "output_description": "<p><span style=\"color: rgb(27, 28, 29);\">Với mỗi testcase, in ra trên một dòng riêng &quot;YES&quot; nếu đồ thị có tính đối xứng theo phép đảo ngược thứ tự đỉnh, và &quot;NO&quot; nếu ngược lại.</span><br /></p>",
+  "samples": [
+    {
+      "input": "2\n4 2\n1 2\n3 4\n4 2\n1 4\n2 3\n\n3 3\n1 2\n2 3\n1 3\n3 2\n1 3\n2 3\n",
+      "output": "YES\nNO"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T15:57:33.980784+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,69 @@
+{
+  "id": 5648,
+  "tags": [
+    "Algorithms"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "BT005",
+  "title": "Xâu mẹ chung ngắn nhất",
+  "description": "<p>Cho hai xâu ký tự $A$ và $B$ không bao gồm ký tự trống và các ký tự đặc biệtvới độ dài không quá 500. Xâu mẹ chung của hai xâu $A$ và $B$ là xâu mà cả hai xâu $A$ và $B$ là xâu con của nó. Hãy tìm độ dài của xâu mẹ chung ngắn nhất.<br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcase $t$($t≥1$).</p><p>- Với mỗi testcase, nhập vào 2 xâu ký tự $A$ và $B$. Hai xâu cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi độ dài xâu mẹ tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\nABCDE CODE\nXYZ    TKYAX",
+      "output": "6\n7\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:00:48.826846+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 310,
+  "accepted_number": 200,
+  "statistic_info": {
+    "0": 200,
+    "4": 6,
+    "8": 5,
+    "-1": 78,
+    "-2": 21
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,66 @@
+{
+  "id": 6549,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_4",
+  "title": "KIỂM TRA DẤU NGOẶC ĐƠN CÂN BẰNG",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết chương trình kiểm tra chuỗi chỉ chứa &#039;(&#039; và &#039;)&#039; có cân bằng không.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa một chuỗi chỉ gồm &#039;(&#039; và &#039;)&#039;. Độ dài 1-1000.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất &quot;YES&quot; nếu chuỗi cân bằng, ngược lại in ra &quot;NO&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n(())",
+      "output": "YES"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:53:33.594979+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 6,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2,
+    "-1": 4
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,67 @@
+{
+  "id": 5723,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON5_23",
+  "title": "SỐ BƯỚC ÍT NHẤT",
+  "description": "<p>Cho mảng A[] gồm N số nguyên. Nhiệm vụ của bạn là sắp xếp lại mảng số với số lượng bước là ít nhất. Tại mỗi bước, bạn chỉ được phép chèn phần tử bất kỳ của mảng vào vị trí bất kỳ trong mảng. Ví dụ A[] = {2, 3, 5, 1, 4, 7, 6 }sẽ cho ta số phép chèn ít nhất là 3 bằng cách lấy số 1 chèn trước số 2, lấy số 4 chèn trước số 5, lấy số 6 chèn trước số 7 ta nhận được mảng được sắp.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm hai dòng: dòng thứ nhất làmột số N; dòng tiếp theo đưa vào N số của mảng A[]; các số được viết cách nhau một</p><p>vài khoảng trống.</p><p>T, N, A[i] thỏa mãn ràng buộc: 1≤T≤100; 1≤N ≤1000; 1≤A[i] ≤1000.</p>",
+  "output_description": "<p><span style=\"color: rgb(51, 51, 51);\">Đưa ra kết quả mỗi test theo từng dòng.</span></p>",
+  "samples": [
+    {
+      "input": "1 \n7\n2 3 5 1 4 7 6",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:17:51.941974+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 486,
+  "accepted_number": 273,
+  "statistic_info": {
+    "0": 273,
+    "-1": 197,
+    "-2": 16
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

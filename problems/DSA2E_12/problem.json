@@ -1,0 +1,67 @@
+{
+  "id": 6545,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_12",
+  "title": "TRÒ CHƠI GHẾ NÓNG (HOT POTATO)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng trò chơi &quot;Ghế nóng&quot; (Hot Potato) dùng Hàng đợi (Queue). N người chơi vòng tròn. Sau K lượt chuyền, người đang giữ khoai bị loại. Lặp đến 1 người.<br />Quy tắc loại: Từ người hiện tại ở đầu queue, đếm K+1 vị trí theo vòng tròn (dequeue và enqueue để di chuyển), loại người ở vị trí đó.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Chương trình nhận N, K, danh sách ID người chơi. Mô phỏng, in người bị loại mỗi vòng, in người cuối cùng thắng.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa hai số nguyên dương: N (số người, 1 &lt;= N &lt;= 20) và K (số lượt chuyền trước loại, 1 &lt;= K &lt;= 100). Dòng tiếp theo chứa N chuỗi ID người chơi (không dấu cách, độ dài 1-20). Thứ tự là vòng tròn ban đầu.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case): Trên mỗi dòng, in &quot;Removed: [ID người chơi bị loại]&quot;. Sau khi 1 người, in &quot;Winner: [ID người chơi chiến thắng]&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5 2\nAlice Bob Charlie David Eve",
+      "output": "Removed: Charlie\nRemoved: Eve\nRemoved: Alice\nRemoved: David\nWinner: Bob"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:45:59.183137+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 10,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "-1": 4,
+    "-2": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

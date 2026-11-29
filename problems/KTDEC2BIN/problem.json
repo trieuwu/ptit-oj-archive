@@ -1,0 +1,70 @@
+{
+  "id": 4968,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDEC2BIN",
+  "title": "Đổi hệ thập phân sang hệ nhị phân",
+  "description": "<p>Hệ thập phân (cơ số 10) là hệ cơ số mà con người chúng ta sử dụng hàng ngày trong cuộc sống. Thế nhưng, chiếc máy tính của chúng ta lại chỉ có thể làm việc với hệ nhị phân (cơ số 2).</p><p>Ví dụ: 8_{10} = 1000_{2} = 1*2^3 + 0*2^2 + 0*2^1 + 0*2^0</p><p>Cho một số nguyên dương n trong hệ cơ số 10 (1≤n≤10^18), hãy viết số đó trong hệ cơ số 2 (hệ nhị phân).</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). Với mỗi bộ test, nhập vào số nguyên dương n.</p>",
+  "output_description": "<p>Với mỗi số nguyên dương n trong hệ thập phân, in ra trên một dòng xâu nhị phân biểu diễn số đó trong hệ nhị phân (không bắt đầu bởi số 0).</p>",
+  "samples": [
+    {
+      "input": "3\n5\n7\n10",
+      "output": "101\n111\n1010"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:18:11.738591+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 397,
+  "accepted_number": 263,
+  "statistic_info": {
+    "0": 263,
+    "1": 2,
+    "4": 1,
+    "8": 69,
+    "-1": 35,
+    "-2": 27
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

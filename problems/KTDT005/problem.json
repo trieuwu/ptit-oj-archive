@@ -1,0 +1,70 @@
+{
+  "id": 4866,
+  "tags": [
+    "ktlt"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDT005",
+  "title": "Hiệu 2 số lớn theo phần bù của 9",
+  "description": "<p>Cho hai chuỗi str1 và str2 có độ dài N và M cho trước tương ứng, mỗi chuỗi đại diện cho một số lớn, nhiệm vụ là trừ chuỗi này cho chuỗi kia bằng cách sử dụng phần bù 9. Giải thích: -Phần bù của 9 của một số thập phân là phép trừ mỗi chữ số của nó cho 9. Giống như Ví dụ: chúng ta hãy tính giá trị của phần bù 718 cho 9 là 281<br /></p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng test T (0&lt;T&lt;100)</p><p>- Mỗi dòng tiếp theo chứa hai chuỗi số nguyên str1,str2 biểu thị một test, với độ dài của chuỗi str1, str2 &lt;=32 ký tự<br /></p>",
+  "output_description": "<p>- Vớimỗi test,ghi ra kết quả tìm được trên 1 dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n12345678987654321 22324324343\n",
+      "output": "12345656663329978"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:15:23.156064+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 432,
+  "accepted_number": 105,
+  "statistic_info": {
+    "0": 105,
+    "1": 4,
+    "4": 9,
+    "8": 171,
+    "-1": 125,
+    "-2": 18
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

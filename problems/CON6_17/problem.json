@@ -1,0 +1,69 @@
+{
+  "id": 5759,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_17",
+  "title": "tích giữa phần tử lớn nhất và nhỏ nhất",
+  "description": "<p>Cho mảng A[] gồm n phần tử và mảng B[] gồm m phần tử. Nhiệm vụ của bạn là tìm tích giữa phần tử lớn nhất của mảng A[] và phần tử nhỏ nhất của mảng B[]. Ví dụ A[] = {5, 7, 112, 9, 3, 6, 2 }, B[] = {1, 2, 6, -1, 0, 9} ta có kết quả là -9 = 9*(-1).<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào T bộ test. Mỗi bộ test gồm ba dòng: dòng đầu tiên đưavào n, m tương ứng với số phần tử của mảng A[] và B[]; dòng tiếp theo là n số A[i] ;</p><p>dòng cuối cùng là m số B[i]; các số được viết cách nhau một vài khoảng trống.</p><p>T, n, m, A[i], B[i] thỏa mãn ràng buộc: 1≤ T ≤100; 1≤ n, m ≤10^6; -10^8≤ A[i] ≤10^8.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n6 6\n5 7 9 3 6 2\n1 2 6 -1 0 9\n6 6\n1 4 2 3 10 2\n4 2 6 5 2 9",
+      "output": "-9\n20"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:27:01.317008+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 371,
+  "accepted_number": 281,
+  "statistic_info": {
+    "0": 281,
+    "1": 2,
+    "4": 4,
+    "-1": 59,
+    "-2": 25
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

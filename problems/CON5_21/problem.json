@@ -1,0 +1,68 @@
+{
+  "id": 5721,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON5_21",
+  "title": "TỔNG BẰNG K",
+  "description": "<p>Cho một mảng A[] gồm N số nguyên và số K. Tính số cách lấy tổng các phần tử của A[] để bằng K. Phép lấy lặp các phần tử hoặc sắp đặt lại các phần tử được chấp thuận. Ví dụ với mảng A[] = {1, 5, 6}, K = 7 ta có 6 cách sau:</p><p>7 = 1 + 1 + 1+1 + 1 + 1+1 (lặp số 1 7 lần)</p><p>7 = 1 + 1 + 5 (lặp số 1)</p><p>7 = 1 + 5 + 1 (lặp và sắp đặt lại số 1)</p><p>7 = 1 + 6</p><p>7 = 6 + 1</p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm hai phần: phần thứ nhất đưavào N và K; dòng tiếp theo đưa vào N số của mảng A[]; các số được viết cách nhau</p><p>một vài khoảng trống.</p><p>T, N, K, A[i] thỏa mãn ràng buộc: 1≤T≤100; 1≤N≤1000; 1≤A[i]≤100.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng. Khi kết quả quá lớn đưa ra kết quả dướidạng modulo với 109+7</p>",
+  "samples": [
+    {
+      "input": "2\n3 7\n1 5 6\n4 14\n12 3 1 9",
+      "output": "6\n150"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:17:51.908049+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 372,
+  "accepted_number": 302,
+  "statistic_info": {
+    "0": 302,
+    "4": 4,
+    "-1": 51,
+    "-2": 15
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

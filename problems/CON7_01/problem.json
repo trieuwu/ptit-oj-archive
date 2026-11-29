@@ -1,0 +1,70 @@
+{
+  "id": 5810,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_01",
+  "title": "Ngăn xếp 1",
+  "description": "<p>Cho một ngăn xếp các số nguyên. Các thao tác gồm 3 lệnh: push, pop và show. Trong đó thaotác push kèm theo một giá trị cần thêm (không quá 1000). Hãy viết chương trình ghi ra kết quảcủa các lệnh show.</p>",
+  "input_description": "<p>Gồm nhiều dòng, mỗi dòng chứa một lệnh push, pop hoặc show. Input đảm bảo số lượngphần tử trong stack khi nhiều nhất cũng không vượt quá 200.</p>",
+  "output_description": "<p>Ghi ra màn hình các phần tử đang có trong stack theo thứ tự lưu trữ mỗi khi gặp lệnhshow. Các số viết cách nhau đúng một khoảng trống. Nếu trong stack không còn gì thì in ra dòng“empty”</p>",
+  "samples": [
+    {
+      "input": "push 3\npush 5\nshow\npush 7\nshow\npop\npop\nshow",
+      "output": "3 5\n3 5 7\n3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:37:18.410505+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 868,
+  "accepted_number": 243,
+  "statistic_info": {
+    "0": 243,
+    "1": 9,
+    "4": 32,
+    "8": 522,
+    "-1": 15,
+    "-2": 47
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

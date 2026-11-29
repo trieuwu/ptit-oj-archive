@@ -1,0 +1,70 @@
+{
+  "id": 5773,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_11",
+  "title": "Tổng gần nhất 0",
+  "description": "<p>Cho mảng A[] gồm n phần tử, hãy tìm cặp phần tử có tổng gần nhất so với 0.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm hai dòng: dòng thứ nhất đưavào n là số phần tử của mảng A[]; dòng tiếp theo đưa vào n số A[i]; các số được viết</p><p>cách nhau một vài khoảng trống.</p><p>T, n, A[i] thỏa mãn ràng buộc: 1≤T≤100; 2≤N ≤103, -106≤A[i] ≤106.</p>",
+  "output_description": "<p>Đưa ra tổng gần nhất với 0 của cặp phầ<br /></p>",
+  "samples": [
+    {
+      "input": "2 3 -\n8 -66 -60\n6 -\n21 -67 -37 -18 4 -65",
+      "output": "-68\n-14"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:28:23.745442+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 382,
+  "accepted_number": 202,
+  "statistic_info": {
+    "0": 202,
+    "1": 8,
+    "4": 1,
+    "8": 83,
+    "-1": 64,
+    "-2": 24
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

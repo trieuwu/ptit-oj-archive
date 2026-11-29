@@ -1,0 +1,69 @@
+{
+  "id": 5714,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_05",
+  "title": "SỐ NHỊ PHÂN TỪ 1 ĐẾN N",
+  "description": "<p>Cho số tự nhiên n. Hãy in ra tất cả các số nhị phân từ 1 đến n.<br /></p>",
+  "input_description": "<p>- Dòng đầu tiên ghi lại số lượng test T (T≤100).</p><p>- Mỗi test là một số tự nhiên n được ghi trên một dòng (n≤10000).</p>",
+  "output_description": "<p>- Đưa ra kết quả mỗi test trên một dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n2\n5",
+      "output": "1 10\n1 10 11 100 101 110"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:15:00.813320+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 589,
+  "accepted_number": 417,
+  "statistic_info": {
+    "0": 417,
+    "1": 1,
+    "4": 8,
+    "-1": 128,
+    "-2": 35
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

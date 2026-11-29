@@ -1,0 +1,70 @@
+{
+  "id": 4970,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN004",
+  "title": "Số đối xứng",
+  "description": "<p>Một số nguyên dương được gọi là số đối xứng nếu khi viết các chữ số của nó (trong hệ thập phân) theo thứ tự ngược lại ta vẫn được chính số đó. Cho số nguyên dương k (1 ≤ k ≤ 18), đếm xem có bao nhiêu số đối xứng có k chữ số.</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). Với mỗi testcase, nhập vào một số nguyên dương k.</p>",
+  "output_description": "<p>Với mỗi số nguyên dương k, ghi ra trên một dòng số lượng số đối xứng có k chữ số.</p>",
+  "samples": [
+    {
+      "input": "2\n1\n2",
+      "output": "9\n9"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:18:11.764680+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 959,
+  "accepted_number": 544,
+  "statistic_info": {
+    "0": 544,
+    "1": 99,
+    "4": 6,
+    "8": 11,
+    "-1": 215,
+    "-2": 84
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 5806,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON4_21",
+  "title": "Lũy thừa",
+  "description": "<p>Cho số nguyên dương $N$ và $K$. Hãy tính $N^K$ modulo $10^9+7$.</p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng bộ test $T$ ($T$ ≤ 20).</p><p>Mỗi test gồm một cặp số nguyên N và K (1 ≤ $N$ ≤ 1000, 1 ≤ $K$ ≤ $10^9$).</p>",
+  "output_description": "<p>Với mỗi test, in ra đáp án trên một dòng.</p>",
+  "samples": [
+    {
+      "input": "2\n2 3\n4 2",
+      "output": "8\n16"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:37:18.314026+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 490,
+  "accepted_number": 299,
+  "statistic_info": {
+    "0": 299,
+    "1": 5,
+    "4": 4,
+    "8": 61,
+    "-1": 105,
+    "-2": 16
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

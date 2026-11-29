@@ -1,0 +1,68 @@
+{
+  "id": 5736,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_26",
+  "title": "SẮP XẾP ĐỔI CHỖ TRỰC TIẾP",
+  "description": "<p>Hãy thực hiện thuật toán sắp xếp đổi chỗ trực tiếp trên dãy N số nguyên. Ghi ra các bước thực hiện thuật toán.<br /></p>",
+  "input_description": "<p>Dòng 1 nhập số lượng testcase T&gt;0</p><p>Dòng 2 ghi số N (không quá 100). Dòng 3 ghi N số nguyên dương (không quá 100)<br /></p>",
+  "output_description": "<p>Ghi ra màn hình từng bước thực hiện thuật toán. Mỗi bước trên một dòng, các số trong dãy cách nhau đúng một khoảng trống.<br /></p>",
+  "samples": [
+    {
+      "input": "4\n5 7 3 2\n",
+      "output": "Buoc 1: 2 7 5 3\nBuoc 2: 2 3 7 5\nBuoc 3: 2 3 5 "
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:21:08.464326+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 610,
+  "accepted_number": 148,
+  "statistic_info": {
+    "0": 148,
+    "8": 1,
+    "-1": 441,
+    "-2": 20
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

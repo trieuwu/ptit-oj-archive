@@ -1,0 +1,70 @@
+{
+  "id": 5662,
+  "tags": [
+    "GRAPH"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON9_13",
+  "title": "ĐƯỜNG THI THEO BFS TRÊN ĐỒ THỊ CÓ HƯỚNG",
+  "description": "<p>Cho đồ thị có hướng G=&lt;V, E&gt; được biểu diễn dưới dạng danh sách cạnh. Hãy tìm đường đi từđỉnh u∈V đến đỉnh v∈V trên đồ thị bằng thuật toán BFS.</p>",
+  "input_description": "<p style=\"margin-left: 0px;\">- Dòng đầu tiên đưa vào T là số lượng bộ test.</p><p>- Những dòng tiếp theo đưa vào các bộ test. Mỗi bộ test gồm 2 dòng: dòng đầu tiên đưavào bốn số |V|, |E|, s<span style=\"color: rgb(51, 51, 51);\">∈</span>V, t<span style=\"color: rgb(51, 51, 51);\">∈</span>V tương ứng với số đỉnh, số cạnh, đỉnh u, đỉnh v; Dòng tiếp theo đưa vào các bộ đôi u∈V, v∈V tương ứng với một cạnh của đồ thị.</p><p>- T, |V|, |E| thỏa mãn ràng buộc: 1≤T≤100; 1≤|V|≤10^3; 1≤|E|≤|V|(|V|-1)/2;</p>",
+  "output_description": "<p>- Đưa ra đường đi từ đỉnh s đến đỉnh t của mỗi test theo thuật toán BFS của mỗi test theokhuôn dạng của ví dụ dưới đây. Nếu không có đáp án, in ra -1.</p>",
+  "samples": [
+    {
+      "input": "1\n6 9 1 6\n1 2 2 5 3 1 3 2 3 5 4 3 5 4 5 6 6 4",
+      "output": "1 2 5 6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:04:49.808176+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 687,
+  "accepted_number": 482,
+  "statistic_info": {
+    "0": 482,
+    "1": 1,
+    "4": 3,
+    "8": 106,
+    "-1": 19,
+    "-2": 76
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

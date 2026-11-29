@@ -1,0 +1,69 @@
+{
+  "id": 5789,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_08",
+  "title": "Biểu thức tương đương",
+  "description": "<p>Cho biểu thức đúng P chỉ bao gồm các phép toán +, -, các toán hạng cùng với các ký tự ‘(’, ‘)’.</p><p>Hãy bỏ tất cả các ký tự ‘(’, ‘)’ trong P để nhận được biểu thức tương đương. Ví dụ với P = a –(b + c) ta có kết quả P = a – b – c .</p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng bộ test T;</p><p>- Những dòng tiếp theo mỗi dòng đưa vào một bộ test. Mỗi bộ test là một biểu thức P được viết trên một dòng.</p><p>- T, P thỏa mãn ràng buộc: 1≤T≤100; 1≤length(P)≤10$^3$</p>",
+  "output_description": "<p>- Đưa ra kết quả mỗi test theo từng dòng.</p>",
+  "samples": [
+    {
+      "input": "2\na–(b+c)\na-(b-c-(d+e))-f",
+      "output": "a-b-c\na-b+c+d+e-f"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:32:53.341776+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 503,
+  "accepted_number": 336,
+  "statistic_info": {
+    "0": 336,
+    "4": 15,
+    "8": 67,
+    "-1": 50,
+    "-2": 35
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

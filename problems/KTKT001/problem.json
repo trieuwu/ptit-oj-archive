@@ -1,0 +1,70 @@
+{
+  "id": 4911,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTKT001",
+  "title": "Xâu nhị phân",
+  "description": "<p style=\"margin-left: 0cm; text-align: justify;\">Giả sử các xâu nhị phânnphần tử được viết theo thứ tự từ điển theo vòngtròn (xâu toàn 1 liền kề với xâu toàn 0). Cho xâu nhị phânXvới số phần tử lànvà một số tự nhiênK, trong đó 0&lt;n≤50 và 0≤K≤2$^n$-2. Hãy viết chương trình tìm xâu nhị phânYsao cho có đúngKxâu nhị phân nằm giữaXvàY(không tínhXvàY).</p><p style=\"margin-left: 0cm; text-align: justify;\">Vídụ:</p><p style=\"margin-left: 0cm; text-align: justify;\">n=2,K=1,X= 01-&gt;Y=11(nằm giữa X và Y có 1 xâu là: 10)</p><p>n=3,K=4,X=101-&gt;Y= 010(nằm giữa X và Y có 4 xâu là: 110, 111,000 và 001)</p>",
+  "input_description": "<p>- Số lượng testcase t (t≥1).</p><p>- Mỗi testcase gồm 02 dòng, dòng đầu ghi 2 số n, K cách nhau bởi ít nhất 1 dấu cách và dòng 2 ghi xâu nhị phân X.<br /></p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi xâu nhị phânnphần tửYtìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n3 5\n010\n10 1000\n1010101010\n",
+      "output": "000\n1010010011\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:37:21.302367+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 280,
+  "accepted_number": 178,
+  "statistic_info": {
+    "0": 178,
+    "1": 6,
+    "4": 5,
+    "8": 18,
+    "-1": 37,
+    "-2": 36
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

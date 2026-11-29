@@ -1,0 +1,68 @@
+{
+  "id": 5778,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON4_39",
+  "title": "PHẦN TỬ KHÁC NHAU",
+  "description": "<p>Cho hai mảng đã được sắp xếp A[] và B[] gồm N và N-1 phần tử. Các phần tử của mảng A[] chỉ khác mảng B[] một phần tử duy nhất. Hãy tìm vị trí của phần tử khác nhau giữa A[] và B[].<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm 3 dòng: dòng thứ nhất đưa vàosố N; dòng tiếp theo đưa vào N số của mảng A[];dòng tiếp theo đưa vào N-1 số của mảngB[]; các số được viết cách nhau một vài khoảng trống.</p><p>T, N, A[i], B[i] thỏa mãn ràng buộc: 1≤T≤100; 1≤ N≤10^7; 0≤ A[i]≤10^18.</p>",
+  "output_description": "<p><span style=\"color: rgb(51, 51, 51);\">Đưa ra kết quả mỗi test theo từng dòng</span><br /></p>",
+  "samples": [
+    {
+      "input": "2 7\n2 4 6 8 9 10 12\n2 4 6 8 10 12\n6\n3 5 7 9 11 13\n3 5 7 11 13",
+      "output": "5\n4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:30:31.181098+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 337,
+  "accepted_number": 272,
+  "statistic_info": {
+    "0": 272,
+    "1": 2,
+    "-1": 41,
+    "-2": 22
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 6668,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA3E_16",
+  "title": "SỐ NÚT LÁ CÂY NHỊ PHÂN (ĐỆ QUY)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết một hàm đệ quy để đếm số lượng nút lá trong một cây nhị phân. Nút lá là nút không có con trái và con phải</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên không âm N, là tổng số giá trị trong mảng biểu diễn cây (0 &lt;= N &lt;=200). Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách, là các giá trị của các nút (bao gồm -1 cho nút null). Giá trị nút hợp lệ (không phải -1) nằm trong khoảng từ 0 đến 1000.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu(test case), in ra trên một dòng duy nhất tổng số nút lá trong cây.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n1 2 3 -1 -1 4 5",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:58:01.209071+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 336,
+  "accepted_number": 66,
+  "statistic_info": {
+    "0": 66,
+    "1": 2,
+    "4": 6,
+    "8": 29,
+    "-1": 207,
+    "-2": 26
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

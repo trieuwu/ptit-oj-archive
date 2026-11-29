@@ -1,0 +1,65 @@
+{
+  "id": 6602,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_2",
+  "title": "ĐẾM SỐ THÀNH PHẦN LIÊN THÔNG TRONG ĐỒ THỊ VÔ HƯỚNG",
+  "description": "<p><span style=\"color: rgb(27, 28, 29);\">Cho một đồ thị vô hướng gồm N đỉnh và M cạnh. Hãy viết chương trình đếm số lượng thành phần liên thông có trong đồ thị. Hai đỉnh được gọi là liên thông nếu có một đường đi giữa chúng. Một thành phần liên thông là một tập hợp các đỉnh mà mọi cặp đỉnh trong đó đều liên thông với nhau, và không có đỉnh nào trong tập hợp này liên thông với bất kỳ đỉnh nào bên ngoài tập hợp.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa số lượng testcase t (t≥1).</span></p><p><span style=\"color: rgb(27, 28, 29);\">Với mỗi testcase:</span></p><p><span style=\"color: rgb(27, 28, 29);\">- Dòng đầu tiên chứa hai số nguyên N vàM (1≤N≤1000, 0≤M≤N×(N−1)/2).</span></p><p><span style=\"color: rgb(27, 28, 29);\">- M dòng tiếp theo, mỗi dòng chứa hai số nguyên u và v (1≤u,v≤N, u=v) biểu thị một cạnh nối giữa đỉnh u và đỉnh v.</span></p>",
+  "output_description": "<p><span style=\"color: rgb(27, 28, 29);\">Với mỗi testcase, in ra trên một dòng riêng số lượng thành phần liên thông trong đồ thị.</span><br /></p>",
+  "samples": [
+    {
+      "input": "2\n5 2\n1 2\n3 4\n3 0",
+      "output": "3\n3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T16:07:05.142421+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,68 @@
+{
+  "id": 5805,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "SCTDL075",
+  "title": "Hình thành mảng đích",
+  "description": "<p style=\"margin-left: 0cm; text-align: justify;\">Bạn được cung cấpmột mảng số nguyên target. Bạn có một mảng số nguyên initialcó cùng kích thướctargetvới tất cả các phần tử ban đầu bằng không. Trong một thao tác, bạn có thểchọn bất kỳ mảng con nào từ đó initialvà tăng từng giá trị lên một. Trả về sốlượng thao tác tối thiểu để tạo thành một targetmảng từ initial. Các trường hợpthử nghiệm được tạo sao cho câu trả lời khớp với số nguyên 32 bit.</p><p style=\"margin-left: 0cm; text-align: justify;\">Ví dụ: Đầu vào:target = [1,2,3,2,1]</p><p style=\"margin-left: 0cm;\">Đầu ra: 3</p><p style=\"margin-left: 0cm;\">Giải thích: Chúng ta cần ít nhất 3 thao tác đểtạo mảng mục tiêu từ mảng ban đầu.</p><p style=\"margin-left: 0cm;\">[ 0,0,0,0,0 ] tăng 1 từ chỉ số 0 đến4 (bao gồm).</p><p style=\"margin-left: 0cm;\">[1, 1,1,1 ,1] tăng 1 từ chỉ số 1 đến3 (bao gồm).</p><p style=\"margin-left: 0cm;\">[1,2, 2 ,2,1] tăng 1 tại chỉ số 2.</p><p>[1,2,3,2,1] mảng mục tiêu được hình thành</p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcaset(t≥1).</p><p>- Mỗi testcase nhập vào một mảng đích (target)</p>",
+  "output_description": "<p>- Vớimỗi test đưa ra kết quả tìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n1 2 3 2 1\n",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:37:18.201457+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 146,
+  "accepted_number": 98,
+  "statistic_info": {
+    "0": 98,
+    "4": 4,
+    "-1": 29,
+    "-2": 15
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

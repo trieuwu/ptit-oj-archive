@@ -1,0 +1,71 @@
+{
+  "id": 1788,
+  "tags": [
+    "Quy hoạch động"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "QHD001",
+  "title": "Tổng các chữ số trong khoảng",
+  "description": "<p>Cho hai số nguyên dương $n$và $m$($1≤n≤m≤10^{16}$).Hãy tính tổng các chữ số của các số trong khoảngtừ $n$đến $m$.</p><p>Ví dụ:</p><p>$n=10$, $m=15$: Các số trong khoảng 10 đến 15 là: 10, 11, 12,13, 14 và 15.</p><p>Tổng các chữ số = 1+0 + 1+1 + 1+2 + 1+3 + 1+4 + 1+5 =21</p>",
+  "input_description": "<p>- Số lượng testcase $t (t≥1)$.</p><p>- Với mỗi testcase, nhập vào 2 số theo tuần tự số nguyên dương $n$ và $m$. Mỗi số cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi giá trị tổng các chữ số tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n10 15\n0 10",
+      "output": "21\n46"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2023-02-19T12:02:38.357769+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 495,
+  "accepted_number": 182,
+  "statistic_info": {
+    "0": 182,
+    "1": 1,
+    "3": 2,
+    "4": 18,
+    "8": 179,
+    "-1": 60,
+    "-2": 53
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

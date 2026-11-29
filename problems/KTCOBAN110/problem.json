@@ -1,0 +1,71 @@
+{
+  "id": 5007,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN110",
+  "title": "Tìm số",
+  "description": "<p>Cho trước một số N. Hãy tìm số nguyên dương nhỏ nhất có đúng N ước.<br /></p>",
+  "input_description": "<div class=\"simditor-table\"><span style=\"color: rgb(51, 51, 51);\">Dòng đầu tiên nhập vào số lượng test T (T&lt;20)</span></div><div class=\"simditor-table\"><span style=\"color: rgb(51, 51, 51);\">Các dòng tiếp theo ứng với mỗi bộ test nhập vào một số nguyên N duy nhất (1≤n≤1000).</span><br /></div>",
+  "output_description": "<p>ứng với mỗi test in ra số nguyên dương nhỏ nhất (không vượt quá $10^{18}$) có đúng N ước. Biết rằng kết quả của các test luôn nằm trong giới hạn của đề.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n4",
+      "output": "6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:50.647008+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 520,
+  "accepted_number": 54,
+  "statistic_info": {
+    "0": 54,
+    "1": 17,
+    "3": 2,
+    "4": 10,
+    "8": 298,
+    "-1": 91,
+    "-2": 48
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 5793,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON4_28",
+  "title": "SẮP XẾP KANGURU",
+  "description": "<p>Có N con kanguru trong vườn thú, con thứ i có chiều cao bằng A[i]. Con kanguru có chiều cao X có thể chứa được một con có chiều cao bằng Y trong túi của nó nếu như X &gt;= 2*Y.</p><p>Một con đã chứa một con kanguru rồi, thì không thể nhảy vào túi một con kanguru khác.</p><p>Bầy Kanguru rất thích chơi trốn tìm, vì vậy chúng thường xuyên nhảy vào túi của nhau. Các bạn hãy tính toán xem trong trường hợp tối ưu, số con kanguru nhìn thấy trong vườn thú ít nhất bằng bao nhiêu?</p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng bộ test T (T ≤ 20). Mỗi test gồm số nguyên N (1 ≤ N ≤ 100 000).</p><p>Dòng tiếp theo gồm N số nguyên A[i] (1 ≤ A[i] ≤ 100 000).</p>",
+  "output_description": "<p>Với mỗi test, in ra đáp án trên một dòng<br /></p>",
+  "samples": [
+    {
+      "input": "2 8\n2 5 7 6 9 8 4 2\n8\n9 1 6 2 6 5 8 3",
+      "output": "5\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:32:53.405581+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 359,
+  "accepted_number": 227,
+  "statistic_info": {
+    "0": 227,
+    "1": 1,
+    "4": 1,
+    "8": 21,
+    "-1": 74,
+    "-2": 35
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,69 @@
+{
+  "id": 4921,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTBDS007",
+  "title": "Biểu diễn số thành tổng của các số luỹ thừa của 2",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên không âm N (0≤N≤500). Hãy đếm số cách biểu diễn Nthành tổng của các số luỹ thừa của 2, không tính hoán vị.</p><p style=\"margin-left: 0in; text-align: justify;\">Ví dụ:</p><p style=\"margin-left: 0in; text-align: justify;\">N=4, có 4 cách biểu diễn là:</p><p style=\"text-align: justify;\">4 = 2^2</p><p style=\"text-align: justify;\">4 = 2^1+2^1</p><p style=\"text-align: justify;\">4 = 2^1+2^0+2^0</p><p style=\"text-align: justify;\">4 = 2^0+2^0+2^0+2^0</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</p><p>- Với mỗi testcase, nhập vào số nguyên không âm N.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết số cách tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n4\n10\n",
+      "output": "4\n14"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:41:58.007639+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 297,
+  "accepted_number": 211,
+  "statistic_info": {
+    "0": 211,
+    "4": 13,
+    "8": 17,
+    "-1": 30,
+    "-2": 26
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

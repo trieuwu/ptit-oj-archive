@@ -1,0 +1,69 @@
+{
+  "id": 6546,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_7",
+  "title": "HÀNG CHỜ IN ẤN (MINH HỌA QUEUE)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng hàng chờ in ấn (print queue) dùng Hàng đợi (Queue). Người dùng gửi tài liệu (SEND &lt;document_name&gt;) vào cuối Queue. Máy in lấy tài liệu (PRINT) từ đầu Queue (FIFO).<br />Chương trình xử lý lệnh, sau SEND in trạng thái Queue, sau PRINT in tài liệu đang in và trạng thái Queue còn lại.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumOperations (1 &lt;= &lt;= 100). NumOperations dòng tiếp theo, mỗi dòng là một lệnh: SEND &lt;document_name&gt; (chuỗi, độ dài 1-20), PRINT.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: SEND &lt;document_name&gt;: In tên tài liệu trong Queue (đầu đến cuối), cách nhau dấu cách, 1 dòng. PRINT: Nếu Queue không rỗng, in &quot;Printing: [document_name]&quot;, 1 dòng. Nếu Queue rỗng trước PRINT, in &quot;Queue is empty&quot;, 1 dòng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\nSEND Doc1\nSEND Report\nPRINT\nSEND FinalDoc\nPRINT",
+      "output": "Doc1\nDoc1 Report\nPrinting: Doc1\nReport FinalDoc\nPrinting: Report"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:48:00.627310+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 26,
+  "accepted_number": 1,
+  "statistic_info": {
+    "0": 1,
+    "1": 2,
+    "4": 4,
+    "8": 10,
+    "-1": 9
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

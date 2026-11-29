@@ -1,0 +1,65 @@
+{
+  "id": 6636,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_5",
+  "title": "Cài đặt thuật toán Merge Sort",
+  "description": "<p>Em hãy cài đặt thuật toán Merge Sort (Sắp xếp trộn) để sắp xếp một mảng các số nguyên theo thứ tự tăng dần. Merge Sort là một thuật toán sắp xếp dựa trên kỹ thuật chia để trị (Divide and Conquer). Thuật toán hoạt động như sau:</p><p>1. **Chia (Divide):** Chia mảng thành hai mảng con bằng nhau (hoặc gần bằng nhau).</p><p>2. **Trị (Conquer):** Đệ quy sắp xếp từng mảng con.</p><p>3. **Kết hợp (Merge):** Trộn hai mảng con đã được sắp xếp lại thành một mảng được sắp xếp duy nhất.</p><p>Yêu cầu là triển khai hàm Merge Sort sao cho nó đọc dữ liệu đầu vào là một mảng các số nguyên, áp dụng thuật toán Merge Sort và in ra mảng đã được sắp xếp.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên `t`, cho biết số lượng bộ dữ liệu (test case) cần xử lý (`t &gt;= 1`).</p><p>Đối với mỗi bộ dữ liệu:</p><p>- Dòng đầu tiên: Chứa một số nguyên `N`, là kích thước của mảng (`1 &lt;= N &lt;= 1000`).</p><p>- Dòng thứ hai: Chứa `N` số nguyên, cách nhau bởi dấu cách, là các phần tử của mảng. Các phần tử có giá trị trong khoảng `[-1000, 1000]`.</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra `N` số nguyên của mảng đã được sắp xếp theo thứ tự tăng dần, cách nhau bởi dấu cách, trên một dòng riêng.</p><p>Lưu ý: Nếu kích thước mảng `N` bằng 0 (mặc dù theo giới hạn `N &gt;= 1`, nhưng để tuân thủ yêu cầu &quot;Nếu không có giá trị nào, in ra -1.&quot;), hãy in ra `-1`.</p>",
+  "samples": [
+    {
+      "input": "1\n5\n3 1 4 1 5",
+      "output": "1 1 3 4 5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:52:22.008687+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

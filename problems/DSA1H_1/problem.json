@@ -1,0 +1,65 @@
+{
+  "id": 6538,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA1H_1",
+  "title": "TÍNH STOCK SPAN",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Cho chuỗi giá cổ phiếu hàng ngày. Tính &quot;span&quot; cho mỗi ngày i. Span ngày i là số ngày liên tiếp trước đó (bao gồm cả ngày i) mà giá nhỏ hơn hoặc bằng giá ngày i.<br />Ví dụ: Giá [100, 80, 60, 70, 60, 75, 85] -&gt; Span [1, 1, 1, 2, 1, 4, 6].<br />Chương trình nhận chuỗi giá, in chuỗi span.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương N (số ngày, 1 &lt;= N &lt;= 10000). Dòng tiếp theo chứa N số nguyên không âm, cách nhau bởi dấu cách, là giá cổ phiếu (0 &lt;= giá &lt;=1000).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất N số nguyên, cách nhau bởi dấu cách, là giá trị span tương ứng cho mỗi ngày.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n100 80 60 70 60 75 85",
+      "output": "1 1 1 2 1 4 6"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:31:58.478858+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

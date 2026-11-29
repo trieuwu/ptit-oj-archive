@@ -1,0 +1,65 @@
+{
+  "id": 6565,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4H_50",
+  "title": "CHIA TẬP SỐ (PARTITION PROBLEM) BẰNG ĐỆ QUY (QUAY LUI)",
+  "description": "<p>Cho một tập hợp các số nguyên dương. Hãy viết một hàm đệ quy (sử dụng kỹ thuật quay lui) để kiểm tra xem có thể chia tập hợp này thành hai tập con có tổng các phần tử bằng nhau hay không.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên chứa số lượng testcase t (t≥1). Với mỗi testcase:</p><ul><li>Dòng đầu tiên chứa một số nguyên N (1≤N≤20) là số lượng phần tử trong tập hợp.</li><li>Dòng thứ hai chứa N số nguyên dương a1​, a2​,..., an ​(1≤ai​≤1000) là các phần tử của tập hợp, cách nhau bởi dấu cách.</li></ul>",
+  "output_description": "<p>Với mỗi testcase, in ra trên một dòng riêng &quot;YES&quot; nếu có thể chia tập hợp thành hai tập con có tổng bằng nhau, và &quot;NO&quot; nếu ngược lại.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n4\n1 5 11 5\n3\n1 5 3",
+      "output": "YES\nNO"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:27:53.353623+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

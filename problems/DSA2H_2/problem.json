@@ -1,0 +1,66 @@
+{
+  "id": 6537,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2H_2",
+  "title": "HÌNH CHỮ NHẬT LỚN NHẤT TRONG HISTOGRAM",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Cho mảng số nguyên không âm là chiều cao cột liền kề trong histogram (chiều rộng mỗi cột 1). Tìm diện tích hình chữ nhật lớn nhất nằm trong histogram.<br />Hình chữ nhật có cạnh dưới trên trục hoành, giới hạn chiều cao bởi cột thấp nhất trong phạm vi chiều rộng.<br />Chương trình nhận mảng chiều cao, in diện tích lớn nhất.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương N (số cột, 1 &lt;= N &lt;= 10000). Dòng tiếp theo chứa N số nguyên không âm, cách nhau bởi dấu cách, là chiều cao (0 &lt;= chiều cao &lt;= 1000).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất một số nguyên là diện tích hình chữ nhật lớn nhất có thể tạo thành.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n6 2 5 4 5 1 6",
+      "output": "12"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:30:14.197616+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 4,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

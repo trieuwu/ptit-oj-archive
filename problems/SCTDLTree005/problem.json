@@ -1,0 +1,69 @@
+{
+  "id": 5819,
+  "tags": [
+    "SCTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "SCTDLTree005",
+  "title": "Tìm kiếm trên cây nhị phân",
+  "description": "<p style=\"margin-left: 0cm; text-align: justify;\">Tên trộm lại tìmcho mình một địa điểm mới để thực hiện hành vi trộm cắp của mình. Chỉ có một lốivào khu vực này, được gọi là root. Bên cạnh đó root, mỗi ngôi nhà có một và chỉmột ngôi nhà cha mẹ. Sau một hồi tham quan, tên trộm thông minh nhận ra rằng tấtcả các ngôi nhà ở nơi này đều tạo thành một cây nhị phân. Nó sẽ tự động liên lạcvới cảnh sát nếu hai ngôi nhà liên kết trực tiếp bị đột nhập trong cùng mộtđêm. Với root cây nhị phân, hãy trả lại số tiền tối đa mà tên trộm có thể cướpmà không báo cảnh sát .</p><p style=\"margin-left: 0cm; text-align: justify;\">Ví dụ: số tiển tốiđa x=3+3+1=7</p><p style=\"margin-left: 0cm; text-align: justify;\"><img alt=\"image.png\" src=\"/public/upload/bf47db7a4e.png\" width=\"554\" height=\"485\" /><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcaset(t≥1).</p><p>- Mỗi testcase nhập vào một mảng biểu diễn cây nhịphân trong đó -1 biểu thị nút cha không có nút lá.</p>",
+  "output_description": "<p>- Vớimỗi test đưa ra kết quả tìm được<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 2 3 -1 3 -1 1\n",
+      "output": "7"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:39:30.262640+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 377,
+  "accepted_number": 0,
+  "statistic_info": {
+    "1": 1,
+    "4": 8,
+    "8": 139,
+    "-1": 208,
+    "-2": 21
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

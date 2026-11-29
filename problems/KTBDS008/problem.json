@@ -1,0 +1,69 @@
+{
+  "id": 4922,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTBDS008",
+  "title": "Biểu diễn số thành tổng của các số chẵn",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương N (1≤N≤$10^9$). Hãy đếm số cách biểu diễn N thành tổng của các số nguyên dương chẵn, tính cả các hoán vị. Do kết quả có thể rất lớn nên hãy tính theo số dư của phép chia của số cách biểu diễn cho $10^9$+7.</p><p style=\"margin-left: 0in; text-align: justify;\">Ví dụ:</p><p style=\"margin-left: 0in; text-align: justify;\">N=6, có 4 cách biểu diễn là:</p><p style=\"text-align: justify;\">6 = 6</p><p style=\"text-align: justify;\">6 = 4+2</p><p style=\"text-align: justify;\">6 = 2+4</p><p style=\"text-align: justify;\">6 = 2+2+2</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</p><p>- Với mỗi testcase, nhập vào số nguyên dương N.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết kết quảtìm được. Nếu không biểu diễn được thì ghi ra ra kết quả là -1.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n5\n6\n",
+      "output": "-1\n4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:41:58.024259+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 487,
+  "accepted_number": 233,
+  "statistic_info": {
+    "0": 233,
+    "1": 5,
+    "8": 58,
+    "-1": 154,
+    "-2": 37
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

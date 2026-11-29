@@ -1,0 +1,66 @@
+{
+  "id": 6530,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_2",
+  "title": "TRUNG TỐ SANG HẬU TỐ",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết chương trình chuyển đổi một biểu thức toán học ở dạng trung tố (infix notation) sang dạng hậu tố (postfix notation).<br />Biểu thức trung tố đầu vào rất đơn giản, chỉ bao gồm:</span></p><ul><li><span style=\"color: rgb(26, 28, 30);\">Các toán hạng là các số nguyên một chữ số (từ 0 đến 9).</span></li><li><span style=\"color: rgb(26, 28, 30);\">Các toán tử là</span><span style=\"color: rgb(26, 28, 30);\">+</span><span style=\"color: rgb(26, 28, 30);\">(cộng) và</span><span style=\"color: rgb(26, 28, 30);\">-</span><span style=\"color: rgb(26, 28, 30);\">(trừ).</span></li><li><span style=\"color: rgb(26, 28, 30);\">Không chứa dấu ngoặc đơn</span><span style=\"color: rgb(26, 28, 30);\">(</span><span style=\"color: rgb(26, 28, 30);\">và</span><span style=\"color: rgb(26, 28, 30);\">)</span><span style=\"color: rgb(26, 28, 30);\">.</span></li><li><span style=\"color: rgb(26, 28, 30);\">Các thành phần (toán hạng, toán tử) trong biểu thức được phân tách bằng dấu cách.</span></li></ul><p><span style=\"color: rgb(26, 28, 30);\">Sử dụng cấu trúc dữ liệu ngăn xếp (Stack) để thực hiện quá trình chuyển đổi.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">, cho biết số lượng bộ dữ liệu (test case) cần xử lý.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Sau đó, đối với mỗi bộ dữ liệu (test case):</span></p><ul><li><span style=\"color: rgb(26, 28, 30);\">Một dòng duy nhất chứa biểu thức trung tố cần chuyển đổi.</span></li><li><span style=\"color: rgb(26, 28, 30);\">Biểu thức là một chuỗi các ký tự đại diện cho số nguyên một chữ số (</span><span style=\"color: rgb(26, 28, 30);\">0</span><span style=\"color: rgb(26, 28, 30);\">-</span><span style=\"color: rgb(26, 28, 30);\">9</span><span style=\"color: rgb(26, 28, 30);\">) và toán tử (</span><span style=\"color: rgb(26, 28, 30);\">+</span><span style=\"color: rgb(26, 28, 30);\">,</span><span style=\"color: rgb(26, 28, 30);\">-</span><span style=\"color: rgb(26, 28, 30);\">), cách nhau bởi dấu cách.</span></li><li><span style=\"color: rgb(26, 28, 30);\">Độ dài của biểu thức (tổng số toán hạng và toán tử) không vượt quá 50.</span></li><li><span style=\"color: rgb(26, 28, 30);\">Giả định biểu thức đầu vào luôn hợp lệ theo định dạng đã mô tả.</span></li></ul>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất biểu thức hậu tố tương ứng. Các toán hạng và toán tử trong biểu thức hậu tố phải được phân tách bằng dấu cách.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n1 + 2 - 3\n",
+      "output": "1 2 + 3 -"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:07:22.226875+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 3,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,69 @@
+{
+  "id": 5781,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_03",
+  "title": "Đảo từ",
+  "description": "<p>Cho một xâu ký tự str bao gồm nhiều từ trong xâu. Hãy đảo ngược từng từ trong xâu?<br /></p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng bộ test T;</p><p>- Những dòng tiếp theo mỗi dòng đưa vào một bộ test. Mỗi bộ test là một dòng ghi lại</p><p>nhiều từ trong xâu str.</p><p><span style=\"color: rgb(51, 51, 51);\">-</span><span style=\"color: rgb(51, 51, 51);\">T, str thỏa mãn ràng buộc: 1≤T≤100; 2≤length(str)≤10^6</span><br /></p>",
+  "output_description": "<p>- Đưa ra kết quả mỗi test theo từng dòng.</p>",
+  "samples": [
+    {
+      "input": "2\nABC DEF\n123 456",
+      "output": "CBA FED\n321 654"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:30:31.252142+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 660,
+  "accepted_number": 246,
+  "statistic_info": {
+    "0": 246,
+    "1": 7,
+    "4": 7,
+    "-1": 354,
+    "-2": 46
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

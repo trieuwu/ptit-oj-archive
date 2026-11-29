@@ -1,0 +1,67 @@
+{
+  "id": 6632,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_9",
+  "title": "Dãy Fibonacci",
+  "description": "<p>Dãy Fibonacci là một dãy số trong đó mỗi số là tổng của hai số đứng trước nó, bắt đầu bằng 0 và 1. Các số đầu tiên trong dãy Fibonacci là: 0, 1, 1, 2, 3, 5, 8, 13, 21, ...</p><p>Công thức truy hồi:</p><p>F(0) = 0</p><p>F(1) = 1</p><p>F(n) = F(n-1) + F(n-2) với n &gt; 1</p><p>Bài toán yêu cầu tính số Fibonacci thứ n(F(n)) sử dụng phương pháp Quy hoạch động với kỹ thuật ghi nhớ (memoization).Phương pháp này tránh việc tính toán lại các giá trị đã được tính trước đó bằng cách lưu trữ chúng lại.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là t, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng đầu tiên: Chứa một số nguyên không âm n.</p><p>- n là chỉ số của số Fibonacci cần tính (F(n)). Số này sẽ từ 0 đến 40.</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra trên một dòng riêng số Fibonacci thứ n tương ứng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n10\n5",
+      "output": "55\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:45:31.447072+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 5,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "-1": 1,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

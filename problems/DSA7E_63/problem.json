@@ -1,0 +1,65 @@
+{
+  "id": 6622,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_63",
+  "title": "BIỂU DIỄN BẰNG ĐỒ THỊ CÓ HƯỚNG",
+  "description": "<p>Trong hệ thống quản lý môn học, một số môn học yêu cầu sinh viên phải hoàn thành các môn học tiên quyết trước khi có thể đăng ký. Mối quan hệ này có thể được biểu diễn bằng một đồ thị có hướng, trong đó mỗi môn học là một đỉnh và một cạnh có hướng từ môn A đến môn B biểu thị A là môn tiên quyết của B. Nhiệm vụ của bạn là, với mỗi môn học được yêu cầu, hãy xác định số lượng môn học tiên quyết trực tiếp mà nó có.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là t, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng đầu tiên: Chứa một số N, là tổng số môn học trong hệ thống. Các môn học sẽ được đánh số từ 0 đến N-1. (N sẽ từ 1 đến100).</p><p>- Dòng thứ hai: Chứa N chuỗi (tên môn học), cách nhau bởi dấu cách.</p><p>- Dòng tiếp theo: Chứa một số M, là tổng số mối quan hệ tiên quyết trực tiếp. (M sẽ từ 0 đến N*(N-1)/2).</p><p>- M dòng tiếp theo: Mỗi dòng chứa hai chuỗi `mon_tien_quyet mon_sau`, cách nhau bởi dấu cách, biểu thị `mon_tien_quyet` là môn tiên quyết của `mon_sau`.</p><p>- Dòng tiếp theo: Chứa một số Q, cho biết có bao nhiêu yêu cầu truy vấn bạn cần trả lời cho bộ dữ liệu này. (Q sẽ từ 1 đến 100).</p><p>- Q dòng tiếp theo: Mỗi dòng chứa một chuỗi `mon_can_kiem_tra`. Đây là tên của môn học mà bạn cần tìm số lượng môn tiên quyết trực tiếp của nó.</p>",
+  "output_description": "<p>Với mỗi yêu cầu truy vấn (`mon_can_kiem_tra`), in ra trên một dòng riêng số lượng môn học tiên quyết trực tiếp của nó. Nếu tên môn học không tồn tại trong danh sách, in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n4\nToan_CC CTDL_GT Lap_trinh_CB Cau_truc_roi_rac\n3\nLap_trinh_CB CTDL_GT\nToan_CC CTDL_GT\nCau_truc_roi_rac CTDL_GT\n2\nCTDL_GT\nLap_trinh_CB",
+      "output": "3\n0"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T17:53:26.837853+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

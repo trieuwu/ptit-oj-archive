@@ -1,0 +1,65 @@
+{
+  "id": 6529,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_5",
+  "title": "PHẦN TỬ NHỎ NHẤT KẾ TIẾP BÊN PHẢI",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Cho một mảng các số nguyên, với mỗi phần tử tại vị trí</span><span style=\"color: rgb(26, 28, 30);\">i</span><span style=\"color: rgb(26, 28, 30);\">, hãy tìm phần tử đầu tiên ở bên phải nó (tức là tại vị trí</span><span style=\"color: rgb(26, 28, 30);\">j &gt; i</span><span style=\"color: rgb(26, 28, 30);\">) mà có giá trị nhỏ hơn giá trị của phần tử tại</span><span style=\"color: rgb(26, 28, 30);\">i</span><span style=\"color: rgb(26, 28, 30);\">. Nếu không tồn tại phần tử nào như vậy ở bên phải, kết quả cho phần tử tại</span><span style=\"color: rgb(26, 28, 30);\">i</span><span style=\"color: rgb(26, 28, 30);\">là -1.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Sử dụng cấu trúc dữ liệu ngăn xếp (Stack) để giải quyết bài toán này một cách hiệu quả (thường là trong thời gian O(N), với N là kích thước mảng).</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trìnhsẽ đọc một số nguyên dương</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">, cho biết số lượng bộ dữ liệu (test case) cầnxử lý.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Sau đó, đối với mỗi bộ dữ liệu (test case):</span></p><ul><li><span style=\"color: rgb(26, 28, 30);\">Dòng đầu tiên chứa một số nguyên dương</span><span style=\"color: rgb(26, 28, 30);\">N</span><span style=\"color: rgb(26, 28, 30);\">, là kích thước của mảng (1 &lt;= N &lt;= 1000).</span></li><li><span style=\"color: rgb(26, 28, 30);\">Dòng tiếp theo chứa</span><span style=\"color: rgb(26, 28, 30);\">N</span><span style=\"color: rgb(26, 28, 30);\">số nguyên, cách nhau bởi dấu cách, là các phần tử của mảng. Các phần tử có giá trị nằm trong khoảng từ 0 đến 1000.</span></li></ul>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất</span><span style=\"color: rgb(26, 28, 30);\">N</span><span style=\"color: rgb(26, 28, 30);\">số nguyên, cách nhau bởi dấu cách, là kết quả tương ứng cho từng phần tử trong mảng gốc (phần tử nhỏ nhất kế tiếp bên phải, hoặc -1 nếu không có), theo đúng thứ tự xuất hiện trong mảng gốc.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n4 5 2 10 8\n",
+      "output": "2 2 -1 8 -1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:03:26.132111+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

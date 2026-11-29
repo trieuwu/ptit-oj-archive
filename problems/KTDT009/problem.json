@@ -1,0 +1,68 @@
+{
+  "id": 4882,
+  "tags": [
+    "ktlt"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDT009",
+  "title": "N quân hậu 001",
+  "description": "<p>N Hậu là bài toán đặt N quân hậu trên một bàn cờ N×N sao cho không có hai quân hậu nào tấn công lẫn nhau. Ví dụ, sau đây là một giải pháp cho vấn đề 4 Queen.<br /></p><p><img alt=\"image.png\" src=\"/public/upload/1bbba8b195.png\" width=\"370\" height=\"278\" /><br /></p>",
+  "input_description": "<p>Dòng đầu tiên là số lượng test T (0&lt;T&lt;10) - Mỗi dòng tiếp theo chứa một số nguyên N tương ứng với mỗi  test (3&lt;N&lt;=15).<br /></p>",
+  "output_description": "<p>- Với mỗi test,ghi ra kết quả tìm được trên 1 dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5",
+      "output": "Q . . . .\n. . . Q .\n. Q . . .\n. . . . Q\n. . Q . .\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:20:30.067348+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 409,
+  "accepted_number": 0,
+  "statistic_info": {
+    "1": 10,
+    "4": 10,
+    "-1": 361,
+    "-2": 28
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

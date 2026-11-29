@@ -1,0 +1,65 @@
+{
+  "id": 6590,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7M_35",
+  "title": "HỆ THỐNG LẬP KẾ HOẠCH DỌN DẸP ĐƯỜNG PHỐ ĐƠN GIẢN",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Một thành phố có các giao lộ được nối với nhau bằng các con đường. Đội xe dọn dẹp muốn tìm một lộtrình bắt đầu từ một giao lộ bất kỳ, đi quatất cảcác con đường trong thành phốđúng một lần, và cuối cùng quay trở lại giao lộ xuất phát. Mỗi con đường là một đoạn nối hai giao lộ và có thể đi lại theo cả hai chiều. Nhiệm vụ của bạn là xác định xem liệu một lộ trình như vậy có tồn tại hay không, và nếu có, hãy tính tổng chiều dài của lộ trình đó (tức là tổng số con đường đã đi qua).</span></p><p><span style=\"color: rgb(26, 28, 30);\">Chúng ta có thể mô hình hóa mạng lưới đường phố này bằng một đồ thị vô hướng. Mỗi giao lộ là một đỉnh, và mỗi con đường là một cạnh nối hai đỉnh. Bài toán đặt ra là kiểm tra xem đồ thị có chứa một<b>chu trình Euler</b>hay không. Chu trình Euler là một chu trình đơn giản trong đồ thị đi qua mỗi cạnhđúng một lần.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số, gọi là</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">sẽ là 1 hoặc lớn hơn).</span></p><p><span style=\"color: rgb(26, 28, 30);\">Sau đó, đối với mỗi bộ dữ liệu (testcase):</span></p><p style=\"margin-left: 36pt;\"><span style=\"color: rgb(26, 28, 30);\">●</span><span style=\"color: rgb(26, 28, 30);\">Dòng đầu tiên: Chứa hai số,</span><span style=\"color: rgb(26, 28, 30);\">N</span><span style=\"color: rgb(26, 28, 30);\">và M</span><span style=\"color: rgb(26, 28, 30);\">, cách nhau bởi dấucách.</span></p><p style=\"margin-left: 72pt;\"><span style=\"color: rgb(26, 28, 30);\">○</span><span style=\"color: rgb(26, 28, 30);\">N</span><span style=\"color: rgb(26, 28, 30);\">là tổng số giao lộ trong thành phố (đỉnh của đồ thị). Số này sẽ từ 1 đến 100. Các giao lộ sẽ được đánh số lần lượt là 0, 1, 2, ..., đến N-1.</span></p><p style=\"margin-left: 72pt;\"><span style=\"color: rgb(26, 28, 30);\">○</span><span style=\"color: rgb(26, 28, 30);\">M</span><span style=\"color: rgb(26, 28, 30);\">là tổng số con đường (cạnh của đồ thị). Số này sẽ từ 0 đến N*(N-1)/2 (đồ thị đơn không có cạnh bội).</span></p><p style=\"margin-left: 36pt;\"><span style=\"color: rgb(26, 28, 30);\">●</span><span style=\"color: rgb(26, 28, 30);\">M</span><span style=\"color: rgb(26, 28, 30);\">dòng tiếp theo: Mỗi dòng chứa hai số</span><span style=\"color: rgb(26, 28, 30);\">u</span><span style=\"color: rgb(26, 28, 30);\">và</span><span style=\"color: rgb(26, 28, 30);\">v</span><span style=\"color: rgb(26, 28, 30);\">, cách nhau bởi dấu cách, biểu thị có một con đường nối trực tiếp giữa giao lộ</span><span style=\"color: rgb(26, 28, 30);\">u</span><span style=\"color: rgb(26, 28, 30);\">và giao lộ</span><span style=\"color: rgb(26, 28, 30);\">v</span><span style=\"color: rgb(26, 28, 30);\">. Con đường này là hai chiều (vô hướng). Không có con đường nào nối một giao lộ với chính nó (không có khuyên/self-loop). Có thể có nhiều con đường nối cùng một cặp giao lộ (đồ thị đa cung - multigraph).</span></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu, in ra trên một dòng riêng tổng số con đường</span><span style=\"color: rgb(26, 28, 30);\">M</span><span style=\"color: rgb(26, 28, 30);\">nếu tồn tại một lộ trình đi quatất cảcác con đường đúng một lần và quay về điểm xuất phát. Nếu không tồn tại lộ trình như vậy, in ra -1.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n4 4\n0 1\n1 2\n2 3\n3 0\n1\n5 3\n0 1\n1 2\n3 4",
+      "output": "4\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T00:12:06.136958+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

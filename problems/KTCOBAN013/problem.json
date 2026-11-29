@@ -1,0 +1,70 @@
+{
+  "id": 4963,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN013",
+  "title": "Biến đổi dương",
+  "description": "<p>Cho một dãy số nguyên $A_1​,A_2​, ...,A_N$​. Bạn có thể thực hiện phép biến đổi sau với số lần tùy ý (có thể không thực hiện lần nào):</p><ul><li>Chọn một vị trí $i, i$từ $1$ đến $N$, và đảo dấu $A_i$​ (tức là thay thế $A_i$​ bởi $−A_i$​)</li></ul><p>Hãy cho biết số phép biến đổi ít nhất cần thực hiện, để dãy thu được thỏa mãn tính chất sau:</p><ul><li>Tích của hai phần tử bất kì trong dãy đều là số nguyên dương (nói cách khác, với mỗi cặp $(i,j)$ thỏa mãn $1≤i&lt;j≤N$, ta có $A_i​×A_j​&gt;0$).</li></ul>",
+  "input_description": "<p>- Số lượng testcase $t(t≥1)$.</p><p>- Với mỗi testcase:</p><ul><li>Dòng đầu tiên gồm số nguyên $N(2≤N≤10000)$ - số phần tử của dãy $A$.</li></ul><ul><li>Dòng thứ hai gồm $N$số nguyên $A_1​,A_2​,...,A_N​ (−1000≤Ai​≤1000)$ của dãy $A$.</li></ul>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi ra một số nguyên duy nhất là số phép biến đổi ít nhất cần thực hiện. Trong trường hợp không có cách biến đổi, hãy in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n3\n1 2 -3\n4\n1 2 3 4\n5\n1 3 9 0 -2",
+      "output": "1\n0\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:14:30.072207+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 460,
+  "accepted_number": 266,
+  "statistic_info": {
+    "0": 266,
+    "1": 4,
+    "4": 22,
+    "8": 112,
+    "-1": 17,
+    "-2": 39
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

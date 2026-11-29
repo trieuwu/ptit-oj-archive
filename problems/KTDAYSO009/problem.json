@@ -1,0 +1,69 @@
+{
+  "id": 4934,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDAYSO009",
+  "title": "Chênh lệch lớn nhất giữa 0 và 1 trong dãy nhị phân",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho một dãy nhị phân N phần tử B={b1, b2, …, bN}. Hãy chênh lệch tối đa của bít 0 và bít 1 (hiệu số giữa số bít 0 và số bít 1 là lớn nhất) trong các dãy con của dãy. Trong trường hợp không có bít 0 nào thì ghi kết quả là -1.</p><p>Ví dụ:B = &quot;11000010001&quot; thì kết quả ra là: 6 vì dãy con từ chỉ số 2 đến chỉ số 9 (“00001000”), có 7 bít 0 và chỉ có 1 bít 1 nên hiệu số = 6.</p>",
+  "input_description": "<p style=\"margin-left: 0in;\"><span style=\"color: rgb(51, 51, 51);\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</span></p><p>- Với mỗi testcase, nhập vào dãy nhị phân B.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết giá trị tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n11000010001\n11111\n",
+      "output": "6\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:46:22.680473+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 273,
+  "accepted_number": 171,
+  "statistic_info": {
+    "0": 171,
+    "4": 3,
+    "8": 22,
+    "-1": 49,
+    "-2": 28
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

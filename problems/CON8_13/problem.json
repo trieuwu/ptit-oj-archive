@@ -1,0 +1,68 @@
+{
+  "id": 5702,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_13",
+  "title": "TÌM SỐ K THỎA MÃN ĐIỀU KIỆN",
+  "description": "<p>Cho hai số nguyên dương L, R. Hãy đưa ra số các số K trong khoảng [L, R] thỏa mãn điều kiện:</p><p>- Tất cả các chữ số của K đều khác nhau.</p><p>- Tất cả các chữ số của K đều nhỏ hơn hoặc bằng 5.</p><p>Ví dụ với L = 4, R = 13 ta có 5 số thỏa mãn yêu cầu là 4, 5, 10, 12, 13,</p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng test T.</p><p>- Dòng tiếp theo đưa vào các bộ test. Mỗi bộ test được là một cặp L, R được viếttrên một dòng.</p><p>- T, L, R thỏa mãn ràng buộc: 1≤T≤100; 0≤L≤R≤10^5</p>",
+  "output_description": "<p>- Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n4 13\n100 1000",
+      "output": "5\n100"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:13:22.805519+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 69,
+  "accepted_number": 49,
+  "statistic_info": {
+    "0": 49,
+    "1": 1,
+    "-1": 9,
+    "-2": 10
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

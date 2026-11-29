@@ -1,0 +1,70 @@
+{
+  "id": 4947,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTNHIPHAN001",
+  "title": "Đếm dãy nhị phân",
+  "description": "<p style=\"text-align: justify;\">Xét tập tất cả các dãy số nhị phân có $n$phần tử được sắp xếp theo thứ tự từ điển $A={a[0], …,a[2^n-1]}$. Hãy cho biết có bao nhiêu dãy nhị phân nằm giữa hai dãy nhị phân $n$phần tử $x$và $y$cho trước.</p><p style=\"text-align: justify;\">Ví dụ:</p><p style=\"text-align: justify;\">$n=3  x=000, y=010$: có 01 dãy nằm giữa là $001$</p><p>$n=3  x=100, y=001$: có 02 dãy nằm giữa là: $010, 011$</p>",
+  "input_description": "<p style=\"text-align: justify;\">- Số lượng testcase $t(t≥1)$.</p><p>- Với mỗi testcase, nhập vào một số nguyên dương $n$với $1 ≤n≤64$ và hai dãy nhị phân $x$và $y$. Trong đó, $n$phần tử nhị phân của mỗi dãy được viết liền nhau, hai dãy viết cách nhau bởi 1 dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi số dãy nhị phân nằm giữa.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n3 000 010\n3 100 001",
+      "output": "1\n2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:08:36.733544+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 597,
+  "accepted_number": 136,
+  "statistic_info": {
+    "0": 136,
+    "1": 8,
+    "4": 5,
+    "8": 298,
+    "-1": 85,
+    "-2": 65
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

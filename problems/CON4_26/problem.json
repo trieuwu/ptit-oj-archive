@@ -1,0 +1,69 @@
+{
+  "id": 5792,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON4_26",
+  "title": "Hệ số K",
+  "description": "<p>Cho hai số A, B ở hệ cơ số K. Hãy tính tổng hai số đó ở hệ cơ số K<br /></p>",
+  "input_description": "<p>Dong đầu tiên nhập số lượng testcase&gt;=1</p><p>Với mỗi test nhập vào 1 dòng ghi 2 số K, A, B</p><p>(2≤K≤10; A và B nếu biểu diễn trong hệ cơ số 10 đều nhỏ hơn 10^9)</p>",
+  "output_description": "<p>In ra kết quả ứng với từng testcase</p>",
+  "samples": [
+    {
+      "input": "1\n2 1 10",
+      "output": "11"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:32:53.390249+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 443,
+  "accepted_number": 133,
+  "statistic_info": {
+    "0": 133,
+    "4": 9,
+    "8": 180,
+    "-1": 102,
+    "-2": 19
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

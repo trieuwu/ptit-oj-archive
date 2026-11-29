@@ -1,0 +1,68 @@
+{
+  "id": 6621,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_64",
+  "title": "SƠ ĐỒ BAY THẲNG",
+  "description": "<p>Một hãng hàng không có các đường bay thẳng giữa các thành phố. Yêu cầu của bạn là biểu diễn mạng bay này bằng danh sách kề (adjacency list) và sau đó in ra danh sách kề.</p><p>**Thông tin chi tiết:**</p><p>***Các thành phố:** Hà Nội (HAN), TP.HCM (SGN), Đà Nẵng (DAD).</p><p>***Các đường bay thẳng:**</p><p>*HAN nối với SGN</p><p>*HAN nối với DAD</p><p>*SGN nối với DAD</p>",
+  "input_description": "<p>Dữ liệu vào được cung cấp theo định dạng sau:</p><p>*Dòng đầu tiên chứa hai số nguyên `N` và `M`, lần lượt là số lượng thành phố và số lượng đường bay thẳng.</p><p>*`N` dòng tiếp theo, mỗi dòng là tên của một thành phố.</p><p>*`M` dòng tiếp theo, mỗi dòng chứa hai tên thành phố `U` và `V`, biểu thị có đường bay thẳng giữa `U` và `V`. (Các đường bay là hai chiều).</p>",
+  "output_description": "<p>In ra danh sách kề của mạng bay. Mỗi dòng bắt đầu bằng tên thành phố, theo sau là dấu hai chấm `:`, và sau đó là danh sách các thành phố mà nó có đường bay thẳng tới, cách nhau bởi dấu phẩy `,` và một khoảng trắng. Các thành phố trong danh sách kề phải được sắp xếp theo thứ tự bảng chữ cái.<br /></p><p>Nếu một thành phố không có đường bay nào (đơn lập), hãy in ra tên thành phố đó và dấu hai chấm, sau đó là một dòng trống.<br /></p>",
+  "samples": [
+    {
+      "input": "3 3\nHAN\nSGN\nDAD\nHAN SGN\nHAN DAD\nSGN DAD",
+      "output": "DAD: HAN, SGN\nHAN: DAD, SGN\nSGN: DAD, HAN"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T17:49:18.301621+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 23,
+  "accepted_number": 5,
+  "statistic_info": {
+    "0": 5,
+    "8": 16,
+    "-1": 1,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

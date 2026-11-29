@@ -1,0 +1,67 @@
+{
+  "id": 6619,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_66",
+  "title": "Biểu diễn liên kết website bằng Ma trận kề",
+  "description": "<p>Trong một hệ thống các trang web, mỗi trang web có thể liên kết đến các trang web khác. Chúng ta muốn biểu diễn mối quan hệ liên kết này bằng một cấutrúc dữ liệu phù hợp, cụ thể là Ma trận kề. Ma trận kề sẽ cho biết trang nào liên kết trực tiếp đến trang nào. Nếu trang `i` có liên kết đến trang `j`, giá trị tại vị trí `[i][j]` của ma trận sẽ là 1; ngược lại là 0.</p><p>Nhiệm vụ của bạn là đọc thông tin về các trang web và các liên kết giữa chúng, sau đó xây dựng và in ra ma trận kề tương ứng.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là `t`, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (`t` sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>-Dòng đầu tiên: Chứa một số nguyên `N`, là tổng số trang web trong hệ thống. Các trang web sẽ được đánh số từ 0, 1, 2, ..., đến `N-1`. (`N` sẽ từ 1 đến 10).</p><p>-Dòng tiếp theo: Chứa một số nguyên `M`, là tổng số liên kết giữa các trang web. (`M` sẽ từ 0 đến`N*(N-1)`).</p><p>-`M` dòng tiếp theo: Mỗi dòng chứa hai số nguyên `u` và `v`, cách nhau bởi dấu cách, biểu thị có một liên kết từ trang `u` đến trang `v`. Liên kết là một chiều (có hướng).</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra một ma trận kề kích thước `N x N`. Mỗi hàng của ma trận là một dòng, các phần tử trên cùng một hàng cách nhau bởi dấu cách.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3 2\n0 1\n0 2",
+      "output": "0 1 1\n0 0 0\n0 0 0"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T17:41:07.090011+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 4,
+  "accepted_number": 1,
+  "statistic_info": {
+    "0": 1,
+    "4": 1,
+    "-1": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

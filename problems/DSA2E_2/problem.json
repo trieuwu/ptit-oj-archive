@@ -1,0 +1,65 @@
+{
+  "id": 6551,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_2",
+  "title": "LỊCH SỬ DUYỆT WEB (NÚT BACK)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Mô phỏng chức năng lịch sử duyệt web (nút &quot;Back&quot;). Khi truy cập trang mới (VISIT &lt;url&gt;), URL được đẩy vào Stack. Nút &quot;Back&quot; sẽ lấy URL hiện tại (đỉnh Stack) ra, và quay về trang trước (đỉnh mới của Stack).</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumCommands (1 &lt;= &lt;= 1000). NumCommands dòng tiếp theo, mỗi dòng là một lệnh: VISIT &lt;url&gt; (chuỗi, độ dài 1-50), BACK (không tham số).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: VISIT &lt;url&gt;: Không in. BACK: Nếu Stack không rỗng,lấy URL đỉnh ra, in &quot;Back to: [url_trước]&quot;. Nếu rỗng, in &quot;Cannot go back&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n6\nVISIT google.com\nVISIT github.com\nBACK\nVISIT docs.github.com\nBACK\nBACK",
+      "output": "Back to: google.com\nBack to: google.com\nCannot go back"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T23:13:53.089168+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

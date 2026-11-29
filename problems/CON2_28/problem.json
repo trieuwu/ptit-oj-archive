@@ -1,0 +1,71 @@
+{
+  "id": 5747,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON2_28",
+  "title": "TỔ HỢP SỐ CÓ TỔNG BẰNG X",
+  "description": "<p>Cho mảng A[] gồm N số nguyên dương phân biệt và số X. Nhiệm vụ của bạn là tìm phép tổ</p><p>hợp các số trong mảng A[] có tổng bằng X. Các số trong mảng A[] có thể được sử dụng nhiều</p><p>lần. Mỗi tổ hợp các số của mảng A[] được in ra theo thứ tự không giảm các số. Ví dụ với A[]</p><p>= {2, 4, 6, 8}, X = 8 ta có các tổ hợp các số như sau:</p><p>[2, 2, 2, 2], [2, 2, 4], [2, 6], [4, 4], [8].</p>",
+  "input_description": "<p>Input:</p><ul><li>Dòng đầu tiên đưa vào số lượng bộ test T.</li><li>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test gồm hai phần: phần thứ nhất là hai số N và X; dòng tiếp theo đưa vào N số của mmảng A[]; các số được viết cách nhau một vài khoảng trống.</li><li>T, N, X, A[i] thỏa mãn ràng buộc: 1≤T ≤10; 1≤X, A[i]≤100. N ≤ 20.</li></ul>",
+  "output_description": "<p>Output:</p><ul><li>Đưa ra kết quả mỗi test theo từng dòng. Mỗi đường tổ hợp được bao bởi cặp kýtự [, ]. Đưa ra -1 nếu không có tổ hợp nào thỏa mãn yêu cầu bài toán.</li></ul>",
+  "samples": [
+    {
+      "input": "1\n4 8\n2 4 6 8",
+      "output": "[2 2 2 2] [2 2 4] [2 6] [4 4] [8]"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:24:22.305044+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 892,
+  "accepted_number": 293,
+  "statistic_info": {
+    "0": 293,
+    "1": 19,
+    "3": 3,
+    "4": 10,
+    "8": 27,
+    "-1": 494,
+    "-2": 46
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,71 @@
+{
+  "id": 4925,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTFIBO001",
+  "title": "Tìm số thứ n không thuộc dãy Fibonacci",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương N (1≤N≤$10^9$). Hãy tìm số tự nhiên thứ n không thuộc dãy Fibonacci.</p><p style=\"margin-left: 0in; text-align: justify;\">Ví dụ: Dãy Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89,141, …</p><p style=\"margin-left: 0in; text-align: justify;\">N=2, số thứ 2 không thuộc dãy Fibonacci là 6</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">Số lượng testcase t (0&lt;t&lt;$10^3$).</p><p>- Vớimỗi testcase, nhập vào số nguyên dương N.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng một testcase, cho biết kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n2\n5\n",
+      "output": "6\n10"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:41:58.073787+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 758,
+  "accepted_number": 295,
+  "statistic_info": {
+    "0": 295,
+    "1": 14,
+    "3": 7,
+    "4": 12,
+    "8": 278,
+    "-1": 108,
+    "-2": 44
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

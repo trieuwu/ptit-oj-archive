@@ -1,0 +1,67 @@
+{
+  "id": 6566,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4H_47",
+  "title": "TÌM ĐỘ DÀI DÃY CON CHUNG DÀI NHẤT (LCS) BẰNG ĐỆ QUY CÓ NHỚ",
+  "description": "<p>Cho hai chuỗi ký tự<span style=\"color: rgb(24, 128, 56);\">s1</span>và<span style=\"color: rgb(24, 128, 56);\">s2</span>. Viết một hàm đệ quy có sử dụng kỹ thuật ghi nhớ (memoization) để tìm độ dài của dãy con chung dài nhất (Longest Common Subsequence - LCS) của hai chuỗi này. Một dãy con chung là một dãy các ký tự xuất hiện theo cùng thứ tự (không nhất thiết liên tiếp) trong cả hai chuỗi.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên chứa số lượng testcase t (t≥1). Với mỗi testcase: - Dòng đầu tiên chứa chuỗi<span style=\"color: rgb(24, 128, 56);\">s1</span>. -Dòng thứ hai chứa chuỗi<span style=\"color: rgb(24, 128, 56);\">s2</span>. - Độ dài của cả hai chuỗi không vượt quá 50.<br /></p>",
+  "output_description": "<p>Với mỗi testcase, in ra trên một dòng riêng độ dài của dãy con chung dài nhất của hai chuỗi.<br /></p>",
+  "samples": [
+    {
+      "input": "2\nAGGTAB\nGXTXAYB\nABCDGH\nAEDFHR",
+      "output": "4\n3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:31:06.780634+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 11,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "4": 1,
+    "-1": 7
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

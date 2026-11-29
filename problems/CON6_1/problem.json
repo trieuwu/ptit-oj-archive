@@ -1,0 +1,70 @@
+{
+  "id": 5783,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_1",
+  "title": "Sắp xếp xen kẽ",
+  "description": "<p>Cho mảng A[] gồm n số nguyên khác nhau. Hãy đưa ra các phần tử của mảng theo khuôn dạng lớn nhất, nhỏ nhất, lớn thứ hai, nhỏ thứ 2, … Ví dụ với A[] = {9, 7, 12, 8, 6, 5} ta đưa ra : 12, 5, 9, 6, 8, 7.<br /></p>",
+  "input_description": "<p><span style=\"color: rgb(51, 51, 51);\">Dòng đầu tiên đưa vào số lượng bộ test T.</span></p><p><span style=\"color: rgb(51, 51, 51);\">Những dòng kế tiếp đưa vào T bộ test. Mỗi bộ test gồm hai dòng: dòng đầu tiên là số phần tử của mảng n; dòng tiếp theo là n số A [i] của mảng A [];các số được viết cách nhau một vài khoảng trống.</span></p><p><span style=\"color: rgb(51, 51, 51);\">T, n thỏa mãn ràng buộc: 1≤ T ≤100; 1≤ n ≤10$^3$.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(51, 51, 51);\">Đưa ra kết quả mỗi test theo từng dòng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "2\n7\n7 1 2 3 4 5 6\n8\n1 6 9 4 3 7 8 2",
+      "output": "7 1 6 2 5 3 4\n9 1 8 2 7 3 6 4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:30:31.288817+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 580,
+  "accepted_number": 64,
+  "statistic_info": {
+    "0": 64,
+    "1": 1,
+    "4": 1,
+    "8": 4,
+    "-1": 481,
+    "-2": 29
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

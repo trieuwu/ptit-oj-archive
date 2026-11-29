@@ -1,0 +1,66 @@
+{
+  "id": 6663,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA3H_2",
+  "title": "XOAY TRÁI TRONG BST",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Cho một cây nhị phân tìm kiếm (BST). Viết hàm thực hiện phép xoay trái (left rotation) tại một nút x trong cây. Sau khi xoay, cây vẫn phải thỏa mãn tính chất của BST.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Chương trình nhận số node N, dãy giá trị node để xây BST(bằng cách chèn tuần tự), và giá trị nút x cần xoay trái. In kết quả duyệt trung thứ tự (inorder) của cây sau khi xoay.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên: Số lượng node trong cây N (1 &lt;= N &lt;= 1000).Dòng thứ 2: N số nguyên phân biệt là các node của cây BST (được chèn tuần tự từ trái sang phải). Dòng thứ 3: Giá trị nút x mà bạn cần thực hiện phép xoay trái tại đó.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng kết quả duyệt trung thứ tự (inorder) của cây sau khi xoay trái tại nút x, các giá trị cách nhau bởi dấu cách.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n10 5 15 12 18 17 20\n15",
+      "output": "5 10 12 15 17 18 20"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:49:18.866602+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 39,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "-1": 35
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

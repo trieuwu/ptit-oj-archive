@@ -1,0 +1,70 @@
+{
+  "id": 4962,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN012",
+  "title": "Số đối xứng gần nhất",
+  "description": "<p>Một số nguyên dương được gọi là số đối xứng nếu khi viết các chữ số của nó (trong hệ thập phân) theo thứ tự ngược lại ta vẫn được chính số đó.</p><p>Cho một số nguyên dương n trong hệ cơ số 10 (1≤n≤$10^{15}$). Hãy tìm số đối xứng gần nhất có hiệu số tuyệt đối với số đã cho là nhỏ nhất. Nếu có hai số cùng cho hiệu số tuyệt đối nhỏ nhất bằng nhau thì đưa ra cả hai kết quả.</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1).</p><p>Với mỗi bộ test, nhập vào số nguyên dương n.</p>",
+  "output_description": "<p>Với mỗi bộ test, in ra trên một dòng các kết quả tìm được, nếu có nhiều hơn một kết quả thì in cách nhau bởi một dấu cách theo trật tự từ bé đến lớn.</p>",
+  "samples": [
+    {
+      "input": "2\n10\n1234",
+      "output": "9 11\n1221"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:14:30.046664+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 577,
+  "accepted_number": 213,
+  "statistic_info": {
+    "0": 213,
+    "1": 9,
+    "4": 3,
+    "8": 227,
+    "-1": 77,
+    "-2": 48
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

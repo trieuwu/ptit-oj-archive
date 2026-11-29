@@ -1,0 +1,65 @@
+{
+  "id": 6539,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_24",
+  "title": "ĐẾM BÀI HÁT TRONG PLAYLIST (DSLK ĐƠN)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Dựa trên cấu trúc DSLK đơn đã sử dụng để quản lý playlist nhạc trong bài toán trước (bài14), viết một hàm để đếm tổng số bài hát hiện có trong playlist.<br />Nhắc lại: Playlist nhạc được biểu diễn bằng một DSLK đơn, mỗi nút chứa tên bài hát (chuỗi). Bài hát mới được thêm vào cuối danh sách.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Chương trình của bạn sẽ nhận vào danh sách các tên bài hát (được cung cấp trên một dòng duy nhất), xây dựng playlist bằng DSLK đơn, và cuối cùng in ra tổng số bài hát trong playlist đó bằng cách sử dụng hàm đếm.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa các chuỗi ký tự (tên bài hát), cách nhau bởi dấu cách. Đây là danh sách các bài hát cần thêm vào playlist theo thứ tự. Mỗi tên bài hát là chuỗi không dấu cách, độ dài 1-20. Dòng input này có thể trống (nếu không có bài hát nào). Tổng số bài hát trên một dòng không vượt quá 100.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau khi đã thêm tất cả các bài hát vào playlist bằng DSLK đơn, in ra trên một dòng duy nhất một số nguyên là tổng số bài hát trong playlist đó.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\nSongA SongB SongC",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:33:56.864267+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

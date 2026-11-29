@@ -1,0 +1,67 @@
+{
+  "id": 4984,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTGTBT003",
+  "title": "Biểu thức căn-giai thừa",
+  "description": "<p>Với số nguyên n(1≤n≤20). Tính giá trị biểu thức:<br /></p><p>$S(n) = \\sqrt[n+1]{n!+\\sqrt[n]{(n-1)!+...\\sqrt[3]{2!+\\sqrt{1!}}}}$</p><p>(S(n) có n dấu căn).<br /></p>",
+  "input_description": "<p>- Số lượng testcase t(t≥1).</p><p>- Với mỗi testcase, nhập vào một số nguyên dương n.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase ghi một giá trị củaS(n)với 3 chữ số sau dấu phẩy.</p>",
+  "samples": [
+    {
+      "input": "2\n1\n2",
+      "output": "1.000\n1.442"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:22:25.276532+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 502,
+  "accepted_number": 98,
+  "statistic_info": {
+    "0": 98,
+    "-1": 379,
+    "-2": 25
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 5762,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_20",
+  "title": "Đếm cặp theo điều kiện",
+  "description": "<p>Cho mảng A[] gồm n số nguyên dương và số k. Nhiệm vụ của bạn là đếm số các cặp phần tử có hiệu nhỏ hơn k. Ví dụ A[] = {1, 10, 4, 2 }, k=3 ta nhận được kết quả là 2 tương ứng với hiệu các cặp (1, 2), (4, 2).<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào T bộ test. Mỗi bộ test gồm hai dòng: dòng đầu tiên đưavào n, tương ứng với số phần tử của mảng A[] và số k; dòng tiếp theo là n số A[i] ;</p><p>các số được viết cách nhau một vài khoảng trống.</p><p>T, n, A[i] thỏa mãn ràng buộc: 1≤ T ≤100; 1≤ n ≤10^4; 1≤ k ≤10^3; 1≤ A[i] ≤10^5.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng<br /></p>",
+  "samples": [
+    {
+      "input": "2\n4 3\n1 10 4 2\n3 5\n2 3 4",
+      "output": "2\n3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:27:01.385877+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 315,
+  "accepted_number": 224,
+  "statistic_info": {
+    "0": 224,
+    "1": 1,
+    "4": 15,
+    "8": 3,
+    "-1": 53,
+    "-2": 19
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

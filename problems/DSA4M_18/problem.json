@@ -1,0 +1,65 @@
+{
+  "id": 6554,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4M_18",
+  "title": "LIỆT KÊ TẤT CẢ TẬP CON (QUAY LUI)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Cho một tập hợp gồm N số nguyên dương phân biệt. Yêu cầu viết chương trình sử dụng phương pháp đệ quy kết hợp với kỹ thuật quay lui (backtracking) để liệt kê tất cả các tập con (bao gồm cả tập hợp rỗng) của tập hợp đã cho.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. (t&gt;= 1).</span></p><p><span style=\"color: rgb(26, 28, 30);\">Đối với mỗi bộ dữ liệu:<br />Dòng đầu tiên chứa một số nguyên không âm N, là số lượng phần tử trong tập hợp. (0 &lt;= N &lt;= 15).<br />Nếu N &gt; 0, dòng thứ hai chứa N số nguyên dương phân biệt, cách nhau bởi dấu cách, là các phần tử của tập hợp. Giá trị các phần tử nằm trong khoảng [1,1000].</span></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đối với mỗi bộ dữ liệu:<br />In ra tất cả 2^N tập con của tập hợp đã cho. Mỗi tập con được in trên một dòng riêng biệt.<br />Các phần tử trong mỗi tập con được in trên cùng một dòng, cách nhau bởi dấu cách.<br />Tập hợp rỗng được in ra bằng một dòng trống.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n3\n10 20 30",
+      "output": "30\n20\n20 30\n10\n10 30\n10 20\n10 20 30"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T12:47:27.936974+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

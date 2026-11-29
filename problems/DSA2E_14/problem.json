@@ -1,0 +1,68 @@
+{
+  "id": 6543,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2E_14",
+  "title": "PLAYLIST NHẠC ĐƠN GIẢN (DSLK ĐƠN)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Thiết kế và cài đặt Playlist nhạc đơn giản dùng DSLK đơn. Mỗi nút lưu tên bài hát (chuỗi). Hỗ trợ: ADD &lt;song_name&gt; (thêm vào cuối), SHOW (in playlist từ đầu đến cuối).</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumCommands (1 &lt;= &lt;= 100). NumCommands dòng tiếp theo, mỗi dòng là một lệnh: ADD &lt;song_name&gt; (chuỗi không dấu cách, độ dài 1-20), SHOW.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: ADD &lt;song_name&gt;: Không in. SHOW: In tên bài hát trong DSLK (đầu đến cuối), cách nhau dấu cách, 1 dòng (hoặc dòng trống nếu rỗng).</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\nADD Song1\nADD Song2\nSHOW\nADD Song3\nSHOW",
+      "output": "Song1 Song2\nSong1 Song2 Song3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:42:23.294940+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 13,
+  "accepted_number": 6,
+  "statistic_info": {
+    "0": 6,
+    "1": 1,
+    "4": 1,
+    "-1": 5
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

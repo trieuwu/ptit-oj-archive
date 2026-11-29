@@ -1,0 +1,70 @@
+{
+  "id": 5752,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON1_06",
+  "title": "SINH HOÁN VỊ",
+  "description": "<p>Cho số nguyên dương N. Nhiệm vụ của bạn là hãy liệt kê tất cả các hoán vị của 1, 2, .., N. Ví</p><p>dụ với N = 3 ta có kết quả: 123, 132, 213, 231, 312, 321.</p>",
+  "input_description": "<p>Input:</p><ul><li>Dòng đầu tiên đưa vào số lượng test T.</li><li>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test là một số tự nhiên N được viết trên một dòng.</li><li>T, n thỏa mãn ràng buộc: 1≤T, N≤10.</li></ul>",
+  "output_description": "<p>Output:</p><ul><li>Đưa ra kết quả mỗi test theo từng dòng.</li></ul>",
+  "samples": [
+    {
+      "input": "2 \n2 \n3",
+      "output": "12 21\n123 132 213 231 312 321"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:24:23.654061+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 1053,
+  "accepted_number": 7,
+  "statistic_info": {
+    "0": 7,
+    "1": 4,
+    "4": 10,
+    "8": 710,
+    "-1": 241,
+    "-2": 81
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,69 @@
+{
+  "id": 4861,
+  "tags": [
+    "oop"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTPOINT",
+  "title": "Distance between two points",
+  "description": "<p>Implement Point class as indicated:</p><p><img alt=\"points.png\" src=\"/public/upload/993890e025.png\" width=\"800\" height=\"299.409681227863\" /><br /></p><p>You are given a list of points in 2-dimensional coordinate. Write a program to compute the distance between any two points in the list.</p>",
+  "input_description": "<p>The first line is $N$: the size of the list.</p><p>$N$ lines, each contains two values representing $x, y$ coordinates</p>",
+  "output_description": "<p>The output file consists of $N$ lines.</p><p>The $j^{th}$ value in the $i^{th}$ line is the distance between the $i^{th}$ and $j^{th}$ point in the list.</p><p><span style=\"color: rgb(51, 51, 51);\"><span style=\"color: rgb(51, 51, 51);\">The distances are written with two digits in their decimal.</span></span></p>",
+  "samples": [
+    {
+      "input": "2\n0 0\n0 1",
+      "output": "0.00 1.00\n1.00 0.00"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:08:10.736105+08:00",
+  "last_update_time": null,
+  "time_limit": 3000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 123,
+  "accepted_number": 66,
+  "statistic_info": {
+    "0": 66,
+    "4": 3,
+    "8": 1,
+    "-1": 45,
+    "-2": 8
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

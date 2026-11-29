@@ -1,0 +1,70 @@
+{
+  "id": 5733,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON5_11",
+  "title": "Số CATALAN",
+  "description": "<p>Catalan Number là dãy số thỏa mãn biểu thức:<br /></p><p><img alt=\"image.png\" src=\"/public/upload/8a2dfd9f53.png\" width=\"768\" height=\"87\" /><br /></p><p>Dưới đây là một số số Catalan với n=0, 1,2,.. : 1, 1, 2, 5, 14, 42, 132, 429,… Cho số tự nhiên N. Nhiệm vụ của bạn là đưa ra số Catalan thứ N.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào các bộ test. Mỗi bộ test là một số nguyên n.</p><p>T, n thỏa mãn ràng buộc: 1 ≤ T ≤ 100; 1 ≤ n ≤ 100.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "3 \n5 \n4\n10",
+      "output": "42\n14\n16796"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:19:50.644017+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 403,
+  "accepted_number": 326,
+  "statistic_info": {
+    "0": 326,
+    "1": 9,
+    "4": 6,
+    "8": 5,
+    "-1": 47,
+    "-2": 10
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

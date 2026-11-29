@@ -1,0 +1,70 @@
+{
+  "id": 5649,
+  "tags": [
+    "Algorithms"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "BT004",
+  "title": "Đường đi nhỏ nhất của quân mã",
+  "description": "<p style=\"margin-left: 0cm; text-align: justify;\">Cho bảng số nguyên không âm có kích thước $NxN$ (0&lt;$N$≤100). Tìm giá trị đường đi nhỏnhất của quân mã xuất phát từ vị trí ($x_1$, $y_1$) đến vị trí ($x_2$, $y_2$) với 1≤$x_1$, $x_2$, $y_1$, $y_2$≤$N$ trên bảng số biết rằng:</p><p style=\"margin-left: 0cm; text-align: justify;\">1) Quân mã di chuyển theo luật cờ quốc tế (xem hình minh họa), và</p><p style=\"margin-left: 0cm; text-align: justify;\">2) Giá trị đường đi được tính bằng tổng giá trị của các ô đi qua.</p><p><img alt=\"image.png\" src=\"/public/upload/b28d9f8c4b.png\" width=\"251\" height=\"251\" /><br /></p>",
+  "input_description": "<p style=\"margin-left: 0cm;\">- Số lượng testcase $t$($t≥1$).</p><p>- Với mỗi testcase, nhập vào số nguyên dương $N$, bảng số kích thước $NxN$ và hai cặp số ($x_1$, $y_1$) và ($x_2$, $y_2$). Mỗi số cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi một giá trị đường đi tìm được. Nếu không đến được thì ghi -1.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n1 　2　　 3　 4　 5\n6　 7 　　8　 9 　10\n11　12　 13 　14　 15\n16 　17 　18 　19 　20\n21 　22　 23　 24　 25\n1  1  5  5",
+      "output": "53"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:00:48.876902+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 305,
+  "accepted_number": 180,
+  "statistic_info": {
+    "0": 180,
+    "1": 4,
+    "4": 9,
+    "8": 22,
+    "-1": 66,
+    "-2": 24
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

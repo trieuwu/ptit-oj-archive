@@ -1,0 +1,68 @@
+{
+  "id": 2510,
+  "tags": [
+    "bai tap vi du"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KCONGHAISO",
+  "title": "Cong hai so",
+  "description": "<p>Cho hai so a va b. Tinh Tong hai so</p>",
+  "input_description": "<p>Dong dau tien la so luong bai test t</p><p>Moi dong tiep theo la nhap vao 2 so a, b</p>",
+  "output_description": "<p>moi dong tuong ung voi ket qua tong cua a va b</p>",
+  "samples": [
+    {
+      "input": "3\n2 5\n1 6\n2 3",
+      "output": "7\n7\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2023-08-22T18:09:17.768777+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 602,
+  "accepted_number": 0,
+  "statistic_info": {
+    "1": 2,
+    "4": 23,
+    "-1": 516,
+    "-2": 61
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

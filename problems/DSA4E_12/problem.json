@@ -1,0 +1,65 @@
+{
+  "id": 6576,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_12",
+  "title": "TỔNG CÁC CHỮ SỐ (ĐỆ QUY)",
+  "description": "<p>Yêu cầu: Viết một hàm đệ quy để tính tổng giá trị của tất cả các chữ số của một số nguyên Chương trình của bạn sẽ nhận vào một số nguyên dương N và sử dụng hàm đệ quy đã viết để tính tổng các chữ số của nó.<br /></p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa một số nguyên dương N (1 &lt;= N &lt;=10^18).<br /></p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên là tổng các chữ số của N.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n123456789012345678",
+      "output": "81"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:52:46.366928+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 6,
+  "accepted_number": 6,
+  "statistic_info": {
+    "0": 6
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

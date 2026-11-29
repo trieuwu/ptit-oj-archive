@@ -1,0 +1,69 @@
+{
+  "id": 5767,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON6_3",
+  "title": "Đổi chỗ ít nhất",
+  "description": "<p>Cho mảng A[] gồm n phần tử. Hãy tìm số phép đổi chỗ ít nhất giữa các phần tử của mảng để mảng A[] được sắp xếp. Ví dụ với A[] = {4, 3, 2, 1} ta cần thực hiện ít nhất 2 phép đổi chỗ: Swap(A[0], A[3]), Swap(A[1], A[2]).<br /></p>",
+  "input_description": "<p>Dòng đầu tiên đưa vào số lượng bộ test T.</p><p>Những dòng kế tiếp đưa vào T bộ test. Mỗi bộ test gồm hai dòng: dòng đầu tiên là sốphần tử của mảng n và X; dòng tiếp theo là n số A [i] của mảng A [];các số được viết</p><p>cách nhau một vài khoảng trống.</p><p>T, n thỏa mãn ràng buộc: 1≤ T ≤100; 1≤ n ≤103.</p>",
+  "output_description": "<p>Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2 4\n4 3 2 1\n5\n1 5 4 3 2",
+      "output": "2\n2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:28:23.575921+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 352,
+  "accepted_number": 215,
+  "statistic_info": {
+    "0": 215,
+    "4": 1,
+    "8": 60,
+    "-1": 48,
+    "-2": 28
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

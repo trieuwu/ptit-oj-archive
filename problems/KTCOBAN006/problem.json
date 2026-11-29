@@ -1,0 +1,71 @@
+{
+  "id": 1293,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN006",
+  "title": "Số Dư",
+  "description": "<p>Cho ba số nguyên dương $x, m, n$. Từ các số này, số $y$ được tạo ra bằng cách viết lặp đi lặp lại biểu diễn thập phân của số $x$ theo $n$ lần. Hãy tính số dư của phép chia $y$ cho $m$.</p><p>Ví dụ với $x = 12, n = 3, m=8$. Số $y= 121212$, số dư của $y$ khi chia cho 8 là 4.</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng testcaset ($t≥1$).</p><p>- Với mỗi testcase, nhập vào ba số nguyên dương $x, n, m$ với $1≤x, n, m≤$$10^{9}$.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi số dư tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n12 3 8\n",
+      "output": "4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2022-10-14T12:08:28.904813+08:00",
+  "last_update_time": null,
+  "time_limit": 60000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 1097,
+  "accepted_number": 0,
+  "statistic_info": {
+    "1": 208,
+    "2": 1,
+    "3": 7,
+    "4": 209,
+    "8": 8,
+    "-1": 585,
+    "-2": 79
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,68 @@
+{
+  "id": 6522,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_14",
+  "title": "ĐẢO NGƯỢC DANH SÁCH CÔNG VIỆC",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Dựa trên DSLK đơn To-dolist (bài 13), viết hàm đảo ngược thứ tự công việc tại chỗ. Không dùng cấu trúcphụ. Chỉ thay đổi con trỏ next.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trìnhsẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xửlý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một sốnguyên không âm NumTasks (0 &lt;= &lt;= 100). Dòng tiếp theo chứa NumTasks chuỗitên công việc (không dấu cách, độ dài 1-20), cách nhau dấu cách. Dòng input cóthể trống (nếu NumTasks=0).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu(test case), in ra trên một dòng tên công việc trong DSLK sau khi đảo ngược,cách nhau dấu cách. Nếu danh sách ban đầu rỗng, in dòng trống.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n3\nTask1 Task2 Task3\n",
+      "output": "Task3 Task2 Task1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T21:20:11.750223+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 40,
+  "accepted_number": 5,
+  "statistic_info": {
+    "0": 5,
+    "4": 3,
+    "-1": 31,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

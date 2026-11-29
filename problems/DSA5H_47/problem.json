@@ -1,0 +1,67 @@
+{
+  "id": 6642,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5H_47",
+  "title": "Thuật toán nhân ma trận Strassen",
+  "description": "<p><span style=\"color: rgb(27, 28, 29);\">Nhân ma trận là một trong những phép toán nền tảng của đại số tuyến tính, được ứng dụng rộng rãi trong nhiều lĩnh vực khoa học máy tính như đồ họa máy tính, học máy, và các mô phỏng khoa học. Phương pháp nhân ma trận thông thường (naive) cho hai ma trận vuông cấp</span><span style=\"color: rgb(87, 91, 95);\">N x N</span><span style=\"color: rgb(27, 28, 29);\">đòi hỏi</span><span style=\"color: rgb(87, 91, 95);\">8</span><span style=\"color: rgb(27, 28, 29);\">phép nhân và</span><span style=\"color: rgb(87, 91, 95);\">4</span><span style=\"color: rgb(27, 28, 29);\">phép cộng các ma trận con cấp</span><span style=\"color: rgb(87, 91, 95);\">(N/2)x (N/2)</span><span style=\"color: rgb(27, 28, 29);\">, dẫn đến độ phức tạp thời gian là O(N3).</span></p><p><span style=\"color: rgb(27, 28, 29);\">Năm 1969, Volker Strassen đã phát hiện ra một thuật toán chia để trị(divide and conquer) thông minh hơn. Thuật toán của ông chỉ cần</span><span style=\"color: rgb(87, 91, 95);\">7</span><span style=\"color: rgb(27, 28, 29);\">phép nhân đệ quy và</span><span style=\"color: rgb(87, 91, 95);\">18</span><span style=\"color: rgb(27, 28, 29);\">phép cộng hoặc trừ các ma trận con cấp</span><span style=\"color: rgb(87, 91, 95);\">(N/2) x (N/2)</span><span style=\"color: rgb(27, 28, 29);\">. Điều này làm giảm độ phức tạp thời gian xuống còn khoảng O(Nlog_27)approxO(N2.807), một sự cải thiện đáng kể khi</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">lớn.</span></p><p><b><span style=\"color: rgb(27, 28, 29);\">Yêu cầu</span></b><span style=\"color: rgb(27, 28, 29);\">: Cho hai ma trận vuông A và B có kích thước</span><span style=\"color: rgb(87, 91, 95);\">N x N</span><span style=\"color: rgb(27, 28, 29);\">, trong đó</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">là một lũy thừa của 2. Hãy cài đặt thuật toán nhân ma trận của Strassen để tính ma trận tích C= A * B.</span></p>",
+  "input_description": "<p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa một số nguyên</span><span style=\"color: rgb(87, 91, 95);\">t</span><span style=\"color: rgb(27, 28, 29);\">(1 &lt;=</span><span style=\"color: rgb(87, 91, 95);\">t</span><span style=\"color: rgb(27, 28, 29);\">&lt;= 10)– số lượng bộ dữ liệu.</span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Đối với mỗi bộ dữ liệu:</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(27, 28, 29);\">Dòng đầu tiên chứa một số nguyên</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">– kích thước của hai ma trận vuông.</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">sẽ luôn là một lũy thừa của 2 (ví dụ: 1, 2, 4, 8, 16,...) và</span><span style=\"color: rgb(87, 91, 95);\">1 &lt;= N&lt;= 64</span><span style=\"color: rgb(27, 28, 29);\">.</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">dòng tiếp theo, mỗi dòng chứa</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">số nguyên, biểu diễn các phần tử của ma trận A.</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">dòng tiếp theo, mỗi dòng chứa</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">số nguyên, biểu diễn các phần tử của ma trận B.</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(27, 28, 29);\">○</span><span style=\"color: rgb(27, 28, 29);\">Giá trị của các phần tử trong ma trận nằm trong khoảng [-100, 100].</span></p>",
+  "output_description": "<p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Với mỗi bộ dữ liệu, in ra ma trận kết quả C.</span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">Ma trận C được in thành</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">dòng, mỗi dòng chứa</span><span style=\"color: rgb(87, 91, 95);\">N</span><span style=\"color: rgb(27, 28, 29);\">số nguyên, các số cách nhau bởi một dấu cách.</span></p><p style=\"margin-left: 0.5in;\"><span style=\"color: rgb(27, 28, 29);\">●</span><span style=\"color: rgb(27, 28, 29);\">In một dòng trống sau output của mỗi bộ dữ liệu(nếu có nhiều hơn một bộ dữ liệu).</span></p>",
+  "samples": [
+    {
+      "input": "1\n2\n1 2\n3 4\n5 6\n7 8",
+      "output": "19 22\n43 50"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:05:26.997777+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 129,
+  "accepted_number": 0,
+  "statistic_info": {
+    "8": 114,
+    "-1": 14,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

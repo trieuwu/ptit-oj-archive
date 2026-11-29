@@ -1,0 +1,70 @@
+{
+  "id": 5673,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON9_03",
+  "title": "CHUYỂN MA TRẬN KỀ SANG DANH SÁCH KỀ",
+  "description": "<p>Ma trận kề A của một đồ thị vô hướng là một ma trận chỉ có các số 0 hoặc 1 trong đó A[i][j] = 1 có ýnghĩa là đỉnh i kề với đỉnh j (chỉ số tính từ 1).</p><p>Danh sách kề thì liệt kê các đỉnh kề với đỉnh đó theo thứ tự tăng dần.</p><p>Hãy chuyển biểu diễn đồ thị từ dạng ma trận kề sang dạng danh sách kề.</p>",
+  "input_description": "<p>- Dòng đầu tiên chứa số nguyên n – số đỉnh của đồ thị (1 &lt; n ≤ 1000). n dòng tiếp theo, mỗi dòngcó n số nguyên có giá trị 0 và 1 mô tả ma trận kề của đồ thị.</p>",
+  "output_description": "<p>- Gồm n dòng, dòng thứ i chứa các số nguyên là đỉnh có nối với đỉnh i và được sắp xếp tăng dần.</p><p>- Dữ liệu đảm bảo mỗi đỉnh có kết nối với ít nhất 1 đỉnh khác.</p>",
+  "samples": [
+    {
+      "input": "3\n0 1 1\n1 0 1\n1 1 0",
+      "output": "2 3\n1 3\n1 2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:07:50.798099+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 891,
+  "accepted_number": 486,
+  "statistic_info": {
+    "0": 486,
+    "1": 1,
+    "4": 15,
+    "8": 16,
+    "-1": 303,
+    "-2": 70
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

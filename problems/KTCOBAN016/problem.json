@@ -1,0 +1,70 @@
+{
+  "id": 4857,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN016",
+  "title": "Bình phương số lớn",
+  "description": "<p>Khi làm toán ta nhận thấy $11^2= 121, 111^2= 12321, 1111^2= 1234321,…$ nhưng khi có nhiều hơn 9 chữ số 1 thì quy luật sẽ thay đổi.</p><p>Cho số $S= 111…11$ (gồm $n$ chữ số $1$, trong hệ thập phân). Bạn hãy viết chương trình tính $S^2$.</p>",
+  "input_description": "<p>- Số lượng testcase $t(t≥1)$.</p><p>- Với mỗi testcase, nhập vào số nguyên dương $n(1≤n≤10^6)$.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n1\n3",
+      "output": "1\n12321"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:03:35.794541+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 1564,
+  "accepted_number": 546,
+  "statistic_info": {
+    "0": 546,
+    "1": 5,
+    "4": 34,
+    "8": 183,
+    "-1": 696,
+    "-2": 100
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

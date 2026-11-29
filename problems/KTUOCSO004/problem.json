@@ -1,0 +1,70 @@
+{
+  "id": 4972,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTUOCSO004",
+  "title": "Ước nguyên tố",
+  "description": "<p>Cho một số nguyên dương x thỏa mãn $10^{18}$ ≥ x ≥ 2. Hãy kiểm tra xem tích các ước nguyên tố của x có nhỏ hơn x hay không. Trong trường hợp x chỉ có một ước nguyên tố, ta định nghĩa tích các ước nguyên tố của x chính là ước nguyên tố duy nhất của x.</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). Với mỗi testcase, nhập vào một số nguyên dương x.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase ghi chữ YES nếu kết quả kiểm tra đúng, nếu không thì ghi chữ NO.</p>",
+  "samples": [
+    {
+      "input": "3\n2\n3\n4",
+      "output": "NO\nNO\nYES"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:18:11.796049+08:00",
+  "last_update_time": null,
+  "time_limit": 60000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 933,
+  "accepted_number": 360,
+  "statistic_info": {
+    "0": 360,
+    "1": 20,
+    "4": 11,
+    "8": 276,
+    "-1": 206,
+    "-2": 60
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

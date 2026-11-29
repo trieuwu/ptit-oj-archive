@@ -1,0 +1,71 @@
+{
+  "id": 5006,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN108",
+  "title": "Số đặc biệt",
+  "description": "<p>Tại PTIT sinh viên quan niệm 8 và 6 được coi là những chữ số may mắn. Bất cứ số nguyên nào chỉ chứa chữ số 8 và 6 được coi là số may mắn, ví dụ 6, 8, 66, 668, 88, 886…. Duy là một học sinh rất thích toán. Duy thích các số may mắn nhưng chỉ thích các số có dạng $ S=8.....86....6 $</p><p>Trong đó S có ít nhất một chữ số và chữ số 6 và 8 không nhất thiết phải đồng thời xuất hiện. Ví dụ, 8, 88, 6, 66, 86, 886, 8866 ...là các số có dạng S.</p><p>Cho trước một số nguyên dương X (1&lt;X&lt;10000), Duy muốn tìm số may mắn nhỏ nhất dạng S, có không quá 200 chữ số và chia hết cho X. Nhiệm vụ của bạn là viết một chương trình tìm số đó cho Duy.</p>",
+  "input_description": "<p style=\"\">Dòng đầu tiên chứa số lượng bộ test T(T&lt;20).<br /></p><p>Các dòng tiếp theo chứa một số nguyên X tương ứng với bộ test.</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, ghi ra trên một dòng số may mắn dạng S nhỏ nhất chia hết cho X. Trường hợp không tồn tại số S có không quá 200 chữ số như vậy, ghi −1.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n6\n43\n5 \n",
+      "output": "6\n86\n-1\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:50.626725+08:00",
+  "last_update_time": null,
+  "time_limit": 3000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 437,
+  "accepted_number": 186,
+  "statistic_info": {
+    "0": 186,
+    "1": 32,
+    "3": 6,
+    "4": 43,
+    "8": 99,
+    "-1": 43,
+    "-2": 28
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

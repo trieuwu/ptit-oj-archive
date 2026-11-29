@@ -1,0 +1,69 @@
+{
+  "id": 3788,
+  "tags": [
+    "CTDL"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CTDL103",
+  "title": "CHUYỂN DANH SÁCH KỀ SANG MA TRẬN KỀ",
+  "description": "<p>Cho đơn đồ thị vô hướng có n đỉnh dưới dạng danh sách kề. Hãy biểu diễn đồ thị bằng ma trận kề.<br /></p>",
+  "input_description": "<p>Dòng đầu tiên chứa số nguyên n – số đỉnh của đồ thị (1 ≤ n ≤ 1000). n dòng tiếp theo, dòng thứi chứa các số nguyên là các đỉnh kề với đỉnh i.<br /></p>",
+  "output_description": "<p>Ma trận kề của đồ thị.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n2 3\n1 3\n1 2",
+      "output": "0 1 1\n1 0 1\n1 1 0\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-02-20T11:17:29.280471+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 744,
+  "accepted_number": 375,
+  "statistic_info": {
+    "0": 375,
+    "1": 10,
+    "4": 16,
+    "-1": 307,
+    "-2": 36
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

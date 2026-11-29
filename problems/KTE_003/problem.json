@@ -1,0 +1,70 @@
+{
+  "id": 4991,
+  "tags": [
+    "Cơ bản"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTE_003",
+  "title": "Ước nguyên tố luỹ thừa lớn nhất",
+  "description": "<p>Một số tự nhiên $n$ lớn hơn 1 có thể phân tích ra thành tích của các thừa số nguyên tố phân biệt:</p><p>$ n={p_1}^{\\alpha_1} \\times {p_2}^{\\alpha_2} \\times \\ldots \\times{p_k}^{\\alpha_k} $ với $p_1, p_2,…, p_k$ là các số nguyên tố đôi một phân biệt và $α_1, α_2,…, α_k$ là các số nguyên dương.</p><p>Cho một số nguyên dương $n$ lớn hơn 1. Hãy viết chương trình tìm thừa số nguyên tố $p_i$ nhỏ nhất có luỹ thừa lớn nhất ($α_i$ là lớn nhất) trong phân tích thành tích các thừa số nguyên tố phân biệt của $n$.</p>",
+  "input_description": "<p><span style=\"color: rgb(51, 51, 51);\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</span></p><p>- Với mỗi testcase, nhập vào một số nguyên dương $n (1≤n≤10^18)$.</p>",
+  "output_description": "<p>Tương ứng với mỗi testcase ghi kết quả là cặp số $p_i$ và $α_i$ tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "3\n10\n98\n999",
+      "output": "2 1\n7 2\n3 3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:28:31.157806+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 335,
+  "accepted_number": 156,
+  "statistic_info": {
+    "0": 156,
+    "1": 10,
+    "4": 5,
+    "8": 109,
+    "-1": 37,
+    "-2": 18
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

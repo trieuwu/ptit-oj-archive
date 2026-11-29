@@ -1,0 +1,69 @@
+{
+  "id": 5711,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_01",
+  "title": "CẤU TRÚC DỮ LIỆU HÀNG ĐỢI 1",
+  "description": "<p>Ban đầu cho một queue rỗng. Bạn cần thực hiện các truy vấn sau:</p><p>1. Trả về kích thước của queue</p><p>2. Kiểm tra xem queue có rỗng không, nếu có in ra “YES”, nếu không in ra “NO”.</p><p>3. Cho một số nguyên và đẩy số nguyên này vào cuối queue.</p><p>4. Loại bỏ phần tử ở đầu queue nếu queue không rỗng, nếu rỗng không cần thực hiện.</p><p>5. Trả về phần tử ở đầu queue, nếu queue rỗng in ra -1.</p><p>6. Trả về phần tử ở cuối queue, nếu queue rỗng in ra -1.</p>",
+  "input_description": "<p>- Dòng đầu tiên chứa số nguyên T là số bộ dữ liệu, mỗi bộ dữ theo dạng sau.</p><p>- Dòng đầu tiên chứa số nguyên n - lượng truy vấn (1 ≤ n ≤ 1000)</p><p>- N dòng tiếp theo, mỗi dòng sẽ ghi loại truy vấn như trên, với truy vấn loại 3 sẽ có thêm một số nguyên,không quá 10^6</p>",
+  "output_description": "<p>- In ra kết quả của các truy vấn..<br /></p>",
+  "samples": [
+    {
+      "input": "1\n14\n3 1\n3 2\n3 3\n5\n6\n4\n4\n4\n4\n4\n3 5\n3 6\n5\n1",
+      "output": "1\n3\n5\n2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:15:00.746233+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 543,
+  "accepted_number": 384,
+  "statistic_info": {
+    "0": 384,
+    "4": 4,
+    "8": 59,
+    "-1": 66,
+    "-2": 30
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

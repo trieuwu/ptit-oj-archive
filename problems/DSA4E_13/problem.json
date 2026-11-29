@@ -1,0 +1,65 @@
+{
+  "id": 6575,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_13",
+  "title": "PHẦN TỬ LỚN NHẤT TRONG MẢNG (ĐỆ QUY)",
+  "description": "<p>Yêu cầu: Viết một hàm đệ quy để tìm giá trị của phần tử lớn nhất trong một mảng các số nguyên.</p><p>Chương trình của bạn sẽ nhận vào một mảng số nguyên và sử dụng hàm đệ quy đã viết để tìm phần tử lớn nhất của nó.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số nguyên dương t,cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương N, là kích thước của mảng (1 &lt;= N &lt;= 100). Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách, là các phần tử của mảng (-1000 &lt;= phần tử &lt;= 1000).<br /></p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên của phần tử lớn nhất trong mảng.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n10 4 20 5 15",
+      "output": "20"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:50:52.207563+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 3,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

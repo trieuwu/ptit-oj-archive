@@ -1,0 +1,70 @@
+{
+  "id": 5727,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_18",
+  "title": "TÍNH TOÁN GIÁ TRỊ BIỂU THỨC TRUNG TỐ",
+  "description": "<p>Cho biểu thức trung tố S với các toán tử +, -, *, / và dấu ngoặc (). Các toán hạng là các số có giátrị không vượt quá 100. Hãy tính giá trị biểu thức S. Phép chia thực hiện với số nguyên, inputđảm bảo số bị chia luôn khác 0, đáp số biểu thức có không quá 10 chữ số.</p>",
+  "input_description": "<p>-Dòng đầu tiên là số lượng bộ test (T ≤ 100).</p><p>- Mỗi dòng gồm một xâu S, không quá 100 kí tự. Các toán hạng là các số nguyên không âm.</p>",
+  "output_description": "<p>-Với mỗi test, in ra đáp án tìm được.</p>",
+  "samples": [
+    {
+      "input": "4\n6*3+2-(6-4/2)\n100+99*22\n6*((4*3)+5)\n1-2",
+      "output": "16\n2278\n102\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:19:50.504272+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 722,
+  "accepted_number": 172,
+  "statistic_info": {
+    "0": 172,
+    "1": 3,
+    "4": 41,
+    "8": 428,
+    "-1": 34,
+    "-2": 44
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

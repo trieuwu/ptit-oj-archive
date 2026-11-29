@@ -1,0 +1,70 @@
+{
+  "id": 4860,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN026",
+  "title": "Bài toán người du lịch",
+  "description": "<p style=\"text-align: justify;\">Một đất nước có $n$ thành phố $(1≤n≤20)$. Một người du lịch đến thành phố thứ nhất muốn đi thăm quan tất cả $n−1$ thành phố khác, mỗi thành phố đúng một lần, rồi quay trở lại thành phố xuất phát.</p><p>Cho biết chi phí đi lại giữa các thành phố. Nếu từ thành phố $i$ đến thành phố $j$ nào không mô tả chi phí đi lại thì có nghĩa là không có đường đi trực tiếp từ $i$ đến $j$. Hãy giúp người du lịch tìm hành trình với tổng chi phí là nhỏ nhất.</p>",
+  "input_description": "<p>-Dòng đầu tiên chứa hai số nguyên dương $n,m$cách nhau bởi dấu cách $(n≤20,m&lt;400)$;</p><p>-$m$dòng tiếp theo mỗi dòng chứa ba số nguyên dương $i,j,c$ $(1≤i,j≤n,c≤10^6)$ biểu thị chi phí đi trực tiếp từ thành phố $i$đến thành phố $j$là $c$.</p>",
+  "output_description": "<p>-Ghi ra duy nhất một số là tổng chi phí hành trình nhỏ nhất tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2 2\n1 2 6\n2 1 10",
+      "output": "16"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:08:10.683661+08:00",
+  "last_update_time": null,
+  "time_limit": 3000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 849,
+  "accepted_number": 427,
+  "statistic_info": {
+    "0": 427,
+    "1": 6,
+    "4": 18,
+    "8": 97,
+    "-1": 208,
+    "-2": 93
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

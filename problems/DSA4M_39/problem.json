@@ -1,0 +1,66 @@
+{
+  "id": 6553,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4M_39",
+  "title": "Giải bài toán Coin Change bằng hàm đệ quy có nhớ",
+  "description": "<p>Cho một mảng các đồng xu với các mệnh giá khác nhau<span style=\"color: rgb(24, 128, 56);\">coins</span>và một số nguyên dương<span style=\"color: rgb(24, 128, 56);\">amount</span>đại diện cho tổng số tiền. Tìm số lượng cách tối thiểu để tạo ra số tiền chính xác bằng<span style=\"color: rgb(24, 128, 56);\">amount</span>chỉ sử dụng các đồng xu trong<span style=\"color: rgb(24, 128, 56);\">coins</span>. Bạn có thể sử dụng mỗi loại đồng xu nhiều lần tùy ý.<br /></p>",
+  "input_description": "<ul><li>Dòng đầu tiên: Một số nguyên<span style=\"color: rgb(24, 128, 56);\">t</span>cho biếtsố lượng test case (t &gt;= 1).</li><li>Với mỗi test case:<ul><li>Dòng đầu tiên: Hai số nguyên<span style=\"color: rgb(24, 128, 56);\">N</span>và<span style=\"color: rgb(24, 128, 56);\">M</span>, cách nhau bởi dấu cách.<span style=\"color: rgb(24, 128, 56);\">N</span>là số lượng các loại đồng xu khác nhau (1&lt;= N &lt;= 100), và<span style=\"color: rgb(24, 128, 56);\">M</span>là số tiền cần đổi (1 &lt;= M&lt;= 10000).</li><li>Dòng tiếp theo:<span style=\"color: rgb(24, 128, 56);\">N</span>số nguyên dương, cách nhau bởi dấu cách, biểu thị mệnh giá của các đồng xu.</li></ul></li></ul>",
+  "output_description": "<p>Với mỗi test case, in ra một dòng duy nhất chứa số lượng đồng xu tối thiểu cần thiết để tạo ra số tiền<span style=\"color: rgb(24, 128, 56);\">M</span>. Nếu không có cách nào để tạo ra số tiền<span style=\"color: rgb(24, 128, 56);\">M</span>, in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n3 11\n1 2 5\n3 3\n2 4 6",
+      "output": "3\n-1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T12:44:27.809827+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 4,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

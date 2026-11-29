@@ -1,0 +1,67 @@
+{
+  "id": 6536,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2H_3",
+  "title": "MIN STACK (STACK HỖ TRỢ GETMIN O(1))",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Thiết kế MinStack hỗ trợ push, pop, top, getMin() đều O(1). Dùng hai stack: stack chính lưu phần tử, stack phụ theo dõi min hiện tại.<br />push(x): đẩy x vào stack chính, cập nhật stack phụ min (đẩy x vào min nếu rỗng hoặc x &lt;= đỉnh min).<br />pop(): pop từ stack chính. Nếu đỉnh stack chính bằng đỉnh stack phụ min, pop từ stack phụ min.<br />top(): trả về đỉnh stack chính.<br />getMin(): trả về đỉnh stack phụ min.<br />Chương trình mô phỏng Min Stack bằng cách xử lý lệnh.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumOperations (1 &lt;= NumOperations &lt;= 1000). NumOperations dòng tiếp theo, mỗi dòng là một lệnh: push x (-1000 &lt;= x &lt;= 1000), pop,top, getMin. Giả định pop, top, getMin luôn trên stack không rỗng.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: push/pop: Không in. top/getMin: In giá trị tương ứng trên dòng riêng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\npush 10\npush 20\ngetMin\npush 5\ngetMin\npop\ngetMin",
+      "output": "10\n5\n10"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:28:18.875487+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 6,
+  "accepted_number": 1,
+  "statistic_info": {
+    "0": 1,
+    "8": 3,
+    "-2": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

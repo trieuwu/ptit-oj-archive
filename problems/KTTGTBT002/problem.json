@@ -1,0 +1,68 @@
+{
+  "id": 4983,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTTGTBT002",
+  "title": "Biểu thức tổng giai thừa",
+  "description": "<p>Với số nguyên dương $n$ ($1≤n≤20$) và số thực $x$. Tính giá trị biểu thức:<br /></p><p>$ S(x,n)=\\sum_{k=1}^{n}\\frac{x^{k}}{k!} $<br /></p>",
+  "input_description": "<p>- Số lượng testcase $t (t≥1)$.</p><p>- Với mỗi testcase, nhập vào 2 số theo tuần tự số nguyên dương $n$ và số thực $x$. Mỗi số cách nhau bởi ít nhất một dấu cách.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng với một testcase ghi một giá trị của S(x,n)với 3 chữ số sau dấu phẩy.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n10 0\n2   1.0",
+      "output": "0.000\n1.500"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:22:25.259521+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 50,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 295,
+  "accepted_number": 182,
+  "statistic_info": {
+    "0": 182,
+    "4": 2,
+    "-1": 94,
+    "-2": 17
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

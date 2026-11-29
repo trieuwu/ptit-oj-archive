@@ -1,0 +1,70 @@
+{
+  "id": 4971,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTCOBAN005",
+  "title": "Hàm mũ số lớn",
+  "description": "<p>Cho hai số nguyên a và b (1≤a, b≤$10^{100}$). Hãy tính kết quả x =$ a^b$ chia lấy dư cho MOD, với MOD=$10^9$+7.</p>",
+  "input_description": "<p>Số lượng testcase t (t≥1). Với mỗi testcase, nhập vào hai số nguyên dương a và b.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase ghi kết quả tìm được.</p>",
+  "samples": [
+    {
+      "input": "1\n2 3",
+      "output": "8"
+    }
+  ],
+  "hint": "<p>Sử dụng công thức lấy MOD đối với MOD nguyên tố và công thức tính MOD:</p><p></p><p><b>1) a^b MOD m = (a MOD m)^(b MOD (m-1)) MOD m</b></p><p><b>2) abcde MOD m = (a MOD m)*10 + (bcde MOD m)<br /></b></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:18:11.781790+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 730,
+  "accepted_number": 336,
+  "statistic_info": {
+    "0": 336,
+    "1": 25,
+    "4": 2,
+    "8": 74,
+    "-1": 240,
+    "-2": 53
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

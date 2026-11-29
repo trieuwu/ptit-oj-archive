@@ -1,0 +1,70 @@
+{
+  "id": 6624,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA7E_61",
+  "title": "MÔ PHỎNG MẠNG XÃ HỘI BẠN BÈ",
+  "description": "<p>Trong một mạng xã hội đơn giản, chúng ta có một nhóm người và các mối quan hệ &quot;là bạn của&quot; giữa họ. Quan hệ bạn bè là hai chiều (nếu A là bạn của B, thì B cũng là bạn của A). Bài toán đặt ra là xác định ai là người có nhiều bạn nhất trong nhóm. Nếu có nhiều người có cùng số lượng bạn bè tối đa, hãy chọn người có ID nhỏ nhất.</p><p>Chúng ta có thể mô hình hóa mạng này bằng một đồ thị vô hướng, trong đó mỗi người là một đỉnh, và mỗi mối quan hệ bạn bè trực tiếp là một cạnh. Số lượng bạn bè của một người chính là bậc (degree) của đỉnh tương ứng trong đồ thị. Bài toán trở thành tìm đỉnh có bậc lớn nhất trong đồ thị vô hướng.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là t, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng đầu tiên: Chứa hai số, N và M, cách nhau bởi dấu cách.</p><p>- N là tổng số người trong mạng. Số này sẽ từ 1 đến 100. Các người sẽ được đánh số lần lượt là 0, 1, 2, ..., đến N-1.</p><p>- M là tổng số mối quan hệ bạn bè trực tiếp. Số này sẽ từ 0 đến N*(N-1)/2 (số cạnh tối đa trong đồ thị đầy đủ).</p><p>- M dòng tiếp theo: Mỗi dòng chứa hai số u và v, cách nhau bởi dấu cách, biểu thị có một mối quan hệ bạn bè trực tiếp giữa người u và người v. Quan hệ là hai chiều (vô hướng).</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra trên một dòng riêng ID của người có số lượng bạn bè tối đa. Nếu có nhiều người có cùng số bạn bè tối đa, in ra ID của người có giá trị nhỏ nhất.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5 3\n0 1\n1 2\n3 4",
+      "output": "1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-18T18:06:00.129748+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 20,
+  "accepted_number": 5,
+  "statistic_info": {
+    "0": 5,
+    "1": 1,
+    "4": 3,
+    "8": 1,
+    "-1": 9,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

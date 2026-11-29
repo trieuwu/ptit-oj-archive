@@ -1,0 +1,67 @@
+{
+  "id": 6527,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_8",
+  "title": "LEVEL ORDER TRAVERSAL",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết chương trình thực hiện duyệt một cây nhị phân theo thứ tự mức (LevelOrder Traversal). Sử dụng cấu trúc dữ liệu hàng đợi (Queue) để quản lý các nút cần thăm.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầutiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu(test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầutiên chứa một số nguyên không âm N, là tổng số giá trị trong mảng biểu diễn cây(0 &lt;= N &lt;= 200). Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách,là các giá trị của các nút trong cây theo thứ tự mức, bao gồm cả các giá trị -1cho nút null. Giá trị của các nút hợp lệ (không phải -1) nằm trong khoảng từ 0đến 1000.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất các giá trị của các núthợp lệ(không phải -1) theo thứ tự duyệt mức, cách nhau bởi dấu cách. Nếu cây rỗng (N=0), hoặc nếu nút gốc là -1 (mặc dù theo định nghĩa mảng đầu vào N=0 mới là cây rỗng), in ra một dòng trống (chỉ có ký tự xuống dòng).</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n1 2 3 -1 -1 4 5",
+      "output": "1\n2 3\n4 5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T21:51:32.666862+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 10,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2,
+    "-1": 7,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

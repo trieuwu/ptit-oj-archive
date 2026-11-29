@@ -1,0 +1,70 @@
+{
+  "id": 6535,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2H_4",
+  "title": "HÀNG ĐỢI TỪ HAI NGĂN XẾP",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Thiết kế và cài đặt cấu trúc Hàng đợi (Queue) chỉ dùng hai Ngăn xếp (Stack). Phân tích độ phức tạp enqueue và dequeue.<br />Ý tưởng: Dùng stack &#039;in&#039; cho enqueue, stack &#039;out&#039; cho dequeue. Enqueue(x): pushx vào &#039;in&#039;. Dequeue(): pop từ &#039;out&#039; nếu không rỗng. Nếu &#039;out&#039; rỗng, chuyển tất cả từ &#039;in&#039; sang &#039;out&#039;, rồi pop từ &#039;out&#039;.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumOperations (1 &lt;= NumOperations &lt;= 1000). NumOperations dòng tiếp theo, mỗi dòng là một lệnh: enqueue x (0 &lt;= x &lt;= 1000), dequeue (giả định luôn trên hàng đợi không rỗng).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: enqueue x: Không in. dequeue: In giá trị của phần tử đã lấy ra trên dòng riêng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\nenqueue 10\nenqueue 20\ndequeue\nenqueue 30\ndequeue",
+      "output": "10\n20"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:26:05.686431+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 300,
+  "submission_number": 49,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2,
+    "1": 6,
+    "4": 6,
+    "8": 5,
+    "-1": 28,
+    "-2": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

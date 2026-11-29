@@ -1,0 +1,70 @@
+{
+  "id": 4959,
+  "tags": [
+    "Kĩ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTHOANVI002",
+  "title": "Hoán vị thần kỳ",
+  "description": "<p>Cho một mảng A gồm N phần tử được đánh số từ 1 đến $N$ và một số tự nhiên $K$ (trong đó, $1≤N≤10^5$, $0≤ K&lt;N$). Gọi một hoán vị của mảng $A$ là mảng $B$. Hãy viết chương trình tìm hoán vị $B$ thỏa mãn điều kiện: Các phần tử ở cùng một vị trí trong cả $A$ và $B$ đều có chênh lệch bằng $K$ ($|A[i]-B[i]|=K$ với mọi $i =1..N$).</p><p>Ví dụ: Cho một mảng gồm 4 phần tử $A=[1,2,3,4],K=2$. Hoán vị $B=[3,4,1,2]$ thỏa mãn điều kiện đề bài vì: Ta có, $B[0]−A[0]=3−1=2$, ở các vị trí khác ta có $A[2]−B[2]=3−1=2$, tương tự với các vị trí còn lại.</p>",
+  "input_description": "<ul><li>Số lượng testcase t (t≥1).</li><li>Với mỗi testcase, nhập vào một số nguyên dương $N$ là độ dài của mảng và số $K$.</li></ul>",
+  "output_description": "<p>Mỗi dòng tương ứng với một testcase, ghi hoán vị $B$ tìm được với mỗi phần tử cách nhau ít nhất một dấu cách hoặc ghi -1 nếu không có hoán vị nào thoả mãn.</p>",
+  "samples": [
+    {
+      "input": "2\n3 1\n4 2",
+      "output": "-1\n3 4 1 2"
+    }
+  ],
+  "hint": "<p></p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:14:29.993350+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 150,
+  "submission_number": 336,
+  "accepted_number": 164,
+  "statistic_info": {
+    "0": 164,
+    "1": 1,
+    "4": 8,
+    "8": 124,
+    "-1": 22,
+    "-2": 17
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

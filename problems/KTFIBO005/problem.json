@@ -1,0 +1,70 @@
+{
+  "id": 4909,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTFIBO005",
+  "title": "Biểu diễn số N dưới dạng tổng của các số Fibonacci không lặp lại",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương N (1≤N≤$10^5$). Hãy đếm số cách biểu diễn số N thành tổng của các số Fibonacci không lặp lại.</p><p style=\"margin-left: 0in; text-align: justify;\">Ví dụ: N=13, các cách biểu diễn số 13 dưới dạng tổng của các số Fibonacci là:</p><p style=\"margin-left: 0in; text-align: justify;\">13=13+0=8+5=8+3+2=5+5+3</p><p style=\"margin-left: 0in; text-align: justify;\">Vậy, số cách biểu diễn N thành tổng các số Fibonacci không lặp lại là 3 (loại trừ 5+5+3 vì bị lặp 5).</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test T (0&lt;T&lt;$10^3$).</p><p>- Với mỗi test, nhập vào số nguyên dương N.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng một test, cho biết kết quả tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n13\n87\n",
+      "output": "3\n5"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:37:21.227449+08:00",
+  "last_update_time": null,
+  "time_limit": 10000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 342,
+  "accepted_number": 230,
+  "statistic_info": {
+    "0": 230,
+    "1": 6,
+    "4": 3,
+    "8": 9,
+    "-1": 71,
+    "-2": 23
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,70 @@
+{
+  "id": 6658,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA3M_2",
+  "title": "TÌM KIẾM GIÁ TRỊ TRONG CÂY NHỊ PHÂN TỔNG QUÁT",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Cho một cây nhị phân tổng quát. Nhiệm vụ của bạn là tìm kiếm sự xuất hiện của một giá trị nguyên</span><span style=\"color: rgb(26, 28, 30);\">x</span><span style=\"color: rgb(26, 28, 30);\">trong cây. Nếu giá trị</span><span style=\"color: rgb(26, 28, 30);\">x</span><span style=\"color: rgb(26, 28, 30);\">được tìm thấy trong bất kỳ nút nào của cây, hàm tìm kiếm sẽ trả về con trỏ (hoặc tham chiếu) đến nút đầu tiên chứa giá trị đó (theo thứ tự duyệt mức hoặc duyệt tiền thứ tự, tùy cài đặt traversal của bạn). Nếu giá trị</span><span style=\"color: rgb(26, 28, 30);\">x</span><span style=\"color: rgb(26, 28, 30);\">không tồn tại trong cây, hàm sẽ trả về giá trị null.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên là một số nguyên</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">(1 &lt;= t &lt;= 10) cho biết số lượng bộ dữ liệu (test case).</span></p><p><span style=\"color: rgb(26, 28, 30);\">Đối với mỗi bộ dữ liệu:</span></p><ol><li>Một     dòng duy nhất chứa các số nguyên, cách nhau bởi dấu cách, biểu diễn cây nhị     phân theo thứ tự mức. Số đầu tiên là giá trị của nút gốc. Các số tiếp theo     là giá trị của các nút con (theo thứ tự trái, rồi phải) của các nút đã được     đưa vào hàng đợi, theo đúng thứ tự chúng được đưa vào hàng đợi khi xây dựng     cây. Giá trị-1biểu     thị một nút con bị khuyết (null). Dữ liệu vào sẽ đảm bảo rằng có đủ các     giá trị cần thiết để xây dựng cây từ gốc cho đến tất cả các nút không phải     null cuối cùng.</li></ol><p style=\"margin-left: 1in;\"><span style=\"color: rgb(26, 28, 30);\">○</span><span style=\"color: rgb(26, 28, 30);\">Tổng số các số trong dòng này (bao gồm cả -1) không quá 200.</span></p><p style=\"margin-left: 1in;\"><span style=\"color: rgb(26, 28, 30);\">○</span><span style=\"color: rgb(26, 28, 30);\">Giá trị của các nút (khác -1) nằm trong khoảng từ 0 đến 1000.</span></p><ol><li>Một     dòng riêng chứa một số nguyênx(0 &lt;= x &lt;= 1000), là giá trị cần tìm kiếm trong     cây.</li></ol>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu:<br />In ra giá trị của nút được tìm thấy nếu</span><span style=\"color: rgb(26, 28, 30);\">x</span><span style=\"color: rgb(26, 28, 30);\">tồn tại trong cây. Nếu</span><span style=\"color: rgb(26, 28, 30);\">x</span><span style=\"color: rgb(26, 28, 30);\">không tồn tại trong cây, in NULL.</span><br /></p>",
+  "samples": [
+    {
+      "input": "2\n10 5 15 -1 -1 12 20 -1 -1 -1 -1\n12\n10 5 15 -1 -1 12 20 -1 -1 -1 -1\n100",
+      "output": "12\nNULL"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:41:10.769637+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 59,
+  "accepted_number": 12,
+  "statistic_info": {
+    "0": 12,
+    "1": 1,
+    "4": 5,
+    "8": 3,
+    "-1": 32,
+    "-2": 6
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

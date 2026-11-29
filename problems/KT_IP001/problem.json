@@ -1,0 +1,74 @@
+{
+  "id": 4988,
+  "tags": [
+    "Câu 2"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KT_IP001",
+  "title": "BÀI TOÁN IP",
+  "description": "<p>Một địa chỉ $IPv4$ là đúng nếu các số nguyên tạo thành địa chỉ nằm trong khoảng $[0, 255]$</p><p>Cho một xâu $s$ chứa các số. Tính số lượng địa chỉ $IP$ có thể tạo thành từ xâu đã cho</p>",
+  "input_description": "<p>Dòng đầu tiên nhập vào số lượng bộ test t (0&lt;t&lt;$10^3$)</p><p>Ứng với mỗi test là một xâu chứa các số.</p>",
+  "output_description": "<p>ứng với mỗi bộ test mỗi dòng là tổng số lượng các địa chỉ $IP$ đúng</p>",
+  "samples": [
+    {
+      "input": "1\n25525511135",
+      "output": "2"
+    },
+    {
+      "input": "1\n313129242",
+      "output": "4"
+    }
+  ],
+  "hint": "<p>2 địa chỉ IP đúng là:<br /></p><p>255.255.111.35</p><p>255.255.11.135</p><p>4 địa chỉ IP đúng là:</p><p>3.13.129.242</p><p>3.131.29.242</p><p>31.3.129.242</p><p>31.31.29.242</p>",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:28:31.084710+08:00",
+  "last_update_time": null,
+  "time_limit": 5000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Online Judge http://127.0.0.1",
+  "total_score": 100,
+  "submission_number": 416,
+  "accepted_number": 257,
+  "statistic_info": {
+    "0": 257,
+    "1": 1,
+    "4": 4,
+    "8": 72,
+    "-1": 37,
+    "-2": 45
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

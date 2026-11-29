@@ -1,0 +1,70 @@
+{
+  "id": 5703,
+  "tags": [
+    "QUEUE"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON8_15",
+  "title": "DI CHUYỂN TRONG MA TRẬN",
+  "description": "<p>Cho ma trận hai chiều $A$ với kích thước $M$ x $N$. Nhiệm vụ của bạn hãy tìm số bước đi ít nhất dịch chuyển từ vị trí $A[1][1]$đến vị trí $A[M][N]$. Biết mỗi bước đi từ ô $A[i][j]$, ta chỉ được phép dịch chuyển đến vị trí $A[i][j+A[i][j]]$ hoặcvị trí $A[i+A[i][j]][j]$ bên trong ma trận.</p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng test $T$.</p><p>- Dòng tiếp theo đưa vào các bộ test. Mỗi bộ test gồm hai phần: phần thứ nhất là hai số $M, N$; phần thứ hai là các phần tử của ma trận $A[][]$; các số được viết cách nhau một vài khoảng trống.</p><p>- $T, M, N, A[i][j]$ thỏa mãn ràng buộc: $1≤T≤100$; $1≤M, N, A[i][j]$≤$10^3$.</p><p>.</p>",
+  "output_description": "<p>-Đưa ra kết quả mỗi test theo từng dòng. In ra -1 nếu không tìm được đáp án.</p>",
+  "samples": [
+    {
+      "input": "1\n3 3\n2 1 2\n1 1 1\n1 1 1",
+      "output": "2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:13:22.827501+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 509,
+  "accepted_number": 295,
+  "statistic_info": {
+    "0": 295,
+    "1": 3,
+    "4": 1,
+    "8": 28,
+    "-1": 150,
+    "-2": 32
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

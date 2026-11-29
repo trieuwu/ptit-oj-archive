@@ -1,0 +1,70 @@
+{
+  "id": 5010,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTUOCSO006",
+  "title": "Cặp số bạn bè",
+  "description": "<p>Hai số nguyên dương a và b được gọi là cặp số bạn bè nếu như tổng các ước số nhỏ hơn chính nó của số này đúng bằng số kia và ngược lại.</p><p>Cho các cặp nguyên dương a, b(1≤a, b≤$10^{12}$).Hãy kiểm tra xem hai số có phải là cặp số bạn bè không?</p>",
+  "input_description": "<p style=\"margin-left: 0in;\">- Số lượng test T (0&lt;T&lt;$10^3$).</p><p>- Với mỗi test, nhập vào hai số nguyên dương a và b.</p>",
+  "output_description": "<p>Mỗi dòng tương ứng với một test ghi kết quả là YES nếu đúng hoặc NO nếu không đúng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n20 10\n220 284\n",
+      "output": "NO\nYES"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T17:37:50.712892+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 521,
+  "accepted_number": 350,
+  "statistic_info": {
+    "0": 350,
+    "1": 1,
+    "4": 2,
+    "8": 28,
+    "-1": 99,
+    "-2": 41
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

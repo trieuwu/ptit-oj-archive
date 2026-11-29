@@ -1,0 +1,70 @@
+{
+  "id": 6666,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA3E_20",
+  "title": "NÚT LỚN NHẤT TRONG BST",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết một hàm để tìm nút có giá trị lớn nhất trong một cây tìm kiếm nhị phân (BST - BinarySearch Tree) không rỗng.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Chương trình của bạn sẽ nhận vào cấu trúc của một BST (không rỗng) và in ra giá trị của nút có giá trịlớn nhất.</span></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương N (kích thước mảng biểu diễn, 1 &lt;= N &lt;= 200). Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách, là các giá trị của các nút (bao gồm-1 cho null). Giá trị nút hợp lệ nằm trong khoảng từ -1000 đến 1000.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên của nút có giá trị lớn nhất trong BST.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n7\n10 5 15 2 8 12 20",
+      "output": "20"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T16:53:45.078301+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 344,
+  "accepted_number": 37,
+  "statistic_info": {
+    "0": 37,
+    "1": 9,
+    "4": 127,
+    "8": 25,
+    "-1": 129,
+    "-2": 17
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,67 @@
+{
+  "id": 6532,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2H_8",
+  "title": "CỘNG HAI SỐ LỚN",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Biểu diễn hai số nguyên không âm rất lớn bằng danh sách liên kết đơn (DSLK), mỗi nút lưu một chữ số. Viết hàm tính tổng hai số đó, trả về DSLK mới.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa chuỗi số lớn thứ nhất. Dòng thứ hai chứa chuỗi số lớn thứ hai. Chuỗi chỉ &#039;0&#039;-&#039;9&#039;, không &#039;0&#039; ở đầu (trừ số 0). Độ dài 1-1000.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất chuỗi biểu diễn tổng hai số.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n999\n1\n",
+      "output": "1000"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:12:03.883383+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 300,
+  "submission_number": 7,
+  "accepted_number": 3,
+  "statistic_info": {
+    "0": 3,
+    "8": 2,
+    "-1": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

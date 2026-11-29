@@ -1,0 +1,73 @@
+{
+  "id": 4864,
+  "tags": [
+    "Câu 1"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTTSTRING002",
+  "title": "XÂU THỜI GIAN",
+  "description": "<p>Cho một xâu thời gian có định dạng là $hh:mm$</p><p>Trong đó, một số thông tin bị giấu đi bởi dấu $?$</p><p>Một xâu thời gian chuẩn thay đổi từ $00:00$ đến $23:59$. Hãy viết chương trình trả lại thời gian lớn nhất có thể tạo được từ xâu đã cho.</p>",
+  "input_description": "<p>Dòng đầu tiên là số testcase $t$.</p><p>Mỗi dòng sau đó là một xâu thời gian với thông tin bị giấu bởi dấu $?$</p>",
+  "output_description": "<p>Thời gian lớn nhất có thể tạo được từ xâu đã cho</p>",
+  "samples": [
+    {
+      "input": "1\ntime = \"1?:?0\"",
+      "output": "\"19:50\""
+    },
+    {
+      "input": "3\ntime = \"0?:3?\"\ntime = \"1?:22\"\ntime = \"??:?5\"",
+      "output": "\"09:39\"\n\"19:22\"\n\"23:55\""
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:08:10.858275+08:00",
+  "last_update_time": null,
+  "time_limit": 500,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Online Judge http://127.0.0.1",
+  "total_score": 100,
+  "submission_number": 797,
+  "accepted_number": 298,
+  "statistic_info": {
+    "0": 298,
+    "4": 18,
+    "8": 133,
+    "-1": 306,
+    "-2": 42
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

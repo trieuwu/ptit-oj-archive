@@ -1,0 +1,67 @@
+{
+  "id": 6531,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_1",
+  "title": "GIÁ TRỊ BIỂU THỨC HẬU TỐ",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết chương trình đọc một biểu thức hậu tố và tính giá trị của nó.<br />Sử dụng cấu trúc dữ liệu ngăn xếp (Stack) để thực hiện tính toán.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trìnhsẽ đọc một số nguyên dương</span><span style=\"color: rgb(26, 28, 30);\">t</span><span style=\"color: rgb(26, 28, 30);\">, cho biết số lượng bộ dữ liệu (test case) cầnxử lý.</span></p><p><span style=\"color: rgb(26, 28, 30);\">Sau đó, đối với mỗi bộ dữ liệu (test case):</span></p><ul><li><span style=\"color: rgb(26, 28, 30);\">Một dòng duy nhất chứa biểu thức hậu tố cầntính giá trị.</span><ul><li><span style=\"color: rgb(26, 28, 30);\">Biểu thức là một chuỗi các số nguyên không âm và các toán tử được phân tách bởi dấu cách.</span></li><li><span style=\"color: rgb(26, 28, 30);\">Các toán tử hỗ trợ bao gồm:</span><span style=\"color: rgb(26, 28, 30);\">+</span><span style=\"color: rgb(26, 28, 30);\">,</span><span style=\"color: rgb(26, 28, 30);\">-</span><span style=\"color: rgb(26, 28, 30);\">,</span><span style=\"color: rgb(26, 28, 30);\">*</span><span style=\"color: rgb(26, 28, 30);\">,</span><span style=\"color: rgb(26, 28, 30);\">/</span><span style=\"color: rgb(26, 28, 30);\">.</span></li></ul></li><li><span style=\"color: rgb(26, 28, 30);\">Tổng số toán hạng và toán tử trong một biểu thức không vượt quá 100.</span></li></ul>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên của biểu thức hậu tố đã tính được.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n2 3 + 5 *",
+      "output": "25"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T22:09:41.353398+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 159,
+  "accepted_number": 0,
+  "statistic_info": {
+    "4": 31,
+    "-1": 120,
+    "-2": 8
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

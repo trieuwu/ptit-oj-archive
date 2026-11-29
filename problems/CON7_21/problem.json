@@ -1,0 +1,70 @@
+{
+  "id": 5786,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_21",
+  "title": "Phần tử bên phải nhỏ hơn",
+  "description": "<p>Cho mảng A[] gồm n phần tử. Hãy đưa ra các phần tử nhỏ hơn tiếp theo của phần tử lớn hơn</p><p>đầu tiên phần tử hiện tại. Nếu phần tử hiện tại không có phần tử lớn hơn tiếp theo ta xem là -1.</p><p>Nếu phần tử không có phần tử nhỏ hơn tiếp theo ta cũng xem là -1. Ví dụ với mảng A[] = {5, 1,</p><p>9, 2, 5, 1, 7} ta có kết quả là ans = {2, 2, -1, 1, -1, -1, -1} vì:</p><p>Next Greater Right Smaller</p><p>5 -&gt; 9            9 -&gt; 2</p><p>1 -&gt; 9            9 -&gt; 2</p><p>9 -&gt; -1           -1 -&gt; -1</p><p>2 -&gt; 5             5 -&gt; 1</p><p>5 -&gt; 7             7 -&gt; -1</p><p>1 -&gt; 7             7 -&gt; -1</p><p>7 -&gt; -1            7 -&gt; -1</p>",
+  "input_description": "<p>- Dòng đầu tiên đưa vào số lượng bộ test T;</p><p>- Những dòng tiếp theo mỗi dòng đưa vào một bộ test. Mỗi bộ test gồm hai dòng:</p><p>dòng thứ nhất đưa vào n là số phần tử của mảng A[], dòng tiếp theo đưa vào n số</p><p>A[i].</p><p>-T, n, A[i] thỏa mãn ràng buộc: 1≤T≤100; 1≤n, A[i] ≤106</p>",
+  "output_description": "<p>- Đưa ra kết quả mỗi test theo từng dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n7\n5 1 9 2 5 1 7\n8\n4 8 2 1 9 5 6 3",
+      "output": "2 2 1 1 -1 -1 -1\n2 5 5 5 -1 3 -1 -1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:32:53.271038+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 406,
+  "accepted_number": 270,
+  "statistic_info": {
+    "0": 270,
+    "1": 1,
+    "4": 7,
+    "8": 16,
+    "-1": 74,
+    "-2": 38
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,66 @@
+{
+  "id": 6633,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_8",
+  "title": "Binary Search",
+  "description": "<p>Cho một mảng số nguyên đã được sắp xếp theo thứ tự tăng dần và một giá trị mục tiêu. Yêu cầu đặt ra là tìm chỉ mục (index) của giá trị mục tiêu trong mảng sử dụng thuật toán tìm kiếm nhị phân. Nếu giá trị mục tiêu không tồn tại trong mảng, trả về -1.</p><p>Thuật toán tìm kiếm nhị phân là một thuật toán tìm kiếm hiệu quả cho mảng đã sắp xếp. Nó hoạt động bằng cách liên tục chia đôi khoảng tìm kiếm còn lại trong mảng. So sánh giá trị mục tiêu với phần tử ở giữa khoảng tìm kiếm. Nếu trùng khớp, ta đã tìm thấy mục tiêu. Nếu giá trị mục tiêu nhỏ hơn, ta tiếp tục tìm kiếm ở nửa bên trái. Nếu giá trị mục tiêu lớn hơn, ta tiếp tục tìm kiếm ở nửa bên phải. Quá trình này lặp lại cho đến khi tìm thấy mục tiêu hoặc khoảng tìm kiếm trở nên rỗng.</p>",
+  "input_description": "<p>Đầu tiên, chương trình sẽ đọc một số, gọi là t, cho biết có bao nhiêu bộ dữ liệu bạn cần xử lý. (t sẽ là 1 hoặc lớn hơn).</p><p>Sau đó, đối với mỗi bộ dữ liệu (testcase):</p><p>- Dòng đầu tiên: Chứa một số nguyên N, là kíchthước của mảng. (N sẽ từ 0 đến 1000).</p><p>- Dòng thứ hai: Chứa N số nguyên, cách nhau bởi dấu cách, là các phần tử của mảng đã được sắp xếp tăng dần.</p><p>- Dòng thứ ba: Chứa một số nguyên target, là giá trị mục tiêu cần tìm.</p>",
+  "output_description": "<p>Với mỗi bộ dữ liệu, in ra chỉ mục (index) của giá trị target trong mảng. Chỉ mục bắt đầu từ 0. Nếu target không tồn tại trong mảng, in ra -1.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n5\n1 2 3 4 5\n3",
+      "output": "2"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:47:26.294788+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 5,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "8": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

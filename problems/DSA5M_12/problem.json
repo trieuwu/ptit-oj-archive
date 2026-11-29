@@ -1,0 +1,65 @@
+{
+  "id": 6629,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA5M_12",
+  "title": "Tìm độ dài chuỗi con chung dài nhất (Longest Common Subsequence - LCS)",
+  "description": "<p>Cho hai chuỗi ký tự, hãy tìm độ dài của chuỗi con chung dài nhất (LCS) của hai chuỗi đó. Chuỗi con chung là một chuỗi các ký tự xuất hiện theo thứ tự trong cả hai chuỗi gốc, nhưng không nhất thiết phải liên tiếp.<br /></p>",
+  "input_description": "<p>*Dòng đầu tiên: Chứa số nguyên T (1 &lt;= T &lt;= 10), là số lượng bộ testcase.</p><p>*Với mỗi bộ testcase:</p><p>*Dòng đầu tiên: Chứa hai số nguyên N và M (1 &lt;= N, M &lt;= 1000), lần lượt là độ dài của chuỗi thứ nhất và chuỗi thứ hai.</p><p>*Dòng thứ hai: Chứa chuỗi thứ nhất (gồm các ký tự in hoa).</p><p>*Dòng thứ ba: Chứa chuỗi thứ hai (gồm các ký tự in hoa).</p>",
+  "output_description": "<p>Với mỗi bộ testcase, in ra độ dài LCS trên một dòng.<br /></p>",
+  "samples": [
+    {
+      "input": "1\n6 6\nABCDE\nACEF",
+      "output": "3"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-28T15:40:40.139817+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

@@ -1,0 +1,66 @@
+{
+  "id": 6569,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4H_3",
+  "title": "PHẦN TỬ LỚN THỨ K (QUICKSELECT ĐỆ QUY)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết chương trình thực hiện thuật toán tìm kiếm chọn lọc nhanh (QuickSelect) đệ quy để tìmgiá trị của phần tử lớn thứ K trong một mảng số nguyên. QuickSelect: Chọn chốt (pivot), phân hoạch mảng con quanh chốt, so sánh vị trí chốt với vị trí cần tìm của phần tử lớn thứ K (chỉ số N-K trong mảng tăng dần 0-indexed). Nếu đúng, trả về chốt. Nếu không, đệ quy trên phần mảng con phù hợp. K luôn hợp lệ (1 &lt;= K&lt;= N).</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa hai số nguyên, cách nhau bởi dấu cách: N (kích thước mảng, 1 &lt;= N &lt;= 1000) và K (thứ tự của phần tử lớn cần tìm, 1 &lt;= K &lt;= N). Dòng tiếp theo chứa N số nguyên, cách nhau bởi dấu cách, là các phần tử của mảng (-1000 &lt;= phần tử&lt;= 1000).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất giá trị nguyên của phần tử lớn thứ K trong mảng.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5 2\n10 4 20 5 15",
+      "output": "15"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T16:37:43.333464+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "High",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 5,
+  "accepted_number": 4,
+  "statistic_info": {
+    "0": 4,
+    "-1": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

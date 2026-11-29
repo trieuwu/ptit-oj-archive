@@ -1,0 +1,70 @@
+{
+  "id": 4916,
+  "tags": [
+    "Kỹ thuật lập trình"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTBDS001",
+  "title": "Biểu diễn số 01",
+  "description": "<p style=\"margin-left: 0in; text-align: justify;\">Cho số nguyên dương N (1≤N≤$10^5$). Hãy đếm số cách biểu diễn N thành tổng của các số tự nhiên khác không và nhỏ hơn N. Do kết quả có thể lớn nên hãy tính theo số dư trong phép chia cho $10^9$+7.</p><p style=\"margin-left: 0in; text-align: justify;\">Ví dụ: N=5, có 6 cách biểu diễn là:</p><p style=\"text-align: justify;\">5 = 4 + 1</p><p style=\"text-align: justify;\">5 = 3 + 2</p><p style=\"text-align: justify;\">5 = 3 + 1 + 1</p><p style=\"text-align: justify;\">5 = 2 + 2 + 1</p><p style=\"text-align: justify;\">5 = 2 + 1 + 1 + 1</p><p>5 = 1+ 1 + 1 + 1 + 1</p>",
+  "input_description": "<p><span style=\"color: rgb(51, 51, 51);\">-Số lượng testcase t (0&lt;t&lt;$10^3$).</span></p><p>- Với mỗi testcase, nhập vào số nguyên dương N.</p>",
+  "output_description": "<p>- Mỗi dòng tương ứng một testcase, cho biết kết quả phép chia số cách biểu diễn tìm được.<br /></p>",
+  "samples": [
+    {
+      "input": "2\n5\n4\n",
+      "output": "6\n4"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-09T10:41:57.912658+08:00",
+  "last_update_time": null,
+  "time_limit": 30000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://www.open-coding.site",
+  "total_score": 100,
+  "submission_number": 926,
+  "accepted_number": 387,
+  "statistic_info": {
+    "0": 387,
+    "1": 50,
+    "4": 3,
+    "8": 250,
+    "-1": 150,
+    "-2": 86
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

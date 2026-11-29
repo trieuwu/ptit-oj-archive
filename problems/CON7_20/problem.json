@@ -1,0 +1,68 @@
+{
+  "id": 5787,
+  "tags": [
+    "STACK"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "CON7_20",
+  "title": "PHẦN TỬ BÊN PHẢI ĐẦU TIÊN LỚN HƠN",
+  "description": "<p>Cho dãy số A[] gồm N phần tử. Với mỗi A[i], bạn cần tìm phần tử bên phải đầu tiên lớn hơn nó.Nếu không tồn tại, in ra -1.</p>",
+  "input_description": "<p>- Dòng đầu tiên là số lượng bộ test T (T ≤ 20).</p><p>- Mỗi test bắt đầu bởi số nguyên N (1 ≤ N ≤ 100000).</p><p>- Dòng tiếp theo gồm N số nguyên A[i] (0 ≤ A[i] ≤ 10^9).</p>",
+  "output_description": "<p>- Với mỗi test, in ra trên một dòng N số R[i], với R[i] là giá trị phần tử đầu tiên lớn hơn A[i].<br /></p>",
+  "samples": [
+    {
+      "input": "3\n4\n4 5 2 25\n3\n2 2 2\n4\n4 4 5 5",
+      "output": "5 25 25 -1\n-1 -1 -1\n5 5 -1 -1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C++",
+    "C++ With O2",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "Java",
+    "C#",
+    "JavaScript",
+    "Python2",
+    "Python3",
+    "Golang"
+  ],
+  "create_time": "2025-03-02T17:32:53.287087+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 463,
+  "accepted_number": 318,
+  "statistic_info": {
+    "0": 318,
+    "4": 7,
+    "-1": 106,
+    "-2": 32
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

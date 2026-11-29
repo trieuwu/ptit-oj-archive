@@ -1,0 +1,65 @@
+{
+  "id": 6524,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA2M_12",
+  "title": "TRÌNH PHÁT NHẠC",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Cải tiến playlist nhạc (bài 14) thành DSLK kép hỗ trợ di chuyển Next/Previous. Mỗi nút lưu tên bài hát, con trỏ prev và next. Hỗ trợ: ADD&lt;song_name&gt; (thêm cuối), SHOW (in playlist), PLAY_FIRST (phát bài đầu), NEXT (phát bài kế tiếp), PREVIOUS (phát bài trước đó). NEXT/PREVIOUS chỉ sau PLAY_FIRST.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xử lý. Sau đó, đối với mỗi bộ dữ liệu (test case): Dòng đầu tiên chứa một số nguyên dương NumCommands (1 &lt;= &lt;= 100). NumCommands dòng tiếp theo, mỗi dòng là một lệnh: ADD &lt;song_name&gt; (chuỗi không dấu cách, độ dài 1-20), SHOW, PLAY_FIRST, NEXT, PREVIOUS.</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), sau mỗi lệnh: ADD: Không in. SHOW: In tên bài hát trong DSLK (đầu đến cuối), cách nhau dấu cách, 1 dòng (hoặc dòng trống). PLAY_FIRST: Nếu không rỗng, in &quot;Playing: [song_name]&quot; (bài đầu). Rỗng, in &quot;Playlist isempty&quot;. NEXT: Nếu có kế tiếp, in &quot;Playing: [next_song_name]&quot;. Không, in &quot;No next song&quot;. PREVIOUS: Nếu có trước đó, in &quot;Playing: [prev_song_name]&quot;. Không, in &quot;No previous song&quot;.</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n8\nADD SongA\nADD SongB\nADD SongC\nPLAY_FIRST\nNEXT\nPREVIOUS\nNEXT\nNEXT\n",
+      "output": "Playing: SongA\nPlaying: SongB\nPlaying: SongA\nPlaying: SongB\nPlaying: SongC\n"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-16T21:25:28.533851+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Mid",
+  "source": "",
+  "total_score": 150,
+  "submission_number": 2,
+  "accepted_number": 2,
+  "statistic_info": {
+    "0": 2
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

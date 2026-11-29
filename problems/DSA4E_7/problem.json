@@ -1,0 +1,66 @@
+{
+  "id": 6580,
+  "tags": [
+    "DSA"
+  ],
+  "created_by": {
+    "id": 5742,
+    "username": "duongld",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "DSA4E_7",
+  "title": "IN SỐ GIẢM DẦN (ĐỆ QUY)",
+  "description": "<p><span style=\"color: rgb(26, 28, 30);\">Yêu cầu: Viết một hàm đệ quy để in ra các số nguyên từ N giảm dần về 1. Tức là, với đầu vào N, chương trình cần in ra N, N-1, N-2, ..., 2, 1.</span><br /></p>",
+  "input_description": "<p><span style=\"color: rgb(26, 28, 30);\">Đầu tiên, chương trình sẽ đọc một số nguyên dương t, cho biết số lượng bộ dữ liệu (test case) cần xửlý. Sau đó, đối với mỗi bộ dữ liệu (test case): Một dòng duy nhất chứa một số nguyên không âm N (0 &lt;= N &lt;= 1000).</span><br /></p>",
+  "output_description": "<p><span style=\"color: rgb(26, 28, 30);\">Với mỗi bộ dữ liệu (test case), in ra trên một dòng duy nhất các số nguyên từ N giảm dần về 1, cách nhau bởi dấu cách. Sau số cuối cùng (số 1) không có dấu cách thừa. Nếu Nlà 0, in ra một dòng trống (chỉ có ký tự xuống dòng).</span><br /></p>",
+  "samples": [
+    {
+      "input": "1\n5",
+      "output": "5 4 3 2 1"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2025-06-17T17:00:11.726376+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "",
+  "total_score": 100,
+  "submission_number": 7,
+  "accepted_number": 6,
+  "statistic_info": {
+    "0": 6,
+    "-2": 1
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

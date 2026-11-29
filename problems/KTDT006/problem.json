@@ -1,0 +1,70 @@
+{
+  "id": 4885,
+  "tags": [
+    "ktlt"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTDT006",
+  "title": "Hiệu 2 số lớn theo phần bù của 10",
+  "description": "<p>Cho hai chuỗi str1 và str2 có độ dài N và M cho trước tương ứng, mỗi chuỗi đại diện cho một số lớn, nhiệm vụ là trừ chuỗi này cho chuỗi kia bằng cách sử dụng phần bù 10 . Giải thích: Phần bù 10 = phần bù 9 + 1 Ví dụ: chúng ta hãy lấy một số thập phân 456, phần bù 9 của số này sẽ là 999-456 sẽ là 543. Bây giờ phần bù 10 sẽ là 543+1=544. (Phần bù của 9 của một số thập phân là phép trừ mỗi chữ số của nó cho 9)<br /></p>",
+  "input_description": "<p>-Dòng đầu tiên là sốlượng test T (0&lt;T&lt;100)</p><p>- Mỗi dòng tiếp theo chứa hai chuỗi số nguyên str1,str2 biểuthị một test, với độ dài của chuỗi str1, str2 &lt;=32 ký tự</p>",
+  "output_description": "<p>- Vớimỗi test,ghi ra kết quả tìm được trên 1 dòng<br /></p>",
+  "samples": [
+    {
+      "input": "1\n3434243434  22324365765767\n",
+      "output": "22320931522333"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:20:30.130460+08:00",
+  "last_update_time": null,
+  "time_limit": 1000,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Hệ thống thí nghiệm thực hành online Khoa Viễn thông I http://laptrinh.ptit.edu.vn",
+  "total_score": 100,
+  "submission_number": 293,
+  "accepted_number": 63,
+  "statistic_info": {
+    "0": 63,
+    "1": 1,
+    "4": 2,
+    "8": 145,
+    "-1": 59,
+    "-2": 23
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}

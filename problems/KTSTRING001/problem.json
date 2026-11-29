@@ -1,0 +1,70 @@
+{
+  "id": 4863,
+  "tags": [
+    "Câu 1"
+  ],
+  "created_by": {
+    "id": 1,
+    "username": "admin",
+    "real_name": null
+  },
+  "template": {},
+  "_id": "KTSTRING001",
+  "title": "Xâu kí tự",
+  "description": "<p style=\"text-align: justify;\">Cho hai xâu kí tự child và parent. Viết chương trình trả lại vị trí xuất hiện đầu tiên của xâu thứ nhất trong xâu thứ hai.</p><p style=\"text-align: justify;\">Chú ý:</p><p style=\"text-align: justify;\">- Nếu xâu thứ nhất không có trong xâu thứ hai, trả lại giá trị -1.</p><p style=\"text-align: justify;\">- Nếu xâu rỗng, trả lại giá trị 0.</p>",
+  "input_description": "<p style=\"text-align: justify;\">Dữ liệu vào:</p><p style=\"text-align: justify;\"><span style=\"color: rgb(51, 51, 51);\">- Dòng đầu tiên là số testcase $t$ (0&lt;t&lt;$10^3$)</span></p><p style=\"text-align: justify;\">- Các dòng tiếp theo ứng với mỗi test, định dạng như trong ví dụ</p>",
+  "output_description": "<p style=\"text-align: justify;\">Dữ liệu ra:</p><p style=\"text-align: justify;\">- t dòng</p><p>- Ứng với mỗi dòng, trả lại vị trí cần tìm</p>",
+  "samples": [
+    {
+      "input": "3\nchild = “ell”, parent = “hello”\nchild = “kvt”, parent = “ktlt2021”\nchild = “”, parent = “”",
+      "output": "1\n-1\n0"
+    }
+  ],
+  "hint": "",
+  "languages": [
+    "C",
+    "C With O2",
+    "C#",
+    "C++",
+    "C++ 11",
+    "C++ 11 With O2",
+    "C++ 14",
+    "C++ 14 With O2",
+    "C++ 17",
+    "C++ 17 With O2",
+    "C++ With O2",
+    "Golang",
+    "Java",
+    "JavaScript",
+    "Python2",
+    "Python3"
+  ],
+  "create_time": "2024-09-02T17:08:10.836677+08:00",
+  "last_update_time": null,
+  "time_limit": 500,
+  "memory_limit": 256,
+  "io_mode": {
+    "input": "input.txt",
+    "output": "output.txt",
+    "io_mode": "Standard IO"
+  },
+  "spj": false,
+  "spj_language": null,
+  "rule_type": "OI",
+  "difficulty": "Low",
+  "source": "Online Judge http://127.0.0.1",
+  "total_score": 100,
+  "submission_number": 1144,
+  "accepted_number": 412,
+  "statistic_info": {
+    "0": 412,
+    "1": 1,
+    "4": 54,
+    "8": 329,
+    "-1": 257,
+    "-2": 91
+  },
+  "share_submission": false,
+  "contest": null,
+  "my_status": null
+}
