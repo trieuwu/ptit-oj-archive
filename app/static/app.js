@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PTIT OJ Study App — Dual-Mode SPA (Local FastAPI + Static GitHub Pages)
+   PTIT OJ Archive — Dual-Mode SPA (Local FastAPI + Static GitHub Pages)
    ========================================================================== */
 
 (() => {
@@ -12,14 +12,20 @@
   const VALID_STATUSES = new Set(["todo", "doing", "done", "review"]);
 
   // -------------------------------------------------------------------------
-  // State
+  // Application State
   // -------------------------------------------------------------------------
   const state = {
     mode: "api", // "api" | "static"
     ptitBaseUrl: DEFAULT_PTIT_BASE_URL,
-    staticDataset: [], // Full problem entries when running in Static / GitHub Pages mode
-    staticById: new Map(), // lowercase display_id -> normalized problem object
-    staticProgress: {}, // { [display_id]: { status, bookmarked, notes, updated_at } }
+    staticDataset: [],
+    staticById: new Map(),
+    staticProgress: {},
+
+    page: "catalog", // "catalog" | "reader"
+    catalogView: localStorage.getItem("ptit_catalog_view") || "table", // "table" | "roadmap"
+    drawerOpen: false,
+    drawerQuery: "",
+    openRoadmapTopics: new Set(),
 
     meta: null,
     problems: [],
@@ -36,8 +42,6 @@
       hide_duplicates: false,
       sort: "level_asc",
     },
-    viewMode: localStorage.getItem("ptit_view_mode") || "flat", // "flat" | "grouped"
-    collapsedGroups: new Set(),
     spoilerOpen: false,
     notesTimer: null,
     searchTimer: null,
@@ -45,67 +49,71 @@
   };
 
   // -------------------------------------------------------------------------
-  // DOM References
+  // DOM Elements
   // -------------------------------------------------------------------------
   const $ = (id) => document.getElementById(id);
 
   const dom = {
-    analysisStatusPill: $("analysis-status-pill"),
-    modeBadge: $("mode-badge"),
+    btnHome: $("btn-home"),
+    tabCatalog: $("tab-catalog"),
+    tabReader: $("tab-reader"),
+    navActiveId: $("nav-active-id"),
     progressAcText: $("progress-ac-text"),
     progressBarFill: $("progress-bar-fill"),
-    statDoing: $("stat-doing"),
-    statReview: $("stat-review"),
-    statBookmarked: $("stat-bookmarked"),
-    duplicateCountBadge: $("duplicate-count-badge"),
-    toggleHideDuplicates: $("toggle-hide-duplicates"),
     btnBackup: $("btn-backup"),
-    btnRefresh: $("btn-refresh"),
     btnTheme: $("btn-theme"),
-    themeIcon: $("theme-icon"),
+    iconSun: $("icon-sun"),
+    iconMoon: $("icon-moon"),
     btnShortcuts: $("btn-shortcuts"),
-    shortcutsModal: $("shortcuts-modal"),
-    btnCloseShortcuts: $("btn-close-shortcuts"),
-    backupModal: $("backup-modal"),
-    btnCloseBackup: $("btn-close-backup"),
-    backupModeDesc: $("backup-mode-desc"),
-    btnExportProgress: $("btn-export-progress"),
-    btnImportProgress: $("btn-import-progress"),
-    importProgressFile: $("import-progress-file"),
 
+    pageCatalog: $("page-catalog"),
+    pageReader: $("page-reader"),
+    catalogSub: $("catalog-sub"),
+    viewTable: $("view-table"),
+    viewRoadmap: $("view-roadmap"),
     searchInput: $("search-input"),
     btnClearSearch: $("btn-clear-search"),
     levelPills: $("level-pills"),
-    filterTopic: $("filter-topic"),
+    topicStrip: $("topic-strip"),
     filterPattern: $("filter-pattern"),
     filterTag: $("filter-tag"),
     filterStatus: $("filter-status"),
-    filterSort: $("filter-sort"),
+    toggleHideDuplicates: $("toggle-hide-duplicates"),
+    duplicateCountBadge: $("duplicate-count-badge"),
     resultCount: $("result-count"),
     btnResetFilters: $("btn-reset-filters"),
-    viewFlat: $("view-flat"),
-    viewGrouped: $("view-grouped"),
-    problemList: $("problem-list"),
+    filterSort: $("filter-sort"),
+    catalogContent: $("catalog-content"),
 
-    detailEmpty: $("detail-empty"),
-    detailContent: $("detail-content"),
-    detailScrollBody: $("detail-scroll-body"),
-    btnCopySubmitUrl: $("btn-copy-submit-url"),
-    btnOpenSubmitUrl: $("btn-open-submit-url"),
+    btnBackCatalog: $("btn-back-catalog"),
+    btnToggleDrawer: $("btn-toggle-drawer"),
+    btnPrevProblem: $("btn-prev-problem"),
+    btnNextProblem: $("btn-next-problem"),
+    navPosition: $("nav-position"),
     statusSegmented: $("status-segmented"),
     btnBookmark: $("btn-bookmark"),
+    btnCopySubmitUrl: $("btn-copy-submit-url"),
+    btnOpenSubmitUrl: $("btn-open-submit-url"),
+
+    quickDrawer: $("quick-drawer"),
+    drawerSearch: $("drawer-search"),
+    drawerList: $("drawer-list"),
+
+    detailScrollBody: $("detail-scroll-body"),
+    detailEmpty: $("detail-empty"),
+    btnEmptyBack: $("btn-empty-back"),
+    detailContent: $("detail-content"),
     duplicateBanner: $("duplicate-banner"),
+    detailTopicPill: $("detail-topic-pill"),
+    crumbSep: $("crumb-sep"),
+    detailPatternPill: $("detail-pattern-pill"),
+    detailTitle: $("detail-title"),
     btnCopyDisplayId: $("btn-copy-display-id"),
     detailDisplayId: $("detail-display-id"),
     detailLevelBadge: $("detail-level-badge"),
-    detailOjDiff: $("detail-oj-diff"),
-    detailTopicPill: $("detail-topic-pill"),
-    detailPatternPill: $("detail-pattern-pill"),
-    detailTitle: $("detail-title"),
     detailTimeLimit: $("detail-time-limit"),
     detailMemoryLimit: $("detail-memory-limit"),
     detailAcStats: $("detail-ac-stats"),
-    detailUrlPreview: $("detail-url-preview"),
     detailTags: $("detail-tags"),
 
     detailDescription: $("detail-description"),
@@ -127,6 +135,15 @@
     detailRelated: $("detail-related"),
     detailNotes: $("detail-notes"),
     notesSaveState: $("notes-save-state"),
+
+    backupModal: $("backup-modal"),
+    btnCloseBackup: $("btn-close-backup"),
+    backupModeDesc: $("backup-mode-desc"),
+    btnExportProgress: $("btn-export-progress"),
+    btnImportProgress: $("btn-import-progress"),
+    importProgressFile: $("import-progress-file"),
+    shortcutsModal: $("shortcuts-modal"),
+    btnCloseShortcuts: $("btn-close-shortcuts"),
     toastContainer: $("toast-container"),
   };
 
@@ -168,19 +185,17 @@
   function showToast(message, subtext = "", type = "info") {
     const el = document.createElement("div");
     el.className = `toast ${type}`;
-    el.innerHTML = `${escapeHtml(message)}${
-      subtext ? `<span class="toast-sub">${escapeHtml(subtext)}</span>` : ""
-    }`;
+    el.innerHTML = `${escapeHtml(message)}${subtext ? `<span class="toast-sub">${escapeHtml(subtext)}</span>` : ""}`;
     dom.toastContainer.appendChild(el);
     setTimeout(() => {
       el.style.opacity = "0";
-      el.style.transform = "translateY(8px)";
+      el.style.transform = "translateY(6px)";
       el.style.transition = "all 0.2s ease";
-      setTimeout(() => el.remove(), 220);
+      setTimeout(() => el.remove(), 200);
     }, 2600);
   }
 
-  async function copyToClipboard(text, toastTitle, showSubtext = false) {
+  async function copyToClipboard(text, label = "Đã copy", showSub = false) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -188,22 +203,22 @@
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
-        ta.style.opacity = "0";
+        ta.style.left = "-9999px";
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         ta.remove();
       }
-      showToast(toastTitle, showSubtext ? text : "", "success");
+      showToast(label, showSub ? text : "", "success");
     } catch (err) {
-      showToast("Không thể copy vào clipboard", String(err), "error");
+      showToast("Không thể copy tự động", String(err), "error");
     }
   }
 
-  function renderMath(container) {
-    if (!container || typeof window.renderMathInElement !== "function") return;
+  function renderMathIn(el) {
+    if (!el || typeof window.renderMathInElement !== "function") return;
     try {
-      window.renderMathInElement(container, {
+      window.renderMathInElement(el, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false },
@@ -214,27 +229,6 @@
         strict: false,
       });
     } catch (_) {}
-  }
-
-  function rewriteStaticImageHtml(html, baseUrl) {
-    if (!html) return "";
-    // Rewrite proxy or relative /public/upload/... directly to PTIT host in static mode
-    let out = String(html).replace(
-      /(<img\b[^>]*?\bsrc\s*=\s*)(["'])\/api\/image-proxy\?path=([^"'&]+)\2/gi,
-      (_, prefix, q, encodedPath) => {
-        const decoded = decodeURIComponent(encodedPath);
-        const norm = decoded.startsWith("/") ? decoded : `/${decoded}`;
-        return `${prefix}${q}${baseUrl}${norm}${q}`;
-      }
-    );
-    out = out.replace(
-      /(<img\b[^>]*?\bsrc\s*=\s*)(["'])(\/?public\/upload\/[^"']+)\2/gi,
-      (_, prefix, q, path) => {
-        const norm = path.startsWith("/") ? path : `/${path}`;
-        return `${prefix}${q}${baseUrl}${norm}${q}`;
-      }
-    );
-    return out;
   }
 
   function attachImageFallbacks(container) {
@@ -257,13 +251,17 @@
     });
   }
 
-  function statusLabel(st) {
-    switch (st) {
-      case "doing": return "Đang làm";
-      case "done": return "Đã AC";
-      case "review": return "Cần ôn lại";
-      default: return "Chưa làm";
-    }
+  function statusSymbol(st) {
+    if (st === "done") return "✓";
+    if (st === "review") return "!";
+    return "";
+  }
+
+  function statusTitle(st) {
+    if (st === "done") return "Đã AC";
+    if (st === "doing") return "Đang làm";
+    if (st === "review") return "Cần ôn lại";
+    return "Chưa làm";
   }
 
   // -------------------------------------------------------------------------
@@ -271,7 +269,7 @@
   // -------------------------------------------------------------------------
   async function detectBackendMode() {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2200);
+    const timer = setTimeout(() => controller.abort(), 2000);
     try {
       const resp = await fetch("./api/health", {
         signal: controller.signal,
@@ -279,8 +277,8 @@
         cache: "no-store",
       });
       if (!resp.ok) return false;
-      const contentType = resp.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) return false;
+      const ct = resp.headers.get("content-type") || "";
+      if (!ct.includes("application/json")) return false;
       const data = await resp.json();
       if (data && data.status === "ok") {
         if (data.ptit_base_url) state.ptitBaseUrl = data.ptit_base_url.replace(/\/+$/, "");
@@ -310,7 +308,7 @@
     try {
       localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(map));
     } catch (err) {
-      showToast("Không thể lưu vào trình duyệt (localStorage)", String(err), "error");
+      showToast("Không thể lưu vào trình duyệt", String(err), "error");
     }
   }
 
@@ -342,22 +340,13 @@
     const clusterName = (raw.cluster_name ?? analysis?.cluster_name ?? "").trim() || null;
     const isDupOf = (raw.is_duplicate_of ?? analysis?.is_duplicate_of ?? "").trim() || null;
 
-    const oldTags = Array.isArray(raw.old_tags)
-      ? raw.old_tags
-      : Array.isArray(analysis?.old_tags)
-      ? analysis.old_tags
-      : [];
+    const oldTags = Array.isArray(raw.old_tags) ? raw.old_tags : [];
     const newTags = Array.isArray(raw.new_tags)
       ? raw.new_tags
       : Array.isArray(analysis?.tags)
       ? analysis.tags
       : [];
-    const effectiveTags =
-      Array.isArray(raw.tags) && raw.tags.length
-        ? raw.tags
-        : analyzed && newTags.length
-        ? newTags
-        : oldTags;
+    const tags = Array.isArray(raw.tags) && raw.tags.length ? raw.tags : newTags.length ? newTags : oldTags;
 
     const accepted = Number(raw.accepted_number || 0);
     const totalSub = Number(raw.total_submission || 0);
@@ -368,57 +357,17 @@
         ? Math.round((accepted / totalSub) * 1000) / 10
         : 0;
 
-    const normAnalysis = analyzed
-      ? {
-          level,
-          level_rank: levelRank,
-          main_topic: mainTopic,
-          core_pattern: corePattern,
-          tags: newTags,
-          old_tags: oldTags,
-          basic_solution: basicSolution,
-          complexity,
-          pitfalls,
-          cluster_key: clusterKey,
-          cluster_name: clusterName,
-          is_duplicate_of: isDupOf,
-          updated_at: analysis?.updated_at ?? null,
-        }
-      : null;
-
-    const searchRaw = [
-      displayId,
-      raw.title || "",
-      mainTopic || "",
-      corePattern || "",
-      basicSolution || "",
-      clusterName || "",
-      newTags.join(" "),
-      oldTags.join(" "),
-      effectiveTags.join(" "),
-    ]
-      .join(" ")
-      .toLowerCase();
-
     return {
-      id: raw.id,
+      id: raw.id ?? null,
       display_id: displayId,
       title: raw.title || "",
       difficulty: raw.difficulty || "",
       time_limit: raw.time_limit ?? null,
       memory_limit: raw.memory_limit ?? null,
-      description: rewriteStaticImageHtml(raw.description || "", baseUrl),
-      input_description: rewriteStaticImageHtml(raw.input_description || "", baseUrl),
-      output_description: rewriteStaticImageHtml(raw.output_description || "", baseUrl),
-      hint: rewriteStaticImageHtml(raw.hint || "", baseUrl),
-      samples: Array.isArray(raw.samples) ? raw.samples : [],
-      tags: effectiveTags,
-      new_tags: newTags,
-      old_tags: oldTags,
       total_submission: totalSub,
       accepted_number: accepted,
       ac_rate: acRate,
-      submit_url: raw.submit_url || `${baseUrl}/problem/${displayId}`,
+      tags,
       analyzed,
       level,
       level_rank: levelRank,
@@ -430,615 +379,624 @@
       cluster_key: clusterKey,
       cluster_name: clusterName,
       is_duplicate_of: isDupOf,
-      duplicate_of_info: raw.duplicate_of_info || null,
-      analysis: normAnalysis,
-      related_problems: Array.isArray(raw.related_problems) ? raw.related_problems : [],
-      _searchRaw: searchRaw,
-      _searchFold: stripAccents(searchRaw),
+      submit_url: raw.submit_url || `${baseUrl}/problem/${displayId}`,
+      description: raw.description || "",
+      input_description: raw.input_description || "",
+      output_description: raw.output_description || "",
+      hint: raw.hint || "",
+      samples: Array.isArray(raw.samples) ? raw.samples : [],
+      analysis: analyzed
+        ? {
+            level,
+            level_rank: levelRank,
+            main_topic: mainTopic,
+            core_pattern: corePattern,
+            tags,
+            basic_solution: basicSolution,
+            complexity,
+            pitfalls,
+            cluster_key: clusterKey,
+            cluster_name: clusterName,
+            is_duplicate_of: isDupOf,
+          }
+        : null,
+      _searchHaystack: stripAccents(
+        [displayId, raw.title || "", mainTopic || "", corePattern || "", basicSolution || "", ...tags].join(" ")
+      ),
     };
   }
 
-  async function loadStaticDataset(bustCache = false) {
-    const url = bustCache ? `./data/problems.json?t=${Date.now()}` : "./data/problems.json";
-    const payload = await apiFetch(url);
-    const baseUrl = (payload.ptit_base_url || DEFAULT_PTIT_BASE_URL).replace(/\/+$/, "");
-    state.ptitBaseUrl = baseUrl;
+  async function loadStaticDataset() {
+    const resp = await fetch("./data/problems.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error(`Không tải được ./data/problems.json (HTTP ${resp.status})`);
+    const payload = await resp.json();
+    const rawList = Array.isArray(payload) ? payload : Array.isArray(payload?.problems) ? payload.problems : [];
+    const baseUrl = (payload && !Array.isArray(payload) && payload.ptit_base_url) || DEFAULT_PTIT_BASE_URL;
+    state.ptitBaseUrl = String(baseUrl).replace(/\/+$/, "");
 
-    const rawList = Array.isArray(payload) ? payload : payload.problems || [];
-    const normalized = rawList.map((item) => normalizeStaticProblem(item, baseUrl));
-    state.staticDataset = normalized;
-    state.staticById = new Map(normalized.map((p) => [p.display_id.toLowerCase(), p]));
+    state.staticDataset = rawList.map((r) => normalizeStaticProblem(r, state.ptitBaseUrl));
+    state.staticById = new Map();
+    for (const p of state.staticDataset) {
+      state.staticById.set(p.display_id.toLowerCase(), p);
+    }
     state.staticProgress = loadLocalProgressMap();
   }
 
   function computeStaticMeta() {
-    const rows = state.staticDataset;
-    const totalProblems = rows.length;
-    let analyzedProblems = 0;
+    const totalProblems = state.staticDataset.length;
+    let analyzedCount = 0;
     let duplicateCount = 0;
-    let unclassifiedCount = 0;
-
-    const levelCounts = new Map(LEVEL_ORDER.map((l) => [l, 0]));
+    const levelCounts = new Map();
     const topicCounts = new Map();
     const patternCounts = new Map();
     const tagCounts = new Map();
-    const statusCounts = { todo: 0, doing: 0, done: 0, review: 0 };
-    let bookmarkedCount = 0;
+    const progressCounts = { todo: 0, doing: 0, done: 0, review: 0, bookmarked: 0 };
 
-    for (const r of rows) {
-      if (r.analyzed) analyzedProblems++;
-      if (r.is_duplicate_of) duplicateCount++;
-
-      if (r.level && levelCounts.has(r.level)) {
-        levelCounts.set(r.level, levelCounts.get(r.level) + 1);
-      } else {
-        unclassifiedCount++;
-      }
-
-      if (r.main_topic) {
-        topicCounts.set(r.main_topic, (topicCounts.get(r.main_topic) || 0) + 1);
-      }
-
-      if (r.core_pattern) {
-        const key = `${r.core_pattern}\u0000${r.main_topic || ""}`;
+    for (const p of state.staticDataset) {
+      if (p.analyzed) analyzedCount += 1;
+      if (p.is_duplicate_of) duplicateCount += 1;
+      if (p.level) levelCounts.set(p.level, (levelCounts.get(p.level) || 0) + 1);
+      if (p.main_topic) topicCounts.set(p.main_topic, (topicCounts.get(p.main_topic) || 0) + 1);
+      if (p.core_pattern) {
+        const key = `${p.main_topic || ""}|||${p.core_pattern}`;
         patternCounts.set(key, (patternCounts.get(key) || 0) + 1);
       }
-
-      for (const t of r.tags) {
+      for (const t of p.tags || []) {
         tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
       }
-
-      const prog = getStaticProgressFor(r.display_id);
-      statusCounts[prog.status] = (statusCounts[prog.status] || 0) + 1;
-      if (prog.bookmarked) bookmarkedCount++;
+      const prog = getStaticProgressFor(p.display_id);
+      progressCounts[prog.status] = (progressCounts[prog.status] || 0) + 1;
+      if (prog.bookmarked) progressCounts.bookmarked += 1;
     }
 
-    const levels = LEVEL_ORDER.map((lvl) => ({
-      name: lvl,
-      rank: LEVEL_RANK_MAP[lvl],
-      count: levelCounts.get(lvl) || 0,
+    const levels = LEVEL_ORDER.map((name) => ({
+      name,
+      rank: LEVEL_RANK_MAP[name],
+      count: levelCounts.get(name) || 0,
     }));
-
     const topics = Array.from(topicCounts.entries())
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ name, count }));
     const patterns = Array.from(patternCounts.entries())
-      .map(([key, count]) => {
-        const [name, topic] = key.split("\u0000");
-        return { name, topic, count };
+      .map(([k, count]) => {
+        const [topic, name] = k.split("|||");
+        return { name, topic: topic || null, count };
       })
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-
+      .sort((a, b) => b[1] - a[1] || a.name.localeCompare(b.name));
     const tags = Array.from(tagCounts.entries())
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ name, count }));
 
     return {
       total_problems: totalProblems,
-      analyzed_problems: analyzedProblems,
-      unclassified_count: unclassifiedCount,
+      analyzed_problems: analyzedCount,
       duplicate_count: duplicateCount,
+      unique_problems: totalProblems - duplicateCount,
       ptit_base_url: state.ptitBaseUrl,
       levels,
       topics,
       patterns,
       tags,
-      progress: {
-        ...statusCounts,
-        bookmarked: bookmarkedCount,
-      },
+      progress: progressCounts,
     };
   }
 
   function queryStaticProblems() {
     const f = state.filters;
-    const levelSet = f.level
-      ? new Set(f.level.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))
-      : null;
-    const topicSet = f.topic
-      ? new Set(f.topic.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))
-      : null;
-    const patternQ = (f.pattern || "").trim().toLowerCase();
-    const tagQ = (f.tag || "").trim().toLowerCase();
-    const statusSet = f.status
-      ? new Set(f.status.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean))
-      : null;
-    const qRaw = (f.q || "").trim().toLowerCase();
-    const qFold = qRaw ? stripAccents(qRaw) : "";
+    const tokens = f.q.trim() ? stripAccents(f.q.trim()).split(/\s+/).filter(Boolean) : [];
+    const selectedTagLower = f.tag ? f.tag.toLowerCase() : "";
 
-    const matched = [];
-    for (const r of state.staticDataset) {
-      if (f.hide_duplicates && r.is_duplicate_of) continue;
-
-      if (levelSet) {
-        const lv = (r.level || "unclassified").toLowerCase();
-        if (!levelSet.has(lv)) continue;
-      }
-
-      if (topicSet) {
-        const tp = (r.main_topic || "").toLowerCase();
-        if (!topicSet.has(tp)) continue;
-      }
-
-      if (patternQ && (r.core_pattern || "").toLowerCase() !== patternQ) continue;
-
-      if (tagQ) {
-        const allTags = [...r.tags, ...r.new_tags, ...r.old_tags];
-        if (!allTags.some((t) => t.toLowerCase() === tagQ)) continue;
-      }
-
-      const prog = getStaticProgressFor(r.display_id);
-      if (statusSet && !statusSet.has(prog.status)) continue;
-      if (f.bookmarked === true && !prog.bookmarked) continue;
-
-      if (qRaw) {
-        if (!r._searchRaw.includes(qRaw) && !r._searchFold.includes(qFold)) continue;
-      }
-
-      matched.push({
-        ...r,
+    let items = state.staticDataset.map((p) => {
+      const prog = getStaticProgressFor(p.display_id);
+      return {
+        ...p,
         status: prog.status,
         bookmarked: prog.bookmarked,
-        has_notes: Boolean(prog.notes.trim()),
-      });
-    }
-
-    const sort = f.sort || "level_asc";
-    const cmpStr = (a, b) => (a || "").toLowerCase().localeCompare((b || "").toLowerCase());
-
-    matched.sort((a, b) => {
-      if (sort === "level_desc") {
-        if (a.analyzed !== b.analyzed) return a.analyzed ? -1 : 1;
-        if (a.level_rank !== b.level_rank) return b.level_rank - a.level_rank;
-        return cmpStr(a.main_topic || "zzz", b.main_topic || "zzz") || cmpStr(a.display_id, b.display_id);
-      }
-      if (sort === "display_id") {
-        return cmpStr(a.display_id, b.display_id);
-      }
-      if (sort === "ac_rate_desc") {
-        return (b.ac_rate - a.ac_rate) || (b.accepted_number - a.accepted_number) || cmpStr(a.display_id, b.display_id);
-      }
-      if (sort === "accepted_desc") {
-        return (b.accepted_number - a.accepted_number) || (b.ac_rate - a.ac_rate) || cmpStr(a.display_id, b.display_id);
-      }
-      if (sort === "topic") {
-        const ta = a.main_topic ? 0 : 1;
-        const tb = b.main_topic ? 0 : 1;
-        return (
-          (ta - tb) ||
-          cmpStr(a.main_topic || "zzz", b.main_topic || "zzz") ||
-          cmpStr(a.core_pattern || "zzz", b.core_pattern || "zzz") ||
-          (a.level_rank - b.level_rank) ||
-          cmpStr(a.display_id, b.display_id)
-        );
-      }
-      // default level_asc
-      const ta = a.main_topic ? 0 : 1;
-      const tb = b.main_topic ? 0 : 1;
-      return (
-        (a.level_rank - b.level_rank) ||
-        (ta - tb) ||
-        cmpStr(a.main_topic || "zzz", b.main_topic || "zzz") ||
-        cmpStr(a.core_pattern || "zzz", b.core_pattern || "zzz") ||
-        cmpStr(a.display_id, b.display_id)
-      );
+        has_notes: Boolean(prog.notes && prog.notes.trim()),
+      };
     });
 
-    return {
-      total: matched.length,
-      total_all: state.staticDataset.length,
-      items: matched,
-    };
+    if (f.hide_duplicates) items = items.filter((p) => !p.is_duplicate_of);
+    if (f.level) items = items.filter((p) => p.level === f.level);
+    if (f.topic) items = items.filter((p) => p.main_topic === f.topic);
+    if (f.pattern) items = items.filter((p) => p.core_pattern === f.pattern);
+    if (selectedTagLower) items = items.filter((p) => (p.tags || []).some((t) => t.toLowerCase() === selectedTagLower));
+    if (f.status) items = items.filter((p) => p.status === f.status);
+    if (f.bookmarked === true) items = items.filter((p) => p.bookmarked);
+    if (tokens.length) items = items.filter((p) => tokens.every((tok) => p._searchHaystack.includes(tok)));
+
+    const sortKey = f.sort || "level_asc";
+    if (sortKey === "level_desc") {
+      items.sort((a, b) => {
+        const ra = a.level_rank < 99 ? -a.level_rank : 99;
+        const rb = b.level_rank < 99 ? -b.level_rank : 99;
+        return ra - rb || a.display_id.localeCompare(b.display_id);
+      });
+    } else if (sortKey === "display_id") {
+      items.sort((a, b) => a.display_id.localeCompare(b.display_id));
+    } else if (sortKey === "ac_rate_desc") {
+      items.sort((a, b) => b.ac_rate - a.ac_rate || b.accepted_number - a.accepted_number);
+    } else if (sortKey === "accepted_desc") {
+      items.sort((a, b) => b.accepted_number - a.accepted_number);
+    } else if (sortKey === "topic") {
+      items.sort(
+        (a, b) =>
+          (a.main_topic || "zzz").localeCompare(b.main_topic || "zzz") ||
+          a.level_rank - b.level_rank ||
+          a.display_id.localeCompare(b.display_id)
+      );
+    } else {
+      items.sort(
+        (a, b) =>
+          a.level_rank - b.level_rank ||
+          (a.main_topic || "zzz").localeCompare(b.main_topic || "zzz") ||
+          a.display_id.localeCompare(b.display_id)
+      );
+    }
+
+    return { total: items.length, total_all: state.staticDataset.length, items };
   }
 
   function getStaticProblemDetail(displayId) {
-    const found = state.staticById.get(String(displayId).trim().toLowerCase());
-    if (!found) {
-      throw new Error(`Không tìm thấy bài '${displayId}'`);
-    }
-    const prog = getStaticProgressFor(found.display_id);
+    const p = state.staticById.get(String(displayId).toLowerCase());
+    if (!p) throw new Error(`Không tìm thấy bài '${displayId}'`);
+    const prog = getStaticProgressFor(p.display_id);
+    const related = [];
+    const seen = new Set([p.display_id]);
 
-    // Refresh related problems statuses from localStorage; if dataset didn't precompute related, compute on the fly
-    let related = [];
-    if (found.related_problems && found.related_problems.length) {
-      related = found.related_problems.map((rel) => ({
-        ...rel,
-        status: getStaticProgressFor(rel.display_id).status,
-      }));
-    } else {
-      const seen = new Set([found.display_id]);
-      const pushRel = (item, relation) => {
-        if (related.length >= 12 || seen.has(item.display_id)) return;
-        seen.add(item.display_id);
-        related.push({
-          display_id: item.display_id,
-          title: item.title,
-          level: item.level,
-          core_pattern: item.core_pattern,
-          cluster_name: item.cluster_name,
-          is_duplicate_of: item.is_duplicate_of,
-          status: getStaticProgressFor(item.display_id).status,
-          relation,
-        });
-      };
-      if (found.is_duplicate_of) {
-        const target = state.staticById.get(found.is_duplicate_of.toLowerCase());
-        if (target) pushRel(target, "duplicate");
-      }
-      for (const p of state.staticDataset) {
-        if (p.is_duplicate_of && p.is_duplicate_of.toLowerCase() === found.display_id.toLowerCase()) {
-          pushRel(p, "duplicate");
-        }
-      }
-      if (found.cluster_key) {
-        for (const p of state.staticDataset) {
-          if (p.cluster_key === found.cluster_key) pushRel(p, "cluster");
-        }
-      }
-      if (found.core_pattern) {
-        for (const p of state.staticDataset) {
-          if (p.core_pattern === found.core_pattern) pushRel(p, "pattern");
-        }
-      }
-    }
-
-    let dupInfo = found.duplicate_of_info;
-    if (!dupInfo && found.is_duplicate_of) {
-      const target = state.staticById.get(found.is_duplicate_of.toLowerCase());
-      if (target) {
-        dupInfo = {
-          display_id: target.display_id,
-          title: target.title,
-          level: target.level,
-          status: getStaticProgressFor(target.display_id).status,
-        };
-      }
-    }
-
-    return {
-      ...found,
-      duplicate_of_info: dupInfo,
-      related_problems: related,
-      progress: prog,
+    const addRel = (other, relation) => {
+      if (!other || seen.has(other.display_id) || related.length >= 12) return;
+      seen.add(other.display_id);
+      const op = getStaticProgressFor(other.display_id);
+      related.push({
+        display_id: other.display_id,
+        title: other.title,
+        level: other.level,
+        core_pattern: other.core_pattern,
+        relation,
+        status: op.status,
+      });
     };
-  }
 
-  function updateStaticProgress(displayId, patch) {
-    const found = state.staticById.get(String(displayId).trim().toLowerCase());
-    const canonicalId = found ? found.display_id : displayId;
-    const prev = getStaticProgressFor(canonicalId);
-    const next = {
-      status: patch.status !== undefined && VALID_STATUSES.has(patch.status) ? patch.status : prev.status,
-      bookmarked: patch.bookmarked !== undefined ? Boolean(patch.bookmarked) : prev.bookmarked,
-      notes: patch.notes !== undefined ? String(patch.notes) : prev.notes,
-      updated_at: new Date().toISOString(),
-    };
-    const nextMap = { ...state.staticProgress, [canonicalId]: next };
-    saveLocalProgressMap(nextMap);
-    return { display_id: canonicalId, ...next };
+    if (p.is_duplicate_of) addRel(state.staticById.get(p.is_duplicate_of.toLowerCase()), "duplicate");
+    for (const o of state.staticDataset) {
+      if (o.is_duplicate_of === p.display_id) addRel(o, "duplicate");
+    }
+    if (p.cluster_key) {
+      for (const o of state.staticDataset) {
+        if (o.cluster_key === p.cluster_key) addRel(o, "cluster");
+      }
+    }
+    if (p.core_pattern) {
+      for (const o of state.staticDataset) {
+        if (o.core_pattern === p.core_pattern) addRel(o, "pattern");
+      }
+    }
+
+    let duplicateOfInfo = null;
+    if (p.is_duplicate_of) {
+      const target = state.staticById.get(p.is_duplicate_of.toLowerCase());
+      duplicateOfInfo = { display_id: p.is_duplicate_of, title: target ? target.title : "" };
+    }
+
+    return { ...p, progress: prog, duplicate_of_info: duplicateOfInfo, related_problems: related };
   }
 
   // -------------------------------------------------------------------------
-  // Theme & View Mode
+  // Navigation & Page Switching
   // -------------------------------------------------------------------------
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("ptit_theme", theme);
-    dom.themeIcon.textContent = theme === "dark" ? "☀️" : "🌙";
-  }
+  function setPage(pageName, updateHash = true) {
+    state.page = pageName;
+    const isCatalog = pageName === "catalog";
+    dom.pageCatalog.classList.toggle("hidden", !isCatalog);
+    dom.pageReader.classList.toggle("hidden", isCatalog);
+    dom.tabCatalog.classList.toggle("active", isCatalog);
+    dom.tabReader.classList.toggle("active", !isCatalog);
 
-  function initTheme() {
-    const saved = localStorage.getItem("ptit_theme") || "dark";
-    applyTheme(saved);
-  }
-
-  function applyViewMode(mode) {
-    state.viewMode = mode;
-    localStorage.setItem("ptit_view_mode", mode);
-    dom.viewFlat.classList.toggle("active", mode === "flat");
-    dom.viewGrouped.classList.toggle("active", mode === "grouped");
-    renderProblemList();
-  }
-
-  function renderModeIndicator() {
-    dom.modeBadge.classList.remove("hidden");
-    if (state.mode === "api") {
-      dom.modeBadge.textContent = "Local SQLite";
-      dom.modeBadge.title = "Đang chạy máy chủ cục bộ — tiến độ lưu trực tiếp vào SQLite";
-      dom.backupModeDesc.textContent =
-        "Đang ở chế độ Local SQLite. Bạn vẫn có thể xuất tiến độ ra file JSON để mang sang trình duyệt khác hoặc GitHub Pages.";
-    } else {
-      dom.modeBadge.textContent = "Static Web";
-      dom.modeBadge.title = "Chế độ Web tĩnh — tiến độ lưu trên trình duyệt (localStorage), nên sao lưu định kỳ";
-      dom.backupModeDesc.textContent =
-        "Chế độ Web tĩnh lưu trạng thái & ghi chú trong trình duyệt hiện tại (localStorage). Hãy dùng nút Xuất / Nhập JSON để sao lưu hoặc chuyển máy.";
+    if (isCatalog) {
+      if (updateHash && window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } else if (state.activeId) {
+      renderQuickDrawer();
+      updateNavPosition();
     }
   }
 
+  function setDrawerOpen(open) {
+    state.drawerOpen = open;
+    dom.quickDrawer.classList.toggle("hidden", !open);
+    dom.btnToggleDrawer.classList.toggle("active", open);
+    if (open) renderQuickDrawer();
+  }
+
+  function setCatalogView(mode) {
+    state.catalogView = mode;
+    localStorage.setItem("ptit_catalog_view", mode);
+    dom.viewTable.classList.toggle("active", mode === "table");
+    dom.viewRoadmap.classList.toggle("active", mode === "roadmap");
+    renderCatalog();
+  }
+
   // -------------------------------------------------------------------------
-  // Data Loading: Meta & Problems (Dual-Mode)
+  // Data Loading & Meta Rendering
   // -------------------------------------------------------------------------
   async function loadMeta() {
-    if (state.mode === "api") {
-      state.meta = await apiFetch("./api/meta");
-    } else {
-      state.meta = computeStaticMeta();
-    }
-    renderMeta();
-  }
+    const meta = state.mode === "api" ? await apiFetch("./api/meta") : computeStaticMeta();
+    state.meta = meta;
+    if (meta.ptit_base_url) state.ptitBaseUrl = meta.ptit_base_url;
 
-  function renderMeta() {
-    const m = state.meta;
-    if (!m) return;
-
-    if (m.analyzed_problems >= m.total_problems && m.total_problems > 0) {
-      dom.analysisStatusPill.textContent = `✓ Đã phân loại ${m.analyzed_problems}/${m.total_problems}`;
-      dom.analysisStatusPill.classList.add("ready");
-    } else if (m.analyzed_problems > 0) {
-      dom.analysisStatusPill.textContent = `Đang cập nhật ${m.analyzed_problems}/${m.total_problems}`;
-      dom.analysisStatusPill.classList.remove("ready");
-    } else {
-      dom.analysisStatusPill.textContent = `${m.total_problems} bài (chưa phân loại)`;
-      dom.analysisStatusPill.classList.remove("ready");
-    }
-
-    const done = m.progress?.done || 0;
-    const total = m.total_problems || 1;
-    const pct = Math.min(100, Math.round((done / total) * 1000) / 10);
-    dom.progressAcText.textContent = `${done} / ${m.total_problems} (${pct}%)`;
+    const total = meta.total_problems || 0;
+    const done = meta.progress?.done || 0;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    dom.progressAcText.textContent = `${done} / ${total} AC`;
     dom.progressBarFill.style.width = `${pct}%`;
-    dom.statDoing.textContent = `${m.progress?.doing || 0} đang làm`;
-    dom.statReview.textContent = `${m.progress?.review || 0} ôn lại`;
-    dom.statBookmarked.textContent = `★ ${m.progress?.bookmarked || 0}`;
-    dom.duplicateCountBadge.textContent = String(m.duplicate_count || 0);
 
+    const uniqueCount = meta.unique_problems ?? total;
+    dom.catalogSub.textContent = `${total} bài tập (${uniqueCount} bài độc lập) — phân nhóm theo độ khó thực tế và dạng tư duy giải.`;
+    dom.duplicateCountBadge.textContent = String(meta.duplicate_count || 0);
+
+    // Level counts
     const allCountEl = $("lvl-count-all");
-    if (allCountEl) allCountEl.textContent = String(m.total_problems);
-    for (const lv of m.levels || []) {
-      const el = $(`lvl-count-${lv.name}`);
-      if (el) el.textContent = String(lv.count);
+    if (allCountEl) allCountEl.textContent = String(total);
+    for (const lvl of meta.levels || []) {
+      const el = $(`lvl-count-${lvl.name}`);
+      if (el) el.textContent = String(lvl.count);
     }
 
-    const prevTopic = state.filters.topic;
-    dom.filterTopic.innerHTML = `<option value="">Tất cả chủ đề (${(m.topics || []).length})</option>`;
-    for (const tp of m.topics || []) {
-      const opt = document.createElement("option");
-      opt.value = tp.name;
-      opt.textContent = `${tp.name} (${tp.count})`;
-      dom.filterTopic.appendChild(opt);
-    }
-    dom.filterTopic.value = prevTopic;
-
-    renderPatternOptions();
-
-    const prevTag = state.filters.tag;
-    dom.filterTag.innerHTML = `<option value="">Tất cả tag (${(m.tags || []).length})</option>`;
-    for (const tg of m.tags || []) {
-      const opt = document.createElement("option");
-      opt.value = tg.name;
-      opt.textContent = `${tg.name} (${tg.count})`;
-      dom.filterTag.appendChild(opt);
-    }
-    dom.filterTag.value = prevTag;
+    renderTopicStrip(meta.topics || [], total);
+    populateSelect(dom.filterPattern, meta.patterns || [], "Tất cả dạng tư duy", state.filters.pattern);
+    populateSelect(dom.filterTag, meta.tags || [], "Tất cả tag", state.filters.tag);
   }
 
-  function renderPatternOptions() {
-    const m = state.meta;
-    if (!m) return;
-    const prevPattern = state.filters.pattern;
-    const selectedTopic = state.filters.topic;
-    const patterns = (m.patterns || []).filter(
-      (p) => !selectedTopic || p.topic === selectedTopic
-    );
+  function renderTopicStrip(topics, total) {
+    dom.topicStrip.innerHTML = "";
+    const mkChip = (label, value, count) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `topic-chip${state.filters.topic === value ? " active" : ""}`;
+      btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="cnt">${count}</span>`;
+      btn.addEventListener("click", () => {
+        state.filters.topic = state.filters.topic === value ? "" : value;
+        if (!state.filters.topic) state.filters.pattern = "";
+        syncTopicChipsActive();
+        updatePatternOptionsByTopic();
+        loadProblems();
+      });
+      return btn;
+    };
 
-    dom.filterPattern.innerHTML = `<option value="">Tất cả dạng tư duy (${patterns.length})</option>`;
-    for (const pat of patterns) {
-      const opt = document.createElement("option");
-      opt.value = pat.name;
-      opt.textContent = `${pat.name} (${pat.count})`;
-      dom.filterPattern.appendChild(opt);
+    dom.topicStrip.appendChild(mkChip("Tất cả chủ đề", "", total));
+    for (const t of topics) {
+      dom.topicStrip.appendChild(mkChip(t.name, t.name, t.count));
     }
+  }
 
-    if (patterns.some((p) => p.name === prevPattern)) {
-      dom.filterPattern.value = prevPattern;
-    } else {
+  function syncTopicChipsActive() {
+    const chips = dom.topicStrip.querySelectorAll(".topic-chip");
+    chips.forEach((ch, idx) => {
+      if (idx === 0) {
+        ch.classList.toggle("active", !state.filters.topic);
+      } else {
+        const label = ch.querySelector("span")?.textContent || "";
+        ch.classList.toggle("active", state.filters.topic === label);
+      }
+    });
+  }
+
+  function populateSelect(selectEl, items, defaultLabel, currentVal) {
+    selectEl.innerHTML = "";
+    const def = document.createElement("option");
+    def.value = "";
+    def.textContent = defaultLabel;
+    selectEl.appendChild(def);
+    for (const item of items) {
+      const opt = document.createElement("option");
+      opt.value = item.name;
+      opt.textContent = `${item.name} (${item.count})`;
+      selectEl.appendChild(opt);
+    }
+    selectEl.value = currentVal || "";
+  }
+
+  function updatePatternOptionsByTopic() {
+    if (!state.meta) return;
+    const all = state.meta.patterns || [];
+    const filtered = state.filters.topic ? all.filter((p) => p.topic === state.filters.topic) : all;
+    if (state.filters.pattern && !filtered.some((p) => p.name === state.filters.pattern)) {
       state.filters.pattern = "";
-      dom.filterPattern.value = "";
     }
-  }
-
-  function buildProblemsQuery() {
-    const params = new URLSearchParams();
-    const f = state.filters;
-    if (f.q) params.set("q", f.q);
-    if (f.level) params.set("level", f.level);
-    if (f.topic) params.set("topic", f.topic);
-    if (f.pattern) params.set("pattern", f.pattern);
-    if (f.tag) params.set("tag", f.tag);
-    if (f.status) params.set("status", f.status);
-    if (f.bookmarked === true) params.set("bookmarked", "true");
-    if (f.hide_duplicates) params.set("hide_duplicates", "true");
-    if (f.sort) params.set("sort", f.sort);
-    return params.toString();
+    populateSelect(dom.filterPattern, filtered, "Tất cả dạng tư duy", state.filters.pattern);
   }
 
   function hasActiveFilters() {
     const f = state.filters;
-    return Boolean(
-      f.q || f.level || f.topic || f.pattern || f.tag || f.status || f.bookmarked || f.hide_duplicates
-    );
+    return Boolean(f.q || f.level || f.topic || f.pattern || f.tag || f.status || f.bookmarked || f.hide_duplicates);
   }
 
   async function loadProblems() {
     let data;
     if (state.mode === "api") {
-      const qs = buildProblemsQuery();
-      data = await apiFetch(`./api/problems${qs ? `?${qs}` : ""}`);
+      const params = new URLSearchParams();
+      const f = state.filters;
+      if (f.q.trim()) params.set("q", f.q.trim());
+      if (f.level) params.set("level", f.level);
+      if (f.topic) params.set("topic", f.topic);
+      if (f.pattern) params.set("pattern", f.pattern);
+      if (f.tag) params.set("tag", f.tag);
+      if (f.status) params.set("status", f.status);
+      if (f.bookmarked === true) params.set("bookmarked", "true");
+      if (f.hide_duplicates) params.set("hide_duplicates", "true");
+      if (f.sort) params.set("sort", f.sort);
+      data = await apiFetch(`./api/problems?${params.toString()}`);
     } else {
       data = queryStaticProblems();
     }
+
     state.problems = data.items || [];
     dom.resultCount.textContent = `${data.total} / ${data.total_all} bài`;
     dom.btnResetFilters.classList.toggle("hidden", !hasActiveFilters());
-    renderProblemList();
+    renderCatalog();
+    if (state.page === "reader") {
+      updateNavPosition();
+      if (state.drawerOpen) renderQuickDrawer();
+    }
   }
 
   // -------------------------------------------------------------------------
-  // Rendering Left Problem List (Flat & Grouped)
+  // Page 1 Rendering: Full-Width Table & Grouped Roadmap
   // -------------------------------------------------------------------------
-  function createProblemItemEl(p) {
-    const item = document.createElement("div");
-    item.className = `problem-item${p.display_id === state.activeId ? " active" : ""}`;
-    item.dataset.id = p.display_id;
-    item.setAttribute("role", "option");
-    item.setAttribute("aria-selected", p.display_id === state.activeId ? "true" : "false");
+  function buildProblemRow(p) {
+    const tr = document.createElement("tr");
+    if (p.display_id === state.activeId) tr.className = "is-active";
+    tr.dataset.id = p.display_id;
 
-    const levelHtml = p.level
-      ? `<span class="level-badge lvl-${escapeHtml(p.level)}">${escapeHtml(p.level)}</span>`
+    const lvlHtml = p.level
+      ? `<span class="lvl-badge lvl-${escapeHtml(p.level)}">${escapeHtml(p.level)}</span>`
       : "";
-    const patternHtml = p.core_pattern
-      ? `<span class="pattern-chip" title="${escapeHtml(p.core_pattern)}">${escapeHtml(p.core_pattern)}</span>`
-      : "";
-    const tagsHtml = (p.tags || [])
-      .slice(0, 2)
-      .map((t) => `<span class="tag-pill-sm">${escapeHtml(t)}</span>`)
-      .join("");
     const dupHtml = p.is_duplicate_of
-      ? `<span class="dup-mini-badge" title="Trùng với ${escapeHtml(p.is_duplicate_of)}">≈ ${escapeHtml(p.is_duplicate_of)}</span>`
+      ? `<span class="dup-tag" title="Trùng với ${escapeHtml(p.is_duplicate_of)}">trùng ${escapeHtml(p.is_duplicate_of)}</span>`
       : "";
+    const starHtml = p.bookmarked ? `<span class="star-mark" title="Đã đánh dấu">★</span>` : "";
 
-    item.innerHTML = `
-      <span class="status-dot status-${escapeHtml(p.status)}" title="Trạng thái: ${escapeHtml(statusLabel(p.status))}"></span>
-      <div class="item-main">
-        <div class="item-top">
-          <span class="item-id">${escapeHtml(p.display_id)}</span>
-          ${p.bookmarked ? '<span class="item-star" title="Đã đánh dấu">★</span>' : ""}
-          ${p.has_notes ? '<span class="item-note-dot" title="Có ghi chú">📝</span>' : ""}
-          ${dupHtml}
+    tr.innerHTML = `
+      <td class="col-status">
+        <span class="status-indicator st-${escapeHtml(p.status)}" title="${escapeHtml(statusTitle(p.status))}">${statusSymbol(p.status)}</span>
+      </td>
+      <td class="col-id"><span class="cell-id">${escapeHtml(p.display_id)}</span></td>
+      <td class="col-title">
+        <span class="cell-title-main">${escapeHtml(p.title)}</span>
+        <span class="cell-title-flags">${starHtml}${dupHtml}</span>
+      </td>
+      <td class="col-level">${lvlHtml}</td>
+      <td class="col-logic">
+        <div class="cell-pattern">${escapeHtml(p.core_pattern || "—")}</div>
+        <div class="cell-topic">${escapeHtml(p.main_topic || "")}</div>
+      </td>
+      <td class="col-actions">
+        <div class="row-actions">
+          <button class="row-icon-btn js-copy" type="button" title="Copy link nộp bài ${escapeHtml(p.display_id)}" aria-label="Copy link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          </button>
+          <a class="row-icon-btn js-open" href="${escapeHtml(p.submit_url)}" target="_blank" rel="noopener noreferrer" title="Mở trang nộp bài PTIT OJ" aria-label="Mở tab nộp bài">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
         </div>
-        <div class="item-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
-        <div class="item-meta">
-          ${levelHtml}
-          ${patternHtml}
-          ${tagsHtml}
-        </div>
-      </div>
-      <button class="item-copy-btn" title="Copy link nộp bài ${escapeHtml(p.display_id)}" aria-label="Copy link nộp bài">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-      </button>
+      </td>
     `;
 
-    item.addEventListener("click", (e) => {
-      if (e.target.closest(".item-copy-btn")) return;
-      selectProblem(p.display_id);
+    tr.addEventListener("click", (e) => {
+      if (e.target.closest(".js-copy") || e.target.closest(".js-open")) return;
+      openProblem(p.display_id);
     });
 
-    const copyBtn = item.querySelector(".item-copy-btn");
-    copyBtn.addEventListener("click", (e) => {
+    tr.querySelector(".js-copy").addEventListener("click", (e) => {
       e.stopPropagation();
-      copyToClipboard(p.submit_url, `Đã copy link nộp bài ${p.display_id}`, true);
+      copyToClipboard(p.submit_url, `Đã copy link ${p.display_id}`, true);
     });
 
-    return item;
+    return tr;
   }
 
-  function renderProblemList() {
-    const container = dom.problemList;
+  function renderCatalog() {
+    const container = dom.catalogContent;
     container.innerHTML = "";
 
     if (!state.problems.length) {
-      container.innerHTML = `<div class="list-empty">Không tìm thấy bài tập nào phù hợp bộ lọc.</div>`;
+      container.innerHTML = `<div class="empty-state">Không tìm thấy bài tập nào phù hợp bộ lọc hiện tại.</div>`;
+      return;
+    }
+
+    if (state.catalogView === "roadmap") {
+      renderRoadmapView(container);
+      return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    const table = document.createElement("table");
+    table.className = "prob-table";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th class="col-status" aria-label="Trạng thái"></th>
+          <th class="col-id">Mã bài</th>
+          <th class="col-title">Tên bài tập</th>
+          <th class="col-level">Mức độ</th>
+          <th class="col-logic">Dạng tư duy &amp; Chủ đề</th>
+          <th class="col-actions">Nộp bài</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tbody = table.querySelector("tbody");
+    const frag = document.createDocumentFragment();
+    for (const p of state.problems) {
+      frag.appendChild(buildProblemRow(p));
+    }
+    tbody.appendChild(frag);
+    wrap.appendChild(table);
+    container.appendChild(wrap);
+  }
+
+  function renderRoadmapView(container) {
+    const topicMap = new Map();
+    for (const p of state.problems) {
+      const topic = p.main_topic || "Khác";
+      const pattern = p.core_pattern || "Tổng hợp";
+      if (!topicMap.has(topic)) topicMap.set(topic, new Map());
+      const pMap = topicMap.get(topic);
+      if (!pMap.has(pattern)) pMap.set(pattern, []);
+      pMap.get(pattern).push(p);
+    }
+
+    // Open first 2 topics by default if user hasn't interacted yet
+    if (state.openRoadmapTopics.size === 0) {
+      let i = 0;
+      for (const topic of topicMap.keys()) {
+        if (i < 2 || topicMap.size <= 3) state.openRoadmapTopics.add(topic);
+        i++;
+      }
+    }
+
+    const stack = document.createElement("div");
+    stack.className = "roadmap-stack";
+
+    for (const [topic, pMap] of topicMap.entries()) {
+      let total = 0;
+      let done = 0;
+      for (const list of pMap.values()) {
+        total += list.length;
+        done += list.filter((x) => x.status === "done").length;
+      }
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      const isOpen = state.openRoadmapTopics.has(topic);
+
+      const card = document.createElement("div");
+      card.className = `roadmap-card${isOpen ? " open" : ""}`;
+
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "roadmap-card-head";
+      head.innerHTML = `
+        <div class="roadmap-head-left">
+          <svg class="roadmap-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="roadmap-topic-name">${escapeHtml(topic)}</span>
+        </div>
+        <div class="roadmap-head-right">
+          <span class="roadmap-stat">${done} / ${total} AC</span>
+          <div class="roadmap-mini-bar"><div class="roadmap-mini-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+      head.addEventListener("click", () => {
+        if (state.openRoadmapTopics.has(topic)) {
+          state.openRoadmapTopics.delete(topic);
+        } else {
+          state.openRoadmapTopics.add(topic);
+        }
+        renderCatalog();
+      });
+      card.appendChild(head);
+
+      if (isOpen) {
+        const body = document.createElement("div");
+        body.className = "roadmap-card-body";
+        for (const [pattern, list] of pMap.entries()) {
+          const block = document.createElement("div");
+          block.className = "roadmap-pattern-block";
+          const sub = document.createElement("div");
+          sub.className = "roadmap-pattern-title";
+          sub.innerHTML = `<span>${escapeHtml(pattern)}</span><span>${list.length} bài</span>`;
+          block.appendChild(sub);
+
+          const table = document.createElement("table");
+          table.className = "prob-table";
+          const tbody = document.createElement("tbody");
+          for (const p of list) tbody.appendChild(buildProblemRow(p));
+          table.appendChild(tbody);
+          block.appendChild(table);
+          body.appendChild(block);
+        }
+        card.appendChild(body);
+      }
+
+      stack.appendChild(card);
+    }
+
+    container.appendChild(stack);
+  }
+
+  // -------------------------------------------------------------------------
+  // Page 2: Focused Reader + Quick Switcher Drawer
+  // -------------------------------------------------------------------------
+  function renderQuickDrawer() {
+    const container = dom.drawerList;
+    container.innerHTML = "";
+    const q = stripAccents(state.drawerQuery.trim());
+    const list = q
+      ? state.problems.filter((p) =>
+          stripAccents(`${p.display_id} ${p.title} ${p.core_pattern || ""}`).includes(q)
+        )
+      : state.problems;
+
+    if (!list.length) {
+      container.innerHTML = `<div class="empty-state" style="border:none;padding:24px 12px">Không có bài khớp.</div>`;
       return;
     }
 
     const frag = document.createDocumentFragment();
-
-    if (state.viewMode === "grouped") {
-      const topicMap = new Map();
-      for (const p of state.problems) {
-        const topicName = p.main_topic || (p.tags && p.tags[0]) || "Chưa phân loại";
-        const patternName = p.core_pattern || "Chưa gán dạng tư duy";
-        if (!topicMap.has(topicName)) topicMap.set(topicName, new Map());
-        const patMap = topicMap.get(topicName);
-        if (!patMap.has(patternName)) patMap.set(patternName, []);
-        patMap.get(patternName).push(p);
-      }
-
-      for (const [topicName, patMap] of topicMap.entries()) {
-        let topicTotal = 0;
-        let topicDone = 0;
-        for (const list of patMap.values()) {
-          topicTotal += list.length;
-          topicDone += list.filter((x) => x.status === "done").length;
-        }
-
-        const isCollapsed = state.collapsedGroups.has(topicName);
-        const section = document.createElement("div");
-        section.className = "group-section";
-
-        const header = document.createElement("div");
-        header.className = "group-header";
-        header.innerHTML = `
-          <div class="group-header-left">
-            <span>${isCollapsed ? "▸" : "▾"}</span>
-            <span class="group-title">${escapeHtml(topicName)}</span>
+    for (const p of list) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `drawer-item${p.display_id === state.activeId ? " active" : ""}`;
+      btn.dataset.id = p.display_id;
+      btn.innerHTML = `
+        <span class="drawer-dot st-${escapeHtml(p.status)}"></span>
+        <div class="drawer-item-body">
+          <div class="drawer-item-top">
+            <span class="drawer-item-id">${escapeHtml(p.display_id)}</span>
+            ${p.level ? `<span class="drawer-item-lvl lvl-${escapeHtml(p.level)}">${escapeHtml(p.level)}</span>` : ""}
           </div>
-          <span class="group-stats">${topicDone}/${topicTotal} AC</span>
-        `;
-        header.addEventListener("click", () => {
-          if (state.collapsedGroups.has(topicName)) {
-            state.collapsedGroups.delete(topicName);
-          } else {
-            state.collapsedGroups.add(topicName);
-          }
-          renderProblemList();
-        });
-        section.appendChild(header);
-
-        if (!isCollapsed) {
-          const body = document.createElement("div");
-          body.className = "group-body";
-          for (const [patternName, list] of patMap.entries()) {
-            if (patMap.size > 1 || patternName !== "Chưa gán dạng tư duy") {
-              const sub = document.createElement("div");
-              sub.className = "subgroup-header";
-              sub.textContent = `${patternName} (${list.length})`;
-              body.appendChild(sub);
-            }
-            for (const p of list) {
-              body.appendChild(createProblemItemEl(p));
-            }
-          }
-          section.appendChild(body);
-        }
-
-        frag.appendChild(section);
-      }
-    } else {
-      for (const p of state.problems) {
-        frag.appendChild(createProblemItemEl(p));
-      }
+          <div class="drawer-item-title">${escapeHtml(p.title)}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => {
+        openProblem(p.display_id);
+        if (window.innerWidth <= 1024) setDrawerOpen(false);
+      });
+      frag.appendChild(btn);
     }
-
     container.appendChild(frag);
   }
 
-  function highlightActiveListItem() {
-    dom.problemList.querySelectorAll(".problem-item").forEach((el) => {
-      const isActive = el.dataset.id === state.activeId;
-      el.classList.toggle("active", isActive);
-      el.setAttribute("aria-selected", isActive ? "true" : "false");
-    });
+  function updateNavPosition() {
+    const idx = state.problems.findIndex((p) => p.display_id === state.activeId);
+    if (idx === -1 || !state.problems.length) {
+      dom.navPosition.textContent = `- / ${state.problems.length}`;
+      dom.btnPrevProblem.disabled = true;
+      dom.btnNextProblem.disabled = true;
+      return;
+    }
+    dom.navPosition.textContent = `${idx + 1} / ${state.problems.length}`;
+    dom.btnPrevProblem.disabled = idx <= 0;
+    dom.btnNextProblem.disabled = idx >= state.problems.length - 1;
   }
 
-  // -------------------------------------------------------------------------
-  // Problem Detail Viewer
-  // -------------------------------------------------------------------------
-  async function selectProblem(displayId, updateHash = true) {
+  function stepProblem(delta) {
+    if (!state.problems.length) return;
+    const idx = state.problems.findIndex((p) => p.display_id === state.activeId);
+    const nextIdx = idx === -1 ? 0 : idx + delta;
+    if (nextIdx < 0 || nextIdx >= state.problems.length) return;
+    openProblem(state.problems[nextIdx].display_id);
+  }
+
+  async function openProblem(displayId, updateHash = true) {
     if (!displayId) return;
     state.activeId = displayId;
-    highlightActiveListItem();
+    dom.navActiveId.textContent = displayId;
+    dom.navActiveId.classList.remove("hidden");
+    setPage("reader", false);
+
     if (updateHash && window.location.hash !== `#${displayId}`) {
       history.replaceState(null, "", `#${encodeURIComponent(displayId)}`);
     }
@@ -1054,6 +1012,8 @@
       state.activeDetail = detail;
       state.spoilerOpen = false;
       renderProblemDetail(detail);
+      updateNavPosition();
+      if (state.drawerOpen) renderQuickDrawer();
     } catch (err) {
       showToast(`Không tải được bài ${displayId}`, err.message, "error");
     }
@@ -1071,62 +1031,49 @@
     if (d.is_duplicate_of) {
       const targetTitle = d.duplicate_of_info?.title ? ` — ${d.duplicate_of_info.title}` : "";
       dom.duplicateBanner.innerHTML = `
-        <span>⚠️ Bài này trùng đề với bài gốc <strong>${escapeHtml(d.is_duplicate_of)}</strong>${escapeHtml(targetTitle)}.</span>
+        <span>Bài này trùng đề với bài gốc <strong>${escapeHtml(d.is_duplicate_of)}</strong>${escapeHtml(targetTitle)}.</span>
         <button type="button" id="btn-jump-canonical">Mở ${escapeHtml(d.is_duplicate_of)} →</button>
       `;
       dom.duplicateBanner.classList.remove("hidden");
-      const jumpBtn = $("btn-jump-canonical");
-      if (jumpBtn) {
-        jumpBtn.addEventListener("click", () => selectProblem(d.is_duplicate_of));
-      }
+      $("btn-jump-canonical")?.addEventListener("click", () => openProblem(d.is_duplicate_of));
     } else {
       dom.duplicateBanner.classList.add("hidden");
       dom.duplicateBanner.innerHTML = "";
     }
 
-    dom.detailDisplayId.textContent = d.display_id;
+    // Breadcrumb (clickable back to filtered catalog)
+    dom.detailTopicPill.textContent = d.main_topic || "";
+    dom.detailTopicPill.classList.toggle("hidden", !d.main_topic);
+    dom.detailPatternPill.textContent = d.core_pattern || "";
+    dom.detailPatternPill.classList.toggle("hidden", !d.core_pattern);
+    dom.crumbSep.classList.toggle("hidden", !(d.main_topic && d.core_pattern));
+
     dom.detailTitle.textContent = d.title;
+    dom.detailDisplayId.textContent = d.display_id;
 
     if (d.level) {
       dom.detailLevelBadge.textContent = d.level;
-      dom.detailLevelBadge.className = `level-badge lvl-${d.level}`;
+      dom.detailLevelBadge.className = `lvl-badge lvl-${d.level}`;
       dom.detailLevelBadge.classList.remove("hidden");
     } else {
       dom.detailLevelBadge.classList.add("hidden");
     }
 
-    dom.detailOjDiff.textContent = d.difficulty ? `OJ: ${d.difficulty}` : "";
-    dom.detailOjDiff.classList.toggle("hidden", !d.difficulty);
-
-    if (d.main_topic) {
-      dom.detailTopicPill.textContent = d.main_topic;
-      dom.detailTopicPill.classList.remove("hidden");
-    } else {
-      dom.detailTopicPill.classList.add("hidden");
-    }
-
-    if (d.core_pattern) {
-      dom.detailPatternPill.textContent = d.core_pattern;
-      dom.detailPatternPill.classList.remove("hidden");
-    } else {
-      dom.detailPatternPill.classList.add("hidden");
-    }
-
     dom.detailTimeLimit.textContent = d.time_limit != null ? String(d.time_limit) : "-";
     dom.detailMemoryLimit.textContent = d.memory_limit != null ? String(d.memory_limit) : "-";
-    dom.detailAcStats.textContent = `${d.accepted_number} / ${d.total_submission} (${d.ac_rate}%)`;
-    dom.detailUrlPreview.textContent = d.submit_url;
+    dom.detailAcStats.textContent = `${d.ac_rate}% (${d.accepted_number}/${d.total_submission})`;
 
     dom.detailTags.innerHTML = "";
     for (const tag of d.tags || []) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "tag-btn";
-      btn.textContent = `# ${tag}`;
-      btn.title = `Lọc các bài có tag "${tag}"`;
+      btn.className = "tag-chip";
+      btn.textContent = tag;
+      btn.title = `Lọc danh sách theo tag "${tag}"`;
       btn.addEventListener("click", () => {
         state.filters.tag = tag;
         dom.filterTag.value = tag;
+        setPage("catalog");
         loadProblems();
       });
       dom.detailTags.appendChild(btn);
@@ -1151,48 +1098,7 @@
       dom.sectionOutput.classList.add("hidden");
     }
 
-    dom.detailSamples.innerHTML = "";
-    const samples = d.samples || [];
-    if (samples.length) {
-      dom.sectionSamples.classList.remove("hidden");
-      samples.forEach((sample, idx) => {
-        const pair = document.createElement("div");
-        pair.className = "sample-pair";
-        const labelIdx = samples.length > 1 ? ` #${idx + 1}` : "";
-
-        pair.innerHTML = `
-          <div class="sample-box">
-            <div class="sample-box-header">
-              <span>Input${labelIdx}</span>
-              <button type="button" class="copy-mini-btn" data-copy="in">Copy Input</button>
-            </div>
-            <pre class="sample-pre"></pre>
-          </div>
-          <div class="sample-box">
-            <div class="sample-box-header">
-              <span>Output${labelIdx}</span>
-              <button type="button" class="copy-mini-btn" data-copy="out">Copy Output</button>
-            </div>
-            <pre class="sample-pre"></pre>
-          </div>
-        `;
-
-        const pres = pair.querySelectorAll(".sample-pre");
-        pres[0].textContent = sample.input ?? "";
-        pres[1].textContent = sample.output ?? "";
-
-        pair.querySelector('[data-copy="in"]').addEventListener("click", () => {
-          copyToClipboard(sample.input ?? "", `Đã copy Sample Input${labelIdx}`);
-        });
-        pair.querySelector('[data-copy="out"]').addEventListener("click", () => {
-          copyToClipboard(sample.output ?? "", `Đã copy Sample Output${labelIdx}`);
-        });
-
-        dom.detailSamples.appendChild(pair);
-      });
-    } else {
-      dom.sectionSamples.classList.add("hidden");
-    }
+    renderSamples(d.samples || []);
 
     if (d.hint && d.hint.trim()) {
       dom.sectionHint.classList.remove("hidden");
@@ -1202,238 +1108,226 @@
       dom.sectionHint.classList.add("hidden");
     }
 
-    renderSpoilerBox(d);
-
-    const related = d.related_problems || [];
-    if (related.length) {
-      dom.sectionRelated.classList.remove("hidden");
-      dom.detailRelated.innerHTML = "";
-      for (const rel of related) {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "related-card";
-        const relLabel =
-          rel.relation === "duplicate"
-            ? "Trùng đề"
-            : rel.relation === "cluster"
-            ? "Cùng biến thể"
-            : "Cùng dạng";
-        card.innerHTML = `
-          <div class="related-card-top">
-            <span class="related-id">${escapeHtml(rel.display_id)}</span>
-            <span class="rel-badge ${escapeHtml(rel.relation)}">${relLabel}</span>
-          </div>
-          <div class="related-title" title="${escapeHtml(rel.title)}">${escapeHtml(rel.title)}</div>
-          <div class="item-meta">
-            <span class="status-dot status-${escapeHtml(rel.status)}" style="margin-top:0"></span>
-            ${rel.level ? `<span class="level-badge lvl-${escapeHtml(rel.level)}">${escapeHtml(rel.level)}</span>` : ""}
-          </div>
-        `;
-        card.addEventListener("click", () => selectProblem(rel.display_id));
-        dom.detailRelated.appendChild(card);
-      }
-    } else {
-      dom.sectionRelated.classList.add("hidden");
-    }
+    renderSpoiler(d);
+    renderRelated(d.related_problems || []);
 
     dom.detailNotes.value = d.progress?.notes || "";
-    dom.notesSaveState.textContent = "";
+    dom.notesSaveState.textContent = d.progress?.notes ? "Đã lưu" : "";
 
-    renderMath(dom.detailDescription);
-    renderMath(dom.detailInput);
-    renderMath(dom.detailOutput);
-    renderMath(dom.detailHint);
+    renderMathIn(dom.detailDescription);
+    renderMathIn(dom.detailInput);
+    renderMathIn(dom.detailOutput);
+    renderMathIn(dom.detailHint);
   }
 
-  function renderSpoilerBox(d) {
-    setSpoilerState(false);
-    if (d.analyzed && d.analysis) {
-      const a = d.analysis;
-      dom.spoilerSubtitle.textContent =
-        "Mặc định ẩn để bạn tự phân tích trước — nhấn để mở (phím tắt: h)";
-      dom.spoilerBody.innerHTML = `
-        <div class="analysis-meta-grid">
-          <div class="analysis-meta-box">
-            <div class="analysis-meta-label">Nhóm chủ đề</div>
-            <div class="analysis-meta-value">${escapeHtml(a.main_topic || "-")}</div>
-          </div>
-          <div class="analysis-meta-box">
-            <div class="analysis-meta-label">Dạng tư duy cốt lõi</div>
-            <div class="analysis-meta-value">${escapeHtml(a.core_pattern || "-")}</div>
-          </div>
-          <div class="analysis-meta-box">
-            <div class="analysis-meta-label">Độ phức tạp mục tiêu</div>
-            <div class="analysis-meta-value mono">${escapeHtml(a.complexity || "-")}</div>
-          </div>
-          ${
-            a.cluster_name
-              ? `<div class="analysis-meta-box">
-                  <div class="analysis-meta-label">Cụm bài / Biến thể</div>
-                  <div class="analysis-meta-value">${escapeHtml(a.cluster_name)}</div>
-                </div>`
-              : ""
-          }
-        </div>
-        <div class="solution-block">
-          <h3>Hướng solve cơ bản</h3>
-          <div class="solution-text" id="spoiler-solution-text">${escapeHtml(a.basic_solution || "Chưa có hướng dẫn.")}</div>
-        </div>
-        ${
-          a.pitfalls && a.pitfalls.trim()
-            ? `<div class="pitfall-box" id="spoiler-pitfalls-text">
-                <div class="pitfall-title">⚠️ Lưu ý &amp; Bẫy thường gặp</div>
-                <div>${escapeHtml(a.pitfalls)}</div>
-              </div>`
-            : ""
-        }
-      `;
-    } else {
-      dom.spoilerSubtitle.textContent =
-        "Chưa có dữ liệu phân loại cho bài này — nhấn Làm mới sau khi cập nhật dữ liệu";
-      dom.spoilerBody.innerHTML = `
-        <div class="analysis-pending-notice">
-          Bài tập <strong>${escapeHtml(d.display_id)}</strong> hiện chưa có dữ liệu phân loại tư duy.
-          Bạn vẫn có thể đọc đề, copy sample test, ghi chú và nộp bài bình thường.
-        </div>
-      `;
+  function renderSamples(samples) {
+    dom.detailSamples.innerHTML = "";
+    if (!samples.length) {
+      dom.sectionSamples.classList.add("hidden");
+      return;
     }
+    dom.sectionSamples.classList.remove("hidden");
+
+    samples.forEach((s, idx) => {
+      const inp = s?.input ?? "";
+      const out = s?.output ?? "";
+      const pair = document.createElement("div");
+      pair.className = "sample-pair";
+      pair.innerHTML = `
+        <div class="sample-box">
+          <div class="sample-box-head">
+            <span>Input ${samples.length > 1 ? `#${idx + 1}` : ""}</span>
+            <button class="copy-mini-btn js-copy-in" type="button">Copy</button>
+          </div>
+          <pre class="sample-pre">${escapeHtml(inp)}</pre>
+        </div>
+        <div class="sample-box">
+          <div class="sample-box-head">
+            <span>Output ${samples.length > 1 ? `#${idx + 1}` : ""}</span>
+            <button class="copy-mini-btn js-copy-out" type="button">Copy</button>
+          </div>
+          <pre class="sample-pre">${escapeHtml(out)}</pre>
+        </div>
+      `;
+      pair.querySelector(".js-copy-in").addEventListener("click", () =>
+        copyToClipboard(inp, `Đã copy Sample Input ${idx + 1}`)
+      );
+      pair.querySelector(".js-copy-out").addEventListener("click", () =>
+        copyToClipboard(out, `Đã copy Sample Output ${idx + 1}`)
+      );
+      dom.detailSamples.appendChild(pair);
+    });
+  }
+
+  function renderSpoiler(d) {
+    setSpoilerState(false);
+    const a = d.analysis;
+    if (!a) {
+      dom.spoilerSubtitle.textContent = "Chưa có phân tích tư duy cho bài này.";
+      dom.spoilerBody.innerHTML = `<div class="sol-text">Dữ liệu phân tích chưa được cập nhật.</div>`;
+      return;
+    }
+
+    dom.spoilerSubtitle.textContent = "Mặc định ẩn để bạn tự suy nghĩ trước (phím tắt h)";
+    dom.spoilerBody.innerHTML = `
+      <div class="sol-meta-row">
+        <div class="sol-meta-item">
+          <div class="sol-meta-label">Nhóm chủ đề</div>
+          <div class="sol-meta-val">${escapeHtml(a.main_topic || "—")}</div>
+        </div>
+        <div class="sol-meta-item">
+          <div class="sol-meta-label">Dạng tư duy</div>
+          <div class="sol-meta-val">${escapeHtml(a.core_pattern || "—")}</div>
+        </div>
+        <div class="sol-meta-item">
+          <div class="sol-meta-label">Độ phức tạp</div>
+          <div class="sol-meta-val mono">${escapeHtml(a.complexity || "—")}</div>
+        </div>
+      </div>
+      <div class="sol-section-label">Hướng solve cơ bản</div>
+      <div class="sol-text" id="spoiler-sol-text">${escapeHtml(a.basic_solution || "Chưa có hướng dẫn.")}</div>
+      ${
+        a.pitfalls && a.pitfalls.trim()
+          ? `<div class="pitfall-callout" id="spoiler-pitfall"><strong>Lưu ý / Bẫy hay gặp</strong>${escapeHtml(a.pitfalls)}</div>`
+          : ""
+      }
+    `;
+    renderMathIn(dom.spoilerBody);
   }
 
   function setSpoilerState(open) {
     state.spoilerOpen = open;
     dom.spoilerBody.classList.toggle("hidden", !open);
     dom.spoilerToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    dom.spoilerBtnLabel.textContent = open ? "Ẩn hướng giải ▴" : "Hiện hướng giải ▾";
-    if (open) {
-      renderMath(dom.spoilerBody);
+    dom.spoilerBtnLabel.textContent = open ? "Ẩn gợi ý" : "Hiện gợi ý";
+  }
+
+  function renderRelated(list) {
+    dom.detailRelated.innerHTML = "";
+    if (!list.length) {
+      dom.sectionRelated.classList.add("hidden");
+      return;
+    }
+    dom.sectionRelated.classList.remove("hidden");
+
+    const labelMap = { duplicate: "Trùng đề", cluster: "Cùng cụm", pattern: "Cùng dạng" };
+    for (const r of list) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "related-item";
+      btn.innerHTML = `
+        <div class="related-top">
+          <span class="related-id">${escapeHtml(r.display_id)}</span>
+          <span class="rel-tag ${escapeHtml(r.relation)}">${labelMap[r.relation] || r.relation}</span>
+        </div>
+        <div class="related-title" title="${escapeHtml(r.title)}">${escapeHtml(r.title)}</div>
+      `;
+      btn.addEventListener("click", () => openProblem(r.display_id));
+      dom.detailRelated.appendChild(btn);
     }
   }
 
   // -------------------------------------------------------------------------
-  // Progress Updates (Dual-Mode) & Backup Export/Import
+  // Progress Saving (Local API + Static localStorage)
   // -------------------------------------------------------------------------
   function updateStatusUI(status) {
-    dom.statusSegmented.querySelectorAll(".seg-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.status === status);
+    dom.statusSegmented.querySelectorAll(".seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.status === status);
     });
   }
 
   function updateBookmarkUI(bookmarked) {
     dom.btnBookmark.classList.toggle("active", bookmarked);
     dom.btnBookmark.setAttribute("aria-pressed", bookmarked ? "true" : "false");
-    dom.btnBookmark.querySelector(".star-icon").textContent = bookmarked ? "★" : "☆";
+    dom.btnBookmark.textContent = bookmarked ? "★" : "☆";
   }
 
-  async function saveProgress(displayId, patch, { silent = false } = {}) {
-    try {
-      let updated;
-      if (state.mode === "api") {
-        updated = await apiFetch(`./api/progress/${encodeURIComponent(displayId)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(patch),
-        });
-      } else {
-        updated = updateStaticProgress(displayId, patch);
-      }
+  async function saveProgress(patch) {
+    if (!state.activeId) return;
+    const displayId = state.activeId;
+    let saved;
 
-      const listItem = state.problems.find((p) => p.display_id === updated.display_id);
-      if (listItem) {
-        listItem.status = updated.status;
-        listItem.bookmarked = updated.bookmarked;
-        listItem.has_notes = Boolean((updated.notes || "").trim());
-      }
-      if (state.activeDetail && state.activeDetail.display_id === updated.display_id) {
-        state.activeDetail.progress = updated;
-      }
-
-      renderProblemList();
-      loadMeta();
-
-      if (!silent) {
-        if (patch.status) {
-          showToast(`${updated.display_id}: ${statusLabel(updated.status)}`, "", "success");
-        } else if (patch.bookmarked !== undefined) {
-          showToast(
-            updated.bookmarked
-              ? `Đã đánh dấu sao ${updated.display_id}`
-              : `Đã bỏ đánh dấu ${updated.display_id}`
-          );
-        }
-      }
-      return updated;
-    } catch (err) {
-      showToast("Lỗi lưu tiến độ", err.message, "error");
-      throw err;
-    }
-  }
-
-  async function exportProgressJson() {
-    let progressMap = {};
-    if (state.mode === "static") {
-      progressMap = loadLocalProgressMap();
+    if (state.mode === "api") {
+      saved = await apiFetch(`./api/progress/${encodeURIComponent(displayId)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
     } else {
-      // Collect all non-default progress items from API
-      const res = await apiFetch("./api/problems");
-      for (const item of res.items || []) {
-        if (item.status !== "todo" || item.bookmarked || item.has_notes) {
-          const detail = await apiFetch(`./api/problems/${encodeURIComponent(item.display_id)}`);
-          progressMap[item.display_id] = {
-            status: detail.progress.status,
-            bookmarked: detail.progress.bookmarked,
-            notes: detail.progress.notes || "",
-            updated_at: detail.progress.updated_at || new Date().toISOString(),
-          };
-        }
+      const cur = getStaticProgressFor(displayId);
+      const next = {
+        status: patch.status !== undefined && VALID_STATUSES.has(patch.status) ? patch.status : cur.status,
+        bookmarked: patch.bookmarked !== undefined ? Boolean(patch.bookmarked) : cur.bookmarked,
+        notes: patch.notes !== undefined ? String(patch.notes) : cur.notes,
+        updated_at: new Date().toISOString(),
+      };
+      const map = { ...state.staticProgress };
+      if (next.status === "todo" && !next.bookmarked && !next.notes.trim()) {
+        delete map[displayId];
+      } else {
+        map[displayId] = next;
       }
+      saveLocalProgressMap(map);
+      saved = next;
     }
 
-    const payload = {
-      version: 1,
-      exported_at: new Date().toISOString(),
-      progress: progressMap,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    if (state.activeDetail && state.activeDetail.display_id === displayId) {
+      state.activeDetail.progress = saved;
+    }
+    const row = state.problems.find((p) => p.display_id === displayId);
+    if (row) {
+      row.status = saved.status;
+      row.bookmarked = saved.bookmarked;
+      row.has_notes = Boolean(saved.notes && saved.notes.trim());
+    }
+    updateStatusUI(saved.status);
+    updateBookmarkUI(saved.bookmarked);
+    await loadMeta();
+    renderCatalog();
+    if (state.drawerOpen) renderQuickDrawer();
+  }
+
+  // -------------------------------------------------------------------------
+  // Backup Export / Import JSON
+  // -------------------------------------------------------------------------
+  async function exportProgressJson() {
+    let entries = {};
+    if (state.mode === "api") {
+      const res = await apiFetch("./api/problems?sort=display_id");
+      for (const p of res.items || []) {
+        if (p.status !== "todo" || p.bookmarked || p.has_notes) {
+          const d = await apiFetch(`./api/problems/${encodeURIComponent(p.display_id)}`);
+          entries[p.display_id] = d.progress;
+        }
+      }
+    } else {
+      entries = { ...state.staticProgress };
+    }
+
+    const blob = new Blob(
+      [JSON.stringify({ exported_at: new Date().toISOString(), progress: entries }, null, 2)],
+      { type: "application/json" }
+    );
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    const dateStr = new Date().toISOString().slice(0, 10);
     a.href = url;
-    a.download = `ptit-oj-progress-${dateStr}.json`;
-    document.body.appendChild(a);
+    a.download = `ptit-oj-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    a.remove();
     URL.revokeObjectURL(url);
-
-    const count = Object.keys(progressMap).length;
-    showToast(`Đã xuất tiến độ (${count} bài)`, a.download, "success");
+    showToast("Đã xuất file sao lưu tiến độ", `${Object.keys(entries).length} bài`, "success");
   }
 
   async function importProgressJson(file) {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    const entries = parsed && typeof parsed.progress === "object" ? parsed.progress : parsed;
-    if (!entries || typeof entries !== "object") {
-      throw new Error("Cấu trúc file JSON không hợp lệ.");
-    }
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const map = parsed?.progress && typeof parsed.progress === "object" ? parsed.progress : parsed;
+      if (!map || typeof map !== "object") throw new Error("Định dạng JSON không hợp lệ");
 
-    let importedCount = 0;
-    if (state.mode === "static") {
-      const merged = { ...loadLocalProgressMap() };
-      for (const [did, val] of Object.entries(entries)) {
-        if (!val || typeof val !== "object") continue;
-        merged[did] = {
-          status: VALID_STATUSES.has(val.status) ? val.status : "todo",
-          bookmarked: Boolean(val.bookmarked),
-          notes: typeof val.notes === "string" ? val.notes : "",
-          updated_at: val.updated_at || new Date().toISOString(),
-        };
-        importedCount++;
-      }
-      saveLocalProgressMap(merged);
-    } else {
-      for (const [did, val] of Object.entries(entries)) {
-        if (!val || typeof val !== "object") continue;
-        try {
+      let count = 0;
+      if (state.mode === "api") {
+        for (const [did, val] of Object.entries(map)) {
+          if (!val || typeof val !== "object") continue;
           await apiFetch(`./api/progress/${encodeURIComponent(did)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1443,163 +1337,128 @@
               notes: typeof val.notes === "string" ? val.notes : "",
             }),
           });
-          importedCount++;
-        } catch (_) {}
+          count++;
+        }
+      } else {
+        const nextMap = { ...state.staticProgress };
+        for (const [did, val] of Object.entries(map)) {
+          if (!val || typeof val !== "object") continue;
+          nextMap[did] = {
+            status: VALID_STATUSES.has(val.status) ? val.status : "todo",
+            bookmarked: Boolean(val.bookmarked),
+            notes: typeof val.notes === "string" ? val.notes : "",
+            updated_at: val.updated_at || new Date().toISOString(),
+          };
+          count++;
+        }
+        saveLocalProgressMap(nextMap);
       }
-    }
 
-    await Promise.all([loadMeta(), loadProblems()]);
-    if (state.activeId) {
-      await selectProblem(state.activeId, false);
-    }
-    dom.backupModal.classList.add("hidden");
-    showToast(`Đã khôi phục tiến độ cho ${importedCount} bài`, "", "success");
-  }
-
-  // -------------------------------------------------------------------------
-  // Navigation & Keyboard Shortcuts
-  // -------------------------------------------------------------------------
-  function stepProblem(delta) {
-    if (!state.problems.length) return;
-    const idx = state.problems.findIndex((p) => p.display_id === state.activeId);
-    let nextIdx;
-    if (idx === -1) {
-      nextIdx = delta > 0 ? 0 : state.problems.length - 1;
-    } else {
-      nextIdx = Math.max(0, Math.min(state.problems.length - 1, idx + delta));
-    }
-    const target = state.problems[nextIdx];
-    if (target && target.display_id !== state.activeId) {
-      selectProblem(target.display_id);
-      const el = dom.problemList.querySelector(`.problem-item[data-id="${CSS.escape(target.display_id)}"]`);
-      if (el) el.scrollIntoView({ block: "nearest" });
+      await loadMeta();
+      await loadProblems();
+      if (state.activeId && state.page === "reader") openProblem(state.activeId, false);
+      dom.backupModal.classList.add("hidden");
+      showToast("Khôi phục tiến độ thành công", `${count} bài đã cập nhật`, "success");
+    } catch (err) {
+      showToast("Lỗi nhập file JSON", err.message, "error");
     }
   }
 
-  function isTypingInField(target) {
-    if (!target) return false;
-    const tag = target.tagName;
-    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+  // -------------------------------------------------------------------------
+  // Theme & Event Bindings
+  // -------------------------------------------------------------------------
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("ptit_theme", theme);
+    dom.iconSun.classList.toggle("hidden", theme !== "dark");
+    dom.iconMoon.classList.toggle("hidden", theme === "dark");
   }
 
-  // -------------------------------------------------------------------------
-  // Event Bindings
-  // -------------------------------------------------------------------------
+  function resetAllFilters() {
+    state.filters = {
+      q: "",
+      level: "",
+      topic: "",
+      pattern: "",
+      tag: "",
+      status: "",
+      bookmarked: null,
+      hide_duplicates: false,
+      sort: "level_asc",
+    };
+    dom.searchInput.value = "";
+    dom.btnClearSearch.classList.add("hidden");
+    dom.filterPattern.value = "";
+    dom.filterTag.value = "";
+    dom.filterStatus.value = "";
+    dom.filterSort.value = "level_asc";
+    dom.toggleHideDuplicates.checked = false;
+    dom.levelPills.querySelectorAll(".lvl-tab").forEach((b) => {
+      b.classList.toggle("active", b.dataset.level === "");
+    });
+    syncTopicChipsActive();
+    updatePatternOptionsByTopic();
+    loadProblems();
+  }
+
   function bindEvents() {
+    // Top navigation
+    dom.btnHome.addEventListener("click", () => setPage("catalog"));
+    dom.tabCatalog.addEventListener("click", () => setPage("catalog"));
+    dom.tabReader.addEventListener("click", () => {
+      if (state.activeId) {
+        setPage("reader");
+      } else if (state.problems.length) {
+        openProblem(state.problems[0].display_id);
+      } else {
+        setPage("reader");
+      }
+    });
+
+    // Theme
     dom.btnTheme.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
       applyTheme(cur === "dark" ? "light" : "dark");
     });
 
-    dom.btnRefresh.addEventListener("click", async () => {
-      try {
-        if (state.mode === "static") {
-          await loadStaticDataset(true);
-        }
-        await Promise.all([loadMeta(), loadProblems()]);
-        if (state.activeId) {
-          await selectProblem(state.activeId, false);
-        }
-        showToast("Đã đồng bộ dữ liệu mới nhất", "", "success");
-      } catch (err) {
-        showToast("Lỗi làm mới dữ liệu", err.message, "error");
-      }
-    });
+    // Catalog view switch
+    dom.viewTable.addEventListener("click", () => setCatalogView("table"));
+    dom.viewRoadmap.addEventListener("click", () => setCatalogView("roadmap"));
 
-    // Backup Modal
-    dom.btnBackup.addEventListener("click", () => {
-      dom.backupModal.classList.remove("hidden");
-    });
-    dom.btnCloseBackup.addEventListener("click", () => {
-      dom.backupModal.classList.add("hidden");
-    });
-    dom.backupModal.addEventListener("click", (e) => {
-      if (e.target === dom.backupModal) dom.backupModal.classList.add("hidden");
-    });
-    dom.btnExportProgress.addEventListener("click", async () => {
-      try {
-        await exportProgressJson();
-      } catch (err) {
-        showToast("Lỗi xuất file tiến độ", err.message, "error");
-      }
-    });
-    dom.btnImportProgress.addEventListener("click", () => {
-      dom.importProgressFile.value = "";
-      dom.importProgressFile.click();
-    });
-    dom.importProgressFile.addEventListener("change", async () => {
-      const file = dom.importProgressFile.files && dom.importProgressFile.files[0];
-      if (!file) return;
-      try {
-        await importProgressJson(file);
-      } catch (err) {
-        showToast("Lỗi nhập file tiến độ", err.message, "error");
-      }
-    });
-
-    // Shortcuts modal
-    dom.btnShortcuts.addEventListener("click", () => {
-      dom.shortcutsModal.classList.remove("hidden");
-    });
-    dom.btnCloseShortcuts.addEventListener("click", () => {
-      dom.shortcutsModal.classList.add("hidden");
-    });
-    dom.shortcutsModal.addEventListener("click", (e) => {
-      if (e.target === dom.shortcutsModal) {
-        dom.shortcutsModal.classList.add("hidden");
-      }
-    });
-
-    dom.toggleHideDuplicates.addEventListener("change", () => {
-      state.filters.hide_duplicates = dom.toggleHideDuplicates.checked;
-      loadProblems();
-    });
-
+    // Search
     dom.searchInput.addEventListener("input", () => {
-      const val = dom.searchInput.value.trim();
-      dom.btnClearSearch.classList.toggle("hidden", !dom.searchInput.value);
+      const val = dom.searchInput.value;
+      state.filters.q = val;
+      dom.btnClearSearch.classList.toggle("hidden", !val);
       clearTimeout(state.searchTimer);
-      state.searchTimer = setTimeout(() => {
-        state.filters.q = val;
-        loadProblems();
-      }, 150);
+      state.searchTimer = setTimeout(loadProblems, 140);
     });
-
     dom.btnClearSearch.addEventListener("click", () => {
       dom.searchInput.value = "";
-      dom.btnClearSearch.classList.add("hidden");
       state.filters.q = "";
-      loadProblems();
+      dom.btnClearSearch.classList.add("hidden");
       dom.searchInput.focus();
+      loadProblems();
     });
 
-    dom.levelPills.addEventListener("click", (e) => {
-      const btn = e.target.closest(".level-pill");
-      if (!btn) return;
-      const lvl = btn.dataset.level || "";
-      state.filters.level = lvl;
-      dom.levelPills.querySelectorAll(".level-pill").forEach((b) => {
-        b.classList.toggle("active", (b.dataset.level || "") === lvl);
+    // Level tabs
+    dom.levelPills.querySelectorAll(".lvl-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filters.level = btn.dataset.level || "";
+        dom.levelPills.querySelectorAll(".lvl-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        loadProblems();
       });
-      loadProblems();
     });
 
-    dom.filterTopic.addEventListener("change", () => {
-      state.filters.topic = dom.filterTopic.value;
-      renderPatternOptions();
-      loadProblems();
-    });
-
+    // Secondary selects
     dom.filterPattern.addEventListener("change", () => {
       state.filters.pattern = dom.filterPattern.value;
       loadProblems();
     });
-
     dom.filterTag.addEventListener("change", () => {
       state.filters.tag = dom.filterTag.value;
       loadProblems();
     });
-
     dom.filterStatus.addEventListener("change", () => {
       const val = dom.filterStatus.value;
       if (val === "__bookmarked__") {
@@ -1611,180 +1470,208 @@
       }
       loadProblems();
     });
-
     dom.filterSort.addEventListener("change", () => {
       state.filters.sort = dom.filterSort.value;
       loadProblems();
     });
-
-    dom.btnResetFilters.addEventListener("click", () => {
-      state.filters = {
-        q: "",
-        level: "",
-        topic: "",
-        pattern: "",
-        tag: "",
-        status: "",
-        bookmarked: null,
-        hide_duplicates: false,
-        sort: state.filters.sort,
-      };
-      dom.searchInput.value = "";
-      dom.btnClearSearch.classList.add("hidden");
-      dom.filterTopic.value = "";
-      renderPatternOptions();
-      dom.filterTag.value = "";
-      dom.filterStatus.value = "";
-      dom.toggleHideDuplicates.checked = false;
-      dom.levelPills.querySelectorAll(".level-pill").forEach((b) => {
-        b.classList.toggle("active", !b.dataset.level);
-      });
+    dom.toggleHideDuplicates.addEventListener("change", () => {
+      state.filters.hide_duplicates = dom.toggleHideDuplicates.checked;
       loadProblems();
     });
+    dom.btnResetFilters.addEventListener("click", resetAllFilters);
 
-    dom.viewFlat.addEventListener("click", () => applyViewMode("flat"));
-    dom.viewGrouped.addEventListener("click", () => applyViewMode("grouped"));
+    // Reader toolbar
+    dom.btnBackCatalog.addEventListener("click", () => setPage("catalog"));
+    dom.btnEmptyBack.addEventListener("click", () => setPage("catalog"));
+    dom.btnToggleDrawer.addEventListener("click", () => setDrawerOpen(!state.drawerOpen));
+    dom.btnPrevProblem.addEventListener("click", () => stepProblem(-1));
+    dom.btnNextProblem.addEventListener("click", () => stepProblem(1));
+
+    dom.drawerSearch.addEventListener("input", () => {
+      state.drawerQuery = dom.drawerSearch.value;
+      renderQuickDrawer();
+    });
+
+    dom.statusSegmented.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => saveProgress({ status: btn.dataset.status }));
+    });
+    dom.btnBookmark.addEventListener("click", () => {
+      const cur = Boolean(state.activeDetail?.progress?.bookmarked);
+      saveProgress({ bookmarked: !cur });
+    });
 
     dom.btnCopySubmitUrl.addEventListener("click", () => {
-      if (!state.activeDetail) return;
-      copyToClipboard(
-        state.activeDetail.submit_url,
-        `Đã copy link nộp bài ${state.activeDetail.display_id}`,
-        true
-      );
+      if (state.activeDetail) {
+        copyToClipboard(state.activeDetail.submit_url, `Đã copy link nộp bài ${state.activeDetail.display_id}`, true);
+      }
     });
-
     dom.btnCopyDisplayId.addEventListener("click", () => {
-      if (!state.activeDetail) return;
-      copyToClipboard(state.activeDetail.display_id, `Đã copy mã bài ${state.activeDetail.display_id}`);
-    });
-
-    dom.statusSegmented.addEventListener("click", (e) => {
-      const btn = e.target.closest(".seg-btn");
-      if (!btn || !state.activeDetail) return;
-      const newStatus = btn.dataset.status;
-      updateStatusUI(newStatus);
-      saveProgress(state.activeDetail.display_id, { status: newStatus });
-    });
-
-    dom.btnBookmark.addEventListener("click", () => {
-      if (!state.activeDetail) return;
-      const next = !state.activeDetail.progress?.bookmarked;
-      updateBookmarkUI(next);
-      saveProgress(state.activeDetail.display_id, { bookmarked: next });
-    });
-
-    dom.spoilerToggle.addEventListener("click", () => setSpoilerState(!state.spoilerOpen));
-    dom.spoilerToggle.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setSpoilerState(!state.spoilerOpen);
+      if (state.activeDetail) {
+        copyToClipboard(state.activeDetail.display_id, `Đã copy mã bài ${state.activeDetail.display_id}`);
       }
     });
 
+    // Breadcrumb clicks -> jump back to filtered catalog
+    dom.detailTopicPill.addEventListener("click", () => {
+      if (!state.activeDetail?.main_topic) return;
+      state.filters.topic = state.activeDetail.main_topic;
+      state.filters.pattern = "";
+      syncTopicChipsActive();
+      updatePatternOptionsByTopic();
+      setPage("catalog");
+      loadProblems();
+    });
+    dom.detailPatternPill.addEventListener("click", () => {
+      if (!state.activeDetail?.core_pattern) return;
+      state.filters.topic = state.activeDetail.main_topic || "";
+      state.filters.pattern = state.activeDetail.core_pattern;
+      syncTopicChipsActive();
+      updatePatternOptionsByTopic();
+      dom.filterPattern.value = state.filters.pattern;
+      setPage("catalog");
+      loadProblems();
+    });
+
+    // Spoiler toggle
+    dom.spoilerToggle.addEventListener("click", () => setSpoilerState(!state.spoilerOpen));
+
+    // Notes auto-save
     dom.detailNotes.addEventListener("input", () => {
-      if (!state.activeDetail) return;
-      const targetId = state.activeDetail.display_id;
-      const notesVal = dom.detailNotes.value;
       dom.notesSaveState.textContent = "Đang lưu...";
       clearTimeout(state.notesTimer);
       state.notesTimer = setTimeout(async () => {
         try {
-          await saveProgress(targetId, { notes: notesVal }, { silent: true });
-          if (state.activeId === targetId) {
-            dom.notesSaveState.textContent = "Đã lưu ✓";
-          }
-        } catch (_) {
-          if (state.activeId === targetId) {
-            dom.notesSaveState.textContent = "Lỗi khi lưu";
-          }
+          await saveProgress({ notes: dom.detailNotes.value });
+          dom.notesSaveState.textContent = "Đã lưu";
+        } catch (err) {
+          dom.notesSaveState.textContent = "Lỗi lưu";
+          showToast("Không lưu được ghi chú", err.message, "error");
         }
-      }, 500);
+      }, 450);
     });
 
+    // Backup & Shortcuts Modals
+    dom.btnBackup.addEventListener("click", () => {
+      dom.backupModeDesc.textContent =
+        state.mode === "api"
+          ? "Chế độ Local SQLite: Xuất hoặc nhập tiến độ làm bài dưới dạng file JSON."
+          : "Chế độ trình duyệt (localStorage): Xuất file JSON để sao lưu hoặc chuyển tiến độ sang máy khác.";
+      dom.backupModal.classList.remove("hidden");
+    });
+    dom.btnCloseBackup.addEventListener("click", () => dom.backupModal.classList.add("hidden"));
+    dom.backupModal.addEventListener("click", (e) => {
+      if (e.target === dom.backupModal) dom.backupModal.classList.add("hidden");
+    });
+    dom.btnExportProgress.addEventListener("click", exportProgressJson);
+    dom.btnImportProgress.addEventListener("click", () => dom.importProgressFile.click());
+    dom.importProgressFile.addEventListener("change", () => {
+      const file = dom.importProgressFile.files?.[0];
+      if (file) importProgressJson(file);
+      dom.importProgressFile.value = "";
+    });
+
+    dom.btnShortcuts.addEventListener("click", () => dom.shortcutsModal.classList.remove("hidden"));
+    dom.btnCloseShortcuts.addEventListener("click", () => dom.shortcutsModal.classList.add("hidden"));
+    dom.shortcutsModal.addEventListener("click", (e) => {
+      if (e.target === dom.shortcutsModal) dom.shortcutsModal.classList.add("hidden");
+    });
+
+    // Global Keyboard Shortcuts
     document.addEventListener("keydown", (e) => {
+      const tag = (e.target?.tagName || "").toLowerCase();
+      const typing = tag === "input" || tag === "textarea" || tag === "select";
+
       if (e.key === "Escape") {
         if (!dom.shortcutsModal.classList.contains("hidden")) {
           dom.shortcutsModal.classList.add("hidden");
-        } else if (!dom.backupModal.classList.contains("hidden")) {
-          dom.backupModal.classList.add("hidden");
-        } else if (document.activeElement) {
-          document.activeElement.blur();
+          return;
         }
+        if (!dom.backupModal.classList.contains("hidden")) {
+          dom.backupModal.classList.add("hidden");
+          return;
+        }
+        if (typing) {
+          e.target.blur();
+          return;
+        }
+        if (state.page === "reader") setPage("catalog");
         return;
       }
 
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (isTypingInField(e.target)) return;
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
 
       if (e.key === "/") {
         e.preventDefault();
+        if (state.page !== "catalog") setPage("catalog");
         dom.searchInput.focus();
-        dom.searchInput.select();
-      } else if (e.key === "ArrowDown" || e.key === "j") {
-        e.preventDefault();
-        stepProblem(1);
-      } else if (e.key === "ArrowUp" || e.key === "k") {
-        e.preventDefault();
-        stepProblem(-1);
-      } else if (e.key === "c" && state.activeDetail) {
-        e.preventDefault();
-        copyToClipboard(
-          state.activeDetail.submit_url,
-          `Đã copy link nộp bài ${state.activeDetail.display_id}`,
-          true
-        );
-      } else if (e.key === "h" && state.activeDetail) {
-        e.preventDefault();
-        setSpoilerState(!state.spoilerOpen);
-      } else if (e.key === "b" && state.activeDetail) {
-        e.preventDefault();
-        const next = !state.activeDetail.progress?.bookmarked;
-        updateBookmarkUI(next);
-        saveProgress(state.activeDetail.display_id, { bookmarked: next });
       } else if (e.key === "?") {
         e.preventDefault();
         dom.shortcutsModal.classList.toggle("hidden");
+      } else if (state.page === "reader") {
+        if (e.key === "j" || e.key === "ArrowDown") {
+          e.preventDefault();
+          stepProblem(1);
+        } else if (e.key === "k" || e.key === "ArrowUp") {
+          e.preventDefault();
+          stepProblem(-1);
+        } else if (e.key === "c" && state.activeDetail) {
+          e.preventDefault();
+          copyToClipboard(state.activeDetail.submit_url, `Đã copy link nộp bài ${state.activeDetail.display_id}`, true);
+        } else if (e.key === "h" && state.activeDetail) {
+          e.preventDefault();
+          setSpoilerState(!state.spoilerOpen);
+        } else if (e.key === "b" && state.activeDetail) {
+          e.preventDefault();
+          saveProgress({ bookmarked: !Boolean(state.activeDetail.progress?.bookmarked) });
+        } else if (e.key === "s") {
+          e.preventDefault();
+          setDrawerOpen(!state.drawerOpen);
+        }
       }
     });
 
+    // Browser hash navigation
     window.addEventListener("hashchange", () => {
-      const hashId = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
-      if (hashId && hashId !== state.activeId) {
-        selectProblem(hashId, false);
+      const id = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+      if (id) {
+        if (id !== state.activeId || state.page !== "reader") openProblem(id, false);
+      } else if (state.page !== "catalog") {
+        setPage("catalog", false);
       }
     });
   }
 
   // -------------------------------------------------------------------------
-  // Bootstrap
+  // Init
   // -------------------------------------------------------------------------
   async function init() {
-    initTheme();
-    applyViewMode(state.viewMode);
+    applyTheme(localStorage.getItem("ptit_theme") || "dark");
+    setCatalogView(state.catalogView);
     bindEvents();
 
-    try {
-      const apiAvailable = await detectBackendMode();
-      state.mode = apiAvailable ? "api" : "static";
-      renderModeIndicator();
-
-      if (state.mode === "static") {
-        await loadStaticDataset(false);
+    const hasApi = await detectBackendMode();
+    if (hasApi) {
+      state.mode = "api";
+    } else {
+      state.mode = "static";
+      try {
+        await loadStaticDataset();
+      } catch (err) {
+        dom.catalogContent.innerHTML = `<div class="empty-state">Lỗi tải dữ liệu tĩnh: ${escapeHtml(err.message)}</div>`;
+        return;
       }
+    }
 
-      await Promise.all([loadMeta(), loadProblems()]);
-      const hashId = decodeURIComponent(window.location.hash.replace(/^#/, "")).trim();
-      if (hashId) {
-        await selectProblem(hashId, false);
-      } else if (state.problems.length > 0) {
-        await selectProblem(state.problems[0].display_id, true);
-      }
-    } catch (err) {
-      dom.problemList.innerHTML = `<div class="list-empty">Không thể tải dữ liệu bài tập: ${escapeHtml(err.message)}</div>`;
-      showToast("Lỗi khởi tạo dữ liệu", err.message, "error");
+    await loadMeta();
+    await loadProblems();
+
+    const hashId = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+    if (hashId) {
+      openProblem(hashId, false);
+    } else {
+      setPage("catalog", false);
     }
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  init();
 })();
