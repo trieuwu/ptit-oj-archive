@@ -3,6 +3,29 @@
 .env.local
 .env.*.local
 
+# Local AI / Agent Context, Settings, Rules & Subagents
+.agents/
+.agent/
+_agents/
+_agent/
+.antigravity/
+.gemini/
+.claude/
+.cursor/
+.codex/
+.windsurf/
+.copilot/
+.ai/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+ANTIGRAVITY.md
+*.agent.md
+*.local.md
+.mcp.json
+mcp_config.json
+hooks.json
+
 # Python
 __pycache__/
 *.py[cod]
@@ -44,4 +67,3 @@ src-tauri/target/
 .idea/
 .DS_Store
 Thumbs.db
-
