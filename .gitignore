@@ -1,4 +1,47 @@
+# Secrets & Environment
 .env
+.env.local
+.env.*.local
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# SQLite temporary files (keep data/ptit_oj.db tracked)
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+
+# Local Code Runner / Compiler Artifacts (C/C++, Java, Python, Go)
+*.exe
+*.out
+*.o
+*.obj
+*.class
+*.pdb
+*.ilk
+workspace/
+temp_run/
+.runner_tmp/
+
+# Node.js / Web / Desktop App (Vite, Next, Electron, Tauri, etc.)
+node_modules/
+dist/
+dist-electron/
+build/
+.next/
+out/
+src-tauri/target/
+*.log
+
+# IDE & OS
 .vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTIT OJ Study — Ôn thi Lập trình theo Tư duy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">&lt;/&gt;</span>
+          <div class="brand-text">
+            <span class="brand-title">PTIT OJ Study</span>
+            <span id="analysis-status-pill" class="meta-pill" title="Trạng thái dữ liệu phân loại bài tập">Đang tải...</span>
+            <span id="mode-badge" class="mode-pill hidden" title="Chế độ lưu trữ tiến độ"></span>
+          </div>
+        </div>
+
+        <div class="progress-summary" id="progress-summary" title="Tiến độ làm bài của bạn">
+          <div class="progress-summary-top">
+            <span class="progress-label">Đã AC</span>
+            <span class="progress-count" id="progress-ac-text">0 / 440</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-mini-stats" id="progress-mini-stats">
+            <span class="mini-stat doing" id="stat-doing" title="Đang làm">0 đang làm</span>
+            <span class="mini-stat review" id="stat-review" title="Cần ôn lại">0 ôn lại</span>
+            <span class="mini-stat bookmark" id="stat-bookmarked" title="Đã đánh dấu">★ 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <label class="toggle-chip" id="hide-dup-toggle-wrap" title="Ẩn các bài trùng lặp đề với bài gốc">
+          <input type="checkbox" id="toggle-hide-duplicates" />
+          <span class="toggle-chip-label">Ẩn bài trùng</span>
+          <span class="chip-count" id="duplicate-count-badge">0</span>
+        </label>
+
+        <button class="icon-btn" id="btn-backup" title="Xuất / Nhập file JSON sao lưu tiến độ ôn tập">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label">Sao lưu</span>
+        </button>
+
+        <button class="icon-btn" id="btn-refresh" title="Tải lại dữ liệu mới nhất">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          <span class="btn-label">Làm mới</span>
+        </button>
+
+        <button class="icon-btn" id="btn-theme" title="Chuyển giao diện Sáng / Tối">
+          <span id="theme-icon" aria-hidden="true">☀️</span>
+        </button>
+
+        <button class="icon-btn" id="btn-shortcuts" title="Phím tắt (?)">
+          <span class="kbd-hint">?</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split-Pane Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar: Filters + Problem List -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-controls">
+          <!-- Search -->
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Tìm mã bài, tên, dạng tư duy, tag..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="btn-clear-search" class="clear-input-btn hidden" title="Xóa tìm kiếm">✕</button>
+            <kbd class="search-kbd">/</kbd>
+          </div>
+
+          <!-- Level Filter Pills -->
+          <div class="level-pills" id="level-pills" role="group" aria-label="Lọc theo mức độ">
+            <button class="level-pill active" data-level="">
+              <span>Tất cả</span>
+              <span class="pill-count" id="lvl-count-all">0</span>
+            </button>
+            <button class="level-pill lvl-beginner" data-level="Beginner">
+              <span>Beginner</span>
+              <span class="pill-count" id="lvl-count-Beginner">0</span>
+            </button>
+            <button class="level-pill lvl-easy" data-level="Easy">
+              <span>Easy</span>
+              <span class="pill-count" id="lvl-count-Easy">0</span>
+            </button>
+            <button class="level-pill lvl-medium" data-level="Medium">
+              <span>Medium</span>
+              <span class="pill-count" id="lvl-count-Medium">0</span>
+            </button>
+            <button class="level-pill lvl-hard" data-level="Hard">
+              <span>Hard</span>
+              <span class="pill-count" id="lvl-count-Hard">0</span>
+            </button>
+          </div>
+
+          <!-- Dropdown Filters -->
+          <div class="filter-grid">
+            <select id="filter-topic" class="filter-select" aria-label="Nhóm chủ đề">
+              <option value="">Tất cả chủ đề</option>
+            </select>
+            <select id="filter-pattern" class="filter-select" aria-label="Dạng tư duy">
+              <option value="">Tất cả dạng tư duy</option>
+            </select>
+            <select id="filter-tag" class="filter-select" aria-label="Tag">
+              <option value="">Tất cả tag</option>
+            </select>
+            <select id="filter-status" class="filter-select" aria-label="Trạng thái">
+              <option value="">Mọi trạng thái</option>
+              <option value="todo">Chưa làm</option>
+              <option value="doing">Đang làm</option>
+              <option value="done">Đã AC</option>
+              <option value="review">Cần ôn lại</option>
+              <option value="__bookmarked__">★ Đã đánh dấu</option>
+            </select>
+          </div>
+
+          <!-- List Toolbar: Count + Sort + View Mode -->
+          <div class="list-toolbar">
+            <div class="list-toolbar-left">
+              <span id="result-count" class="result-count">0 bài</span>
+              <button id="btn-reset-filters" class="text-btn hidden">Xóa bộ lọc</button>
+            </div>
+            <div class="list-toolbar-right">
+              <select id="filter-sort" class="sort-select" aria-label="Sắp xếp">
+                <option value="level_asc">Độ khó ↑</option>
+                <option value="level_desc">Độ khó ↓</option>
+                <option value="display_id">Mã bài A→Z</option>
+                <option value="ac_rate_desc">Tỉ lệ AC ↓</option>
+                <option value="accepted_desc">Nhiều AC ↓</option>
+                <option value="topic">Theo chủ đề</option>
+              </select>
+              <div class="view-switch" role="group" aria-label="Chế độ hiển thị">
+                <button class="view-btn active" id="view-flat" data-view="flat" title="Danh sách phẳng">☰</button>
+                <button class="view-btn" id="view-grouped" data-view="grouped" title="Nhóm theo Chủ đề / Dạng tư duy">▤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Problem List -->
+        <div class="problem-list" id="problem-list" role="listbox" aria-label="Danh sách bài tập">
+          <div class="list-loading">Đang tải danh sách bài tập...</div>
+        </div>
+      </aside>
+
+      <!-- Right Detail Pane: Problem Viewer -->
+      <section class="detail-pane" id="detail-pane" aria-live="polite">
+        <div class="detail-empty" id="detail-empty">
+          <div class="empty-icon">📘</div>
+          <h2>Chọn một bài tập để bắt đầu ôn luyện</h2>
+          <p>Sử dụng bộ lọc bên trái theo <strong>Mức độ</strong>, <strong>Chủ đề</strong>, hoặc <strong>Dạng tư duy</strong>.<br/>Nhấn <kbd>/</kbd> để tìm nhanh, <kbd>↑</kbd>/<kbd>↓</kbd> để chuyển bài, <kbd>c</kbd> để copy link nộp bài.</p>
+        </div>
+
+        <article class="detail-content hidden" id="detail-content">
+          <!-- Sticky Submission & Study Action Bar -->
+          <div class="sticky-action-bar" id="sticky-action-bar">
+            <div class="action-bar-left">
+              <button class="btn-primary" id="btn-copy-submit-url" title="Copy link nộp bài (phím tắt: c)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy Link Nộp Bài</span>
+              </button>
+              <a class="btn-accent" id="btn-open-submit-url" href="#" target="_blank" rel="noopener noreferrer">
+                <span>Mở Tab Nộp Bài</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="action-bar-right">
+              <div class="status-segmented" id="status-segmented" role="group" aria-label="Trạng thái làm bài">
+                <button class="seg-btn" data-status="todo">Chưa làm</button>
+                <button class="seg-btn" data-status="doing">Đang làm</button>
+                <button class="seg-btn" data-status="done">Đã AC</button>
+                <button class="seg-btn" data-status="review">Cần ôn</button>
+              </div>
+              <button class="bookmark-btn" id="btn-bookmark" title="Đánh dấu bài quan trọng (phím tắt: b)" aria-pressed="false">
+                <span class="star-icon">☆</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-scroll-body" id="detail-scroll-body">
+            <!-- Duplicate Notice Banner -->
+            <div class="duplicate-banner hidden" id="duplicate-banner"></div>
+
+            <!-- Problem Header -->
+            <header class="problem-header">
+              <div class="problem-id-row">
+                <button class="problem-id-chip" id="btn-copy-display-id" title="Click để copy mã bài">
+                  <span id="detail-display-id">---</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                </button>
+                <span id="detail-level-badge" class="level-badge hidden"></span>
+                <span id="detail-oj-diff" class="oj-diff-badge"></span>
+                <span id="detail-topic-pill" class="topic-pill hidden"></span>
+                <span id="detail-pattern-pill" class="pattern-pill hidden"></span>
+              </div>
+
+              <h1 class="problem-title" id="detail-title">---</h1>
+
+              <div class="problem-stats-row">
+                <span class="stat-chip" title="Giới hạn thời gian">⏱ <strong id="detail-time-limit">-</strong> ms</span>
+                <span class="stat-chip" title="Giới hạn bộ nhớ">💾 <strong id="detail-memory-limit">-</strong> MB</span>
+                <span class="stat-chip" title="Số lượt AC / Tổng số lần nộp">✓ <strong id="detail-ac-stats">-</strong></span>
+                <span class="stat-chip submit-url-preview" id="detail-url-preview" title="Đường dẫn nộp bài trên PTIT OJ"></span>
+              </div>
+
+              <div class="problem-tags-row" id="detail-tags"></div>
+            </header>
+
+            <!-- Problem Statement Sections -->
+            <section class="statement-card">
+              <h2 class="section-heading">Đề bài</h2>
+              <div class="problem-html" id="detail-description"></div>
+            </section>
+
+            <section class="statement-card" id="section-input">
+              <h2 class="section-heading">Dữ liệu vào (Input)</h2>
+              <div class="problem-html" id="detail-input"></div>
+            </section>
+
+            <section class="statement-card" id="section-output">
+              <h2 class="section-heading">Dữ liệu ra (Output)</h2>
+              <div class="problem-html" id="detail-output"></div>
+            </section>
+
+            <section class="statement-card" id="section-samples">
+              <h2 class="section-heading">Ví dụ (Sample Tests)</h2>
+              <div class="samples-container" id="detail-samples"></div>
+            </section>
+
+            <section class="statement-card hidden" id="section-hint">
+              <h2 class="section-heading">Gợi ý từ đề bài (Hint)</h2>
+              <div class="problem-html" id="detail-hint"></div>
+            </section>
+
+            <!-- Thinking & Basic Solution Spoiler Box -->
+            <section class="spoiler-card" id="section-solution">
+              <div class="spoiler-header" id="spoiler-toggle" role="button" tabindex="0" aria-expanded="false">
+                <div class="spoiler-header-left">
+                  <span class="spoiler-icon">💡</span>
+                  <div>
+                    <h2 class="spoiler-title">Tư duy &amp; Hướng solve cơ bản</h2>
+                    <p class="spoiler-subtitle" id="spoiler-subtitle">Mặc định ẩn để bạn tự phân tích trước — nhấn để mở (phím tắt: h)</p>
+                  </div>
+                </div>
+                <span class="spoiler-btn-label" id="spoiler-btn-label">Hiện hướng giải ▾</span>
+              </div>
+
+              <div class="spoiler-body hidden" id="spoiler-body">
+                <!-- Populated dynamically -->
+              </div>
+            </section>
+
+            <!-- Related / Variant / Duplicate Problems -->
+            <section class="statement-card hidden" id="section-related">
+              <h2 class="section-heading">Bài trùng &amp; Biến thể cùng dạng tư duy</h2>
+              <div class="related-grid" id="detail-related"></div>
+            </section>
+
+            <!-- Personal Notes -->
+            <section class="statement-card" id="section-notes">
+              <div class="notes-header">
+                <h2 class="section-heading">Ghi chú cá nhân</h2>
+                <span class="notes-save-state" id="notes-save-state"></span>
+              </div>
+              <textarea
+                id="detail-notes"
+                class="notes-textarea"
+                rows="4"
+                placeholder="Ghi chú lại công thức, ý tưởng, trường hợp biên hoặc bug từng gặp cho bài này... (tự động lưu)"
+              ></textarea>
+            </section>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Progress Backup (Export / Import) Modal -->
+  <div class="modal-backdrop hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="backup-title">Sao lưu &amp; Khôi phục tiến độ</h3>
+        <button class="icon-btn" id="btn-close-backup" aria-label="Đóng">✕</button>
+      </div>
+      <p class="modal-desc" id="backup-mode-desc">
+        Xuất file JSON chứa toàn bộ trạng thái làm bài, bài đánh dấu và ghi chú cá nhân để lưu trữ hoặc đồng bộ giữa các máy.
+      </p>
+      <div class="backup-actions">
+        <button class="btn-primary" id="btn-export-progress" type="button">
+          <span>⬇ Xuất tiến độ (.json)</span>
+        </button>
+        <button class="btn-accent" id="btn-import-progress" type="button">
+          <span>⬆ Nhập tiến độ (.json)</span>
+        </button>
+        <input type="file" id="import-progress-file" accept=".json,application/json" class="hidden" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop hidden" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shortcuts-title">Phím tắt ôn thi tốc độ cao</h3>
+        <button class="icon-btn" id="btn-close-shortcuts" aria-label="Đóng">✕</button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-row"><span>Tìm kiếm nhanh</span><kbd>/</kbd></div>
+        <div class="shortcut-row"><span>Bài tiếp theo / trước đó</span><span><kbd>↓</kbd> / <kbd>↑</kbd> hoặc <kbd>j</kbd> / <kbd>k</kbd></span></div>
+        <div class="shortcut-row"><span>Copy link nộp bài hiện tại</span><kbd>c</kbd></div>
+        <div class="shortcut-row"><span>Hiện / Ẩn tư duy &amp; hướng giải</span><kbd>h</kbd></div>
+        <div class="shortcut-row"><span>Đánh dấu sao (Bookmark)</span><kbd>b</kbd></div>
+        <div class="shortcut-row"><span>Đóng hộp thoại / bỏ focus</span><kbd>Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

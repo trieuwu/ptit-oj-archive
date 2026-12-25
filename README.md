@@ -1,48 +1,57 @@
-# PTIT Online Judge Local Archive
+# PTIT Online Judge Archive & Study App
 
-Kho lưu trữ cục bộ (Local Database + Markdown) cho đề bài tập và bài nộp trên `laptrinh.ptit.edu.vn`.
+Kho lưu trữ 440 bài tập từ `laptrinh.ptit.edu.vn` kèm hệ thống phân nhóm theo tư duy giải (`Beginner` / `Easy` / `Medium` / `Hard`), tag thuật toán chuẩn hóa, nhận diện bài trùng/biến thể và giao diện web ôn tập.
+
+- **Web App (GitHub Pages):** https://trieuwu.github.io/ptit-oj-archive/
+- **Lộ trình ôn tập Markdown:** [PROBLEM_ROADMAP.md](./PROBLEM_ROADMAP.md)
+
+## Tính năng chính
+
+- **Phân loại 440 bài theo tư duy giải:** 4 mức độ (`Beginner` 56, `Easy` 154, `Medium` 204, `Hard` 26), 12 nhóm chủ đề và hệ thống tag mới thay thế hoàn toàn tag cũ.
+- **Nhận diện bài trùng & biến thể:** Gom 48 cụm bài trùng/gần giống (63 bài trùng → còn 377 bài độc lập) kèm công tắc **Ẩn bài trùng**.
+- **Đọc đề đầy đủ:** Hiển thị đề bài HTML, công thức toán LaTeX (KaTeX), hình ảnh minh họa, copy nhanh từng Sample Input/Output.
+- **Nộp bài nhanh lên PTIT OJ:** Giữ nguyên mã bài của trường (`display_id`), hỗ trợ **Copy Link Nộp Bài** và **Mở Tab Nộp Bài** (`http://laptrinh.ptit.edu.vn/problem/<MÃ_BÀI>`).
+- **Hộp gợi ý hướng solve (Spoiler):** Mặc định ẩn để tự suy nghĩ trước; mở ra xem dạng tư duy, hướng giải cơ bản, độ phức tạp, lưu ý bẫy hay gặp và các bài biến thể cùng cụm.
+- **Theo dõi tiến độ ôn tập:** Đánh dấu trạng thái (`Chưa làm` / `Đang làm` / `Đã AC` / `Cần ôn lại`), bookmark, ghi chú cá nhân (lưu SQLite khi chạy local, lưu `localStorage` kèm xuất/nhập JSON trên GitHub Pages).
 
 ## Cấu trúc thư mục
 
 ```text
-D:\prj\ptit-oj-archive\
-├── .env                  # Lưu sessionid và csrftoken (đã được .gitignore bảo vệ)
-├── .gitignore            # Ngăn commit nhầm cookie lên Git
-├── sync_ptit.py          # Script đồng bộ đề bài & bài nộp vào SQLite và Markdown
-├── data\
-│   └── ptit_oj.db        # Cơ sở dữ liệu SQLite chứa bảng problems & submissions
-└── problems\
-    └── <MÃ_BÀI>\
-        ├── problem.md    # Đề bài định dạng Markdown sạch dễ đọc
-        ├── problem.json  # Dữ liệu JSON gốc từ API
-        └── solution.cpp  # Code đã AC của bạn (nếu có)
+ptit-oj-archive/
+├── app/
+│   ├── server.py         # Backend FastAPI chạy local (http://127.0.0.1:8765)
+│   ├── export_static.py  # Xuất dữ liệu tĩnh sang thư mục docs/ & PROBLEM_ROADMAP.md
+│   └── static/           # Mã nguồn giao diện Web App (HTML/CSS/JS)
+├── docs/                 # Bản build tĩnh triển khai trên GitHub Pages
+├── data/
+│   └── ptit_oj.db        # SQLite Database (problems, problem_analysis, submissions, user_progress)
+├── problems/             # Thư mục bài tập dạng Markdown & JSON
+├── PROBLEM_ROADMAP.md    # Mục lục phân nhóm 440 bài theo mức độ & chủ đề
+├── run_app.ps1           # Script khởi chạy nhanh Web App trên Windows
+└── sync_ptit.py          # Script đồng bộ đề bài & bài nộp từ PTIT OJ
 ```
 
-## Cách sử dụng
+## Cách chạy Local
 
-Mở PowerShell / Terminal tại thư mục `D:\prj\ptit-oj-archive`:
+1. **Khởi chạy Web App cục bộ:**
+   ```powershell
+   .\run_app.ps1
+   ```
+   Hoặc chạy trực tiếp:
+   ```powershell
+   python -m uvicorn app.server:app --host 127.0.0.1 --port 8765
+   ```
+   Truy cập `http://127.0.0.1:8765`.
 
-1. **Tải thử 1 bài tập cụ thể (VD: `KTTONG003`):**
+2. **Xuất lại bản tĩnh GitHub Pages sau khi cập nhật Database:**
+   ```powershell
+   python app/export_static.py
+   ```
+
+3. **Đồng bộ bài tập / bài nộp từ PTIT OJ (`sync_ptit.py`):**
    ```powershell
    python sync_ptit.py --problem KTTONG003
-   ```
-
-2. **Tải thử 20 bài tập đầu tiên trên hệ thống (có tự động nghỉ 1.5s giữa mỗi bài):**
-   ```powershell
-   python sync_ptit.py --all-problems --max 20
-   ```
-
-3. **Tải toàn bộ bài tập (tự động bỏ qua những bài đã có trong Database):**
-   ```powershell
    python sync_ptit.py --all-problems
-   ```
-
-4. **Tải toàn bộ code đã nộp AC của bạn về máy & Database:**
-   ```powershell
    python sync_ptit.py --submissions --only-ac
-   ```
-
-5. **Xem thống kê số lượng bài trong Database:**
-   ```powershell
    python sync_ptit.py --stats
    ```
