@@ -380,12 +380,56 @@ html, body {
   color: var(--text-2);
 }
 
+.catalog-header-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vis-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  gap: 2px;
+}
+
+.vis-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.vis-btn:hover { color: var(--text); }
+.vis-btn .cnt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+.vis-btn.active {
+  background: var(--brand-soft);
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
 .view-mode-segmented {
   display: inline-flex;
   padding: 3px;
   border-radius: var(--radius-md);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   gap: 2px;
 }
 
@@ -449,7 +493,7 @@ html, body {
 .search-field input {
   width: 100%;
   height: 38px;
-  padding: 0 58px 0 38px;
+  padding: 0 36px 0 38px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border-strong);
   background: var(--bg);
@@ -468,7 +512,7 @@ html, body {
 }
 .clear-btn {
   position: absolute;
-  right: 34px;
+  right: 10px;
   border: none;
   background: transparent;
   color: var(--text-3);
@@ -780,6 +824,31 @@ html, body {
   background: var(--lvl-medium-bg);
   color: var(--lvl-medium);
   font-weight: 600;
+}
+
+.hidden-oj-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.hidden-oj-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
 }
 
 .lvl-badge {

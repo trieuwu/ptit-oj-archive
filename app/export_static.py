@@ -116,7 +116,8 @@ def export_static_site() -> None:
             pa.level, pa.level_rank, pa.main_topic, pa.core_pattern,
             pa.tags_json AS analysis_tags_json, pa.old_tags_json,
             pa.basic_solution, pa.complexity, pa.pitfalls,
-            pa.cluster_key, pa.cluster_name, pa.is_duplicate_of, pa.updated_at AS analysis_updated_at
+            pa.cluster_key, pa.cluster_name, pa.is_duplicate_of,
+            pa.oj_visible, pa.oj_checked_at, pa.updated_at AS analysis_updated_at
         FROM problems p
         LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
         ORDER BY COALESCE(pa.level_rank, 99), pa.main_topic, pa.core_pattern, p.display_id
@@ -165,6 +166,8 @@ def export_static_site() -> None:
             "cluster_key": r["cluster_key"],
             "cluster_name": r["cluster_name"],
             "is_duplicate_of": r["is_duplicate_of"],
+            "oj_visible": bool(1 if r["oj_visible"] is None else r["oj_visible"]),
+            "oj_checked_at": r["oj_checked_at"],
             "description": rewrite_static_images(r["description"], img_cache),
             "input_description": rewrite_static_images(r["input_description"], img_cache),
             "output_description": rewrite_static_images(r["output_description"], img_cache),

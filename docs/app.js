@@ -40,6 +40,7 @@
       status: "",
       bookmarked: null,
       hide_duplicates: false,
+      visibility: "open", // "open" | "hidden" | "all"
       sort: "level_asc",
     },
     spoilerOpen: false,
@@ -55,7 +56,6 @@
 
   const dom = {
     btnHome: $("btn-home"),
-    tabCatalog: $("tab-catalog"),
     tabReader: $("tab-reader"),
     navActiveId: $("nav-active-id"),
     progressAcText: $("progress-ac-text"),
@@ -64,11 +64,11 @@
     btnTheme: $("btn-theme"),
     iconSun: $("icon-sun"),
     iconMoon: $("icon-moon"),
-    btnShortcuts: $("btn-shortcuts"),
 
     pageCatalog: $("page-catalog"),
     pageReader: $("page-reader"),
     catalogSub: $("catalog-sub"),
+    visSegmented: $("vis-segmented"),
     viewTable: $("view-table"),
     viewRoadmap: $("view-roadmap"),
     searchInput: $("search-input"),
@@ -103,6 +103,7 @@
     detailEmpty: $("detail-empty"),
     btnEmptyBack: $("btn-empty-back"),
     detailContent: $("detail-content"),
+    hiddenOjBanner: $("hidden-oj-banner"),
     duplicateBanner: $("duplicate-banner"),
     detailTopicPill: $("detail-topic-pill"),
     crumbSep: $("crumb-sep"),
@@ -142,8 +143,6 @@
     btnExportProgress: $("btn-export-progress"),
     btnImportProgress: $("btn-import-progress"),
     importProgressFile: $("import-progress-file"),
-    shortcutsModal: $("shortcuts-modal"),
-    btnCloseShortcuts: $("btn-close-shortcuts"),
     toastContainer: $("toast-container"),
   };
 
@@ -379,6 +378,8 @@
       cluster_key: clusterKey,
       cluster_name: clusterName,
       is_duplicate_of: isDupOf,
+      oj_visible: raw.oj_visible === undefined ? true : Boolean(raw.oj_visible),
+      oj_checked_at: raw.oj_checked_at || null,
       submit_url: raw.submit_url || `${baseUrl}/problem/${displayId}`,
       description: raw.description || "",
       input_description: raw.input_description || "",
@@ -422,8 +423,20 @@
     state.staticProgress = loadLocalProgressMap();
   }
 
+  function filterByVisibility(list) {
+    const vis = state.filters.visibility || "open";
+    if (vis === "open") return list.filter((p) => p.oj_visible !== false);
+    if (vis === "hidden") return list.filter((p) => p.oj_visible === false);
+    return list;
+  }
+
   function computeStaticMeta() {
-    const totalProblems = state.staticDataset.length;
+    const totalAllDb = state.staticDataset.length;
+    const openCount = state.staticDataset.filter((p) => p.oj_visible !== false).length;
+    const hiddenCount = totalAllDb - openCount;
+    const scoped = filterByVisibility(state.staticDataset);
+
+    const totalProblems = scoped.length;
     let analyzedCount = 0;
     let duplicateCount = 0;
     const levelCounts = new Map();
@@ -432,7 +445,7 @@
     const tagCounts = new Map();
     const progressCounts = { todo: 0, doing: 0, done: 0, review: 0, bookmarked: 0 };
 
-    for (const p of state.staticDataset) {
+    for (const p of scoped) {
       if (p.analyzed) analyzedCount += 1;
       if (p.is_duplicate_of) duplicateCount += 1;
       if (p.level) levelCounts.set(p.level, (levelCounts.get(p.level) || 0) + 1);
@@ -469,6 +482,9 @@
 
     return {
       total_problems: totalProblems,
+      total_all_db: totalAllDb,
+      open_count: openCount,
+      hidden_count: hiddenCount,
       analyzed_problems: analyzedCount,
       duplicate_count: duplicateCount,
       unique_problems: totalProblems - duplicateCount,
@@ -485,8 +501,9 @@
     const f = state.filters;
     const tokens = f.q.trim() ? stripAccents(f.q.trim()).split(/\s+/).filter(Boolean) : [];
     const selectedTagLower = f.tag ? f.tag.toLowerCase() : "";
+    const scoped = filterByVisibility(state.staticDataset);
 
-    let items = state.staticDataset.map((p) => {
+    let items = scoped.map((p) => {
       const prog = getStaticProgressFor(p.display_id);
       return {
         ...p,
@@ -534,7 +551,7 @@
       );
     }
 
-    return { total: items.length, total_all: state.staticDataset.length, items };
+    return { total: items.length, total_all: scoped.length, items };
   }
 
   function getStaticProblemDetail(displayId) {
@@ -590,8 +607,8 @@
     const isCatalog = pageName === "catalog";
     dom.pageCatalog.classList.toggle("hidden", !isCatalog);
     dom.pageReader.classList.toggle("hidden", isCatalog);
-    dom.tabCatalog.classList.toggle("active", isCatalog);
     dom.tabReader.classList.toggle("active", !isCatalog);
+    dom.tabReader.classList.toggle("hidden", !state.activeId && isCatalog);
 
     if (isCatalog) {
       if (updateHash && window.location.hash) {
@@ -622,7 +639,11 @@
   // Data Loading & Meta Rendering
   // -------------------------------------------------------------------------
   async function loadMeta() {
-    const meta = state.mode === "api" ? await apiFetch("./api/meta") : computeStaticMeta();
+    const vis = state.filters.visibility || "open";
+    const meta =
+      state.mode === "api"
+        ? await apiFetch(`./api/meta?visibility=${encodeURIComponent(vis)}`)
+        : computeStaticMeta();
     state.meta = meta;
     if (meta.ptit_base_url) state.ptitBaseUrl = meta.ptit_base_url;
 
@@ -632,8 +653,21 @@
     dom.progressAcText.textContent = `${done} / ${total} AC`;
     dom.progressBarFill.style.width = `${pct}%`;
 
+    const openEl = $("vis-count-open");
+    const hiddenEl = $("vis-count-hidden");
+    const allVisEl = $("vis-count-all");
+    if (openEl) openEl.textContent = String(meta.open_count ?? total);
+    if (hiddenEl) hiddenEl.textContent = String(meta.hidden_count ?? 0);
+    if (allVisEl) allVisEl.textContent = String(meta.total_all_db ?? total);
+
     const uniqueCount = meta.unique_problems ?? total;
-    dom.catalogSub.textContent = `${total} bài tập (${uniqueCount} bài độc lập) — phân nhóm theo độ khó thực tế và dạng tư duy giải.`;
+    if (vis === "open") {
+      dom.catalogSub.textContent = `${total} bài đang mở nộp trên PTIT OJ (${uniqueCount} bài độc lập) — phân loại theo mức độ & tư duy giải.`;
+    } else if (vis === "hidden") {
+      dom.catalogSub.textContent = `${total} bài hiện đang bị ẩn trên PTIT OJ — lưu đề để ôn tư duy & chuẩn bị chấm cục bộ.`;
+    } else {
+      dom.catalogSub.textContent = `Toàn bộ ${total} bài (${meta.open_count ?? 0} đang mở, ${meta.hidden_count ?? 0} bị ẩn trên PTIT OJ).`;
+    }
     dom.duplicateCountBadge.textContent = String(meta.duplicate_count || 0);
 
     // Level counts
@@ -727,6 +761,7 @@
       if (f.status) params.set("status", f.status);
       if (f.bookmarked === true) params.set("bookmarked", "true");
       if (f.hide_duplicates) params.set("hide_duplicates", "true");
+      if (f.visibility) params.set("visibility", f.visibility);
       if (f.sort) params.set("sort", f.sort);
       data = await apiFetch(`./api/problems?${params.toString()}`);
     } else {
@@ -757,6 +792,9 @@
     const dupHtml = p.is_duplicate_of
       ? `<span class="dup-tag" title="Trùng với ${escapeHtml(p.is_duplicate_of)}">trùng ${escapeHtml(p.is_duplicate_of)}</span>`
       : "";
+    const hiddenHtml = p.oj_visible === false
+      ? `<span class="hidden-oj-tag" title="Hiện bị ẩn trên laptrinh.ptit.edu.vn">Ẩn OJ</span>`
+      : "";
     const starHtml = p.bookmarked ? `<span class="star-mark" title="Đã đánh dấu">★</span>` : "";
 
     tr.innerHTML = `
@@ -766,7 +804,7 @@
       <td class="col-id"><span class="cell-id">${escapeHtml(p.display_id)}</span></td>
       <td class="col-title">
         <span class="cell-title-main">${escapeHtml(p.title)}</span>
-        <span class="cell-title-flags">${starHtml}${dupHtml}</span>
+        <span class="cell-title-flags">${starHtml}${hiddenHtml}${dupHtml}</span>
       </td>
       <td class="col-level">${lvlHtml}</td>
       <td class="col-logic">
@@ -1028,6 +1066,14 @@
     updateStatusUI(d.progress?.status || "todo");
     updateBookmarkUI(Boolean(d.progress?.bookmarked));
 
+    if (d.oj_visible === false) {
+      dom.hiddenOjBanner.innerHTML = `<span>Bài <strong>${escapeHtml(d.display_id)}</strong> hiện đang bị ẩn trên <code>laptrinh.ptit.edu.vn</code> (trả về Problem does not exist). Bạn vẫn có thể xem đề và luyện tư duy tại đây.</span>`;
+      dom.hiddenOjBanner.classList.remove("hidden");
+    } else {
+      dom.hiddenOjBanner.classList.add("hidden");
+      dom.hiddenOjBanner.innerHTML = "";
+    }
+
     if (d.is_duplicate_of) {
       const targetTitle = d.duplicate_of_info?.title ? ` — ${d.duplicate_of_info.title}` : "";
       dom.duplicateBanner.innerHTML = `
@@ -1168,7 +1214,7 @@
       return;
     }
 
-    dom.spoilerSubtitle.textContent = "Mặc định ẩn để bạn tự suy nghĩ trước (phím tắt h)";
+    dom.spoilerSubtitle.textContent = "Mặc định ẩn để bạn tự suy nghĩ trước — nhấn để mở";
     dom.spoilerBody.innerHTML = `
       <div class="sol-meta-row">
         <div class="sol-meta-item">
@@ -1375,6 +1421,7 @@
   }
 
   function resetAllFilters() {
+    const keepVis = state.filters.visibility || "open";
     state.filters = {
       q: "",
       level: "",
@@ -1384,6 +1431,7 @@
       status: "",
       bookmarked: null,
       hide_duplicates: false,
+      visibility: keepVis,
       sort: "level_asc",
     };
     dom.searchInput.value = "";
@@ -1404,15 +1452,23 @@
   function bindEvents() {
     // Top navigation
     dom.btnHome.addEventListener("click", () => setPage("catalog"));
-    dom.tabCatalog.addEventListener("click", () => setPage("catalog"));
     dom.tabReader.addEventListener("click", () => {
-      if (state.activeId) {
-        setPage("reader");
-      } else if (state.problems.length) {
-        openProblem(state.problems[0].display_id);
-      } else {
-        setPage("reader");
-      }
+      if (state.activeId) setPage("reader");
+    });
+
+    // Visibility segmented switch (open / hidden / all)
+    dom.visSegmented.querySelectorAll(".vis-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const nextVis = btn.dataset.vis || "open";
+        if (nextVis === state.filters.visibility) return;
+        state.filters.visibility = nextVis;
+        state.filters.topic = "";
+        state.filters.pattern = "";
+        state.openRoadmapTopics.clear();
+        dom.visSegmented.querySelectorAll(".vis-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        await loadMeta();
+        await loadProblems();
+      });
     });
 
     // Theme
@@ -1568,66 +1624,6 @@
       const file = dom.importProgressFile.files?.[0];
       if (file) importProgressJson(file);
       dom.importProgressFile.value = "";
-    });
-
-    dom.btnShortcuts.addEventListener("click", () => dom.shortcutsModal.classList.remove("hidden"));
-    dom.btnCloseShortcuts.addEventListener("click", () => dom.shortcutsModal.classList.add("hidden"));
-    dom.shortcutsModal.addEventListener("click", (e) => {
-      if (e.target === dom.shortcutsModal) dom.shortcutsModal.classList.add("hidden");
-    });
-
-    // Global Keyboard Shortcuts
-    document.addEventListener("keydown", (e) => {
-      const tag = (e.target?.tagName || "").toLowerCase();
-      const typing = tag === "input" || tag === "textarea" || tag === "select";
-
-      if (e.key === "Escape") {
-        if (!dom.shortcutsModal.classList.contains("hidden")) {
-          dom.shortcutsModal.classList.add("hidden");
-          return;
-        }
-        if (!dom.backupModal.classList.contains("hidden")) {
-          dom.backupModal.classList.add("hidden");
-          return;
-        }
-        if (typing) {
-          e.target.blur();
-          return;
-        }
-        if (state.page === "reader") setPage("catalog");
-        return;
-      }
-
-      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-
-      if (e.key === "/") {
-        e.preventDefault();
-        if (state.page !== "catalog") setPage("catalog");
-        dom.searchInput.focus();
-      } else if (e.key === "?") {
-        e.preventDefault();
-        dom.shortcutsModal.classList.toggle("hidden");
-      } else if (state.page === "reader") {
-        if (e.key === "j" || e.key === "ArrowDown") {
-          e.preventDefault();
-          stepProblem(1);
-        } else if (e.key === "k" || e.key === "ArrowUp") {
-          e.preventDefault();
-          stepProblem(-1);
-        } else if (e.key === "c" && state.activeDetail) {
-          e.preventDefault();
-          copyToClipboard(state.activeDetail.submit_url, `Đã copy link nộp bài ${state.activeDetail.display_id}`, true);
-        } else if (e.key === "h" && state.activeDetail) {
-          e.preventDefault();
-          setSpoilerState(!state.spoilerOpen);
-        } else if (e.key === "b" && state.activeDetail) {
-          e.preventDefault();
-          saveProgress({ bookmarked: !Boolean(state.activeDetail.progress?.bookmarked) });
-        } else if (e.key === "s") {
-          e.preventDefault();
-          setDrawerOpen(!state.drawerOpen);
-        }
-      }
     });
 
     // Browser hash navigation

@@ -18,22 +18,16 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
-          <button class="brand-btn" id="btn-home" type="button" title="Về danh sách bài tập">
+          <button class="brand-btn" id="btn-home" type="button" title="Về kho bài tập">
             <span class="brand-mark" aria-hidden="true">PT</span>
             <span class="brand-name">PTIT OJ</span>
           </button>
 
-          <nav class="main-nav" aria-label="Điều hướng chính">
-            <button class="nav-tab active" id="tab-catalog" type="button" data-page="catalog">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-              <span>Danh sách bài</span>
-            </button>
-            <button class="nav-tab" id="tab-reader" type="button" data-page="reader">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span>Đọc đề</span>
-              <span class="nav-active-id hidden" id="nav-active-id"></span>
-            </button>
-          </nav>
+          <button class="nav-tab hidden" id="tab-reader" type="button" data-page="reader" title="Quay lại bài đang đọc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Đang đọc</span>
+            <span class="nav-active-id" id="nav-active-id"></span>
+          </button>
         </div>
 
         <div class="topbar-right">
@@ -53,10 +47,6 @@
             <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
             <svg id="icon-moon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-
-          <button class="icon-only-btn" id="btn-shortcuts" type="button" title="Phím tắt (?)" aria-label="Phím tắt">
-            <span class="mono-q">?</span>
-          </button>
         </div>
       </div>
     </header>
@@ -70,18 +60,26 @@
         <section class="catalog-header">
           <div>
             <h1 class="catalog-heading">Kho bài tập PTIT OJ</h1>
-            <p class="catalog-sub" id="catalog-sub">440 bài tập phân loại theo tư duy giải, độ khó thực tế và nhóm trùng lặp.</p>
+            <p class="catalog-sub" id="catalog-sub">Đang hiển thị các bài mở nộp trực tiếp trên laptrinh.ptit.edu.vn.</p>
           </div>
 
-          <div class="view-mode-segmented" role="group" aria-label="Chế độ xem danh sách">
-            <button class="mode-seg-btn active" id="view-table" data-view="table" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
-              <span>Bảng danh sách</span>
-            </button>
-            <button class="mode-seg-btn" id="view-roadmap" data-view="roadmap" type="button">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M7 12h14"/><path d="M11 18h10"/></svg>
-              <span>Lộ trình theo chủ đề</span>
-            </button>
+          <div class="catalog-header-controls">
+            <div class="vis-segmented" id="vis-segmented" role="group" aria-label="Trạng thái trên PTIT OJ">
+              <button class="vis-btn active" data-vis="open" type="button">Đang mở OJ <span class="cnt" id="vis-count-open">0</span></button>
+              <button class="vis-btn" data-vis="hidden" type="button">Bị ẩn OJ <span class="cnt" id="vis-count-hidden">0</span></button>
+              <button class="vis-btn" data-vis="all" type="button">Tất cả <span class="cnt" id="vis-count-all">0</span></button>
+            </div>
+
+            <div class="view-mode-segmented" role="group" aria-label="Chế độ xem">
+              <button class="mode-seg-btn active" id="view-table" data-view="table" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+                <span>Dạng bảng</span>
+              </button>
+              <button class="mode-seg-btn" id="view-roadmap" data-view="roadmap" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M7 12h14"/><path d="M11 18h10"/></svg>
+                <span>Lộ trình</span>
+              </button>
+            </div>
           </div>
         </section>
 
@@ -99,7 +97,6 @@
                 spellcheck="false"
               />
               <button id="btn-clear-search" class="clear-btn hidden" type="button" aria-label="Xóa tìm kiếm">✕</button>
-              <kbd class="kbd-slash">/</kbd>
             </div>
 
             <div class="level-tabs" id="level-pills" role="group" aria-label="Lọc mức độ">
@@ -167,22 +164,22 @@
       <!-- Reader Top Sub-Bar -->
       <div class="reader-toolbar">
         <div class="reader-toolbar-left">
-          <button class="ghost-btn" id="btn-back-catalog" type="button" title="Quay lại danh sách bài (Esc)">
+          <button class="ghost-btn" id="btn-back-catalog" type="button" title="Quay lại danh sách bài">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             <span>Danh sách</span>
           </button>
 
-          <button class="ghost-btn" id="btn-toggle-drawer" type="button" title="Ẩn / Hiện thanh chuyển bài nhanh (phím s)">
+          <button class="ghost-btn" id="btn-toggle-drawer" type="button" title="Ẩn / Hiện thanh chuyển bài nhanh">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
             <span class="hide-md">Chuyển nhanh</span>
           </button>
 
           <div class="prev-next-group">
-            <button class="icon-only-btn" id="btn-prev-problem" type="button" title="Bài trước (↑ hoặc k)" aria-label="Bài trước">
+            <button class="icon-only-btn" id="btn-prev-problem" type="button" title="Bài trước" aria-label="Bài trước">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
             </button>
             <span class="nav-position" id="nav-position">- / -</span>
-            <button class="icon-only-btn" id="btn-next-problem" type="button" title="Bài tiếp theo (↓ hoặc j)" aria-label="Bài tiếp theo">
+            <button class="icon-only-btn" id="btn-next-problem" type="button" title="Bài tiếp theo" aria-label="Bài tiếp theo">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
@@ -196,9 +193,9 @@
             <button class="seg-btn" data-status="review" type="button">Ôn lại</button>
           </div>
 
-          <button class="bookmark-btn" id="btn-bookmark" type="button" title="Đánh dấu bài quan trọng (b)" aria-pressed="false">☆</button>
+          <button class="bookmark-btn" id="btn-bookmark" type="button" title="Đánh dấu bài quan trọng" aria-pressed="false">☆</button>
 
-          <button class="btn-primary" id="btn-copy-submit-url" type="button" title="Copy link nộp bài (c)">
+          <button class="btn-primary" id="btn-copy-submit-url" type="button" title="Copy link nộp bài">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span>Copy Link</span>
           </button>
@@ -236,6 +233,9 @@
           </div>
 
           <article class="problem-article hidden" id="detail-content">
+            <!-- Hidden on PTIT OJ Notice -->
+            <div class="hidden-oj-banner hidden" id="hidden-oj-banner"></div>
+
             <!-- Duplicate Notice Banner -->
             <div class="duplicate-banner hidden" id="duplicate-banner"></div>
 
@@ -303,7 +303,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                   <div>
                     <div class="spoiler-heading">Tư duy &amp; Hướng solve cơ bản</div>
-                    <div class="spoiler-hint" id="spoiler-subtitle">Nhấn để mở gợi ý phân tích (phím tắt h)</div>
+                    <div class="spoiler-hint" id="spoiler-subtitle">Nhấn để mở gợi ý phân tích</div>
                   </div>
                 </div>
                 <span class="spoiler-action" id="spoiler-btn-label">Hiện gợi ý</span>
@@ -350,25 +350,6 @@
         <button class="btn-primary" id="btn-export-progress" type="button">Xuất file .json</button>
         <button class="btn-outline" id="btn-import-progress" type="button">Nhập file .json</button>
         <input type="file" id="import-progress-file" accept=".json,application/json" class="hidden" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Keyboard Shortcuts Modal -->
-  <div class="modal-backdrop hidden" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="shortcuts-title">Phím tắt</h3>
-        <button class="icon-only-btn" id="btn-close-shortcuts" type="button" aria-label="Đóng">✕</button>
-      </div>
-      <div class="shortcut-list">
-        <div class="shortcut-item"><span>Tìm kiếm nhanh</span><kbd>/</kbd></div>
-        <div class="shortcut-item"><span>Bài tiếp theo / trước đó</span><span><kbd>j</kbd> / <kbd>k</kbd></span></div>
-        <div class="shortcut-item"><span>Copy link nộp bài PTIT OJ</span><kbd>c</kbd></div>
-        <div class="shortcut-item"><span>Hiện / Ẩn hướng solve</span><kbd>h</kbd></div>
-        <div class="shortcut-item"><span>Đánh dấu sao (Bookmark)</span><kbd>b</kbd></div>
-        <div class="shortcut-item"><span>Ẩn / Hiện thanh chuyển nhanh</span><kbd>s</kbd></div>
-        <div class="shortcut-item"><span>Quay lại danh sách / Đóng</span><kbd>Esc</kbd></div>
       </div>
     </div>
   </div>

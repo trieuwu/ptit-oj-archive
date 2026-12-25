@@ -164,6 +164,8 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
             pa.cluster_key,
             pa.cluster_name,
             pa.is_duplicate_of,
+            pa.oj_visible,
+            pa.oj_checked_at,
             pa.updated_at AS analysis_updated_at,
             up.status AS progress_status,
             up.bookmarked AS progress_bookmarked,
@@ -210,6 +212,8 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
                 "cluster_key": (r["cluster_key"] or "").strip() or None,
                 "cluster_name": (r["cluster_name"] or "").strip() or None,
                 "is_duplicate_of": is_dup_of,
+                "oj_visible": bool(1 if r["oj_visible"] is None else r["oj_visible"]),
+                "oj_checked_at": r["oj_checked_at"],
                 "analysis_updated_at": r["analysis_updated_at"],
                 "status": status,
                 "bookmarked": bool(r["progress_bookmarked"]),
@@ -271,13 +275,27 @@ def api_health() -> Dict[str, Any]:
 
 
 @app.get("/api/meta")
-def api_meta() -> Dict[str, Any]:
+def api_meta(
+    visibility: str = Query(default="all", description="open | hidden | all"),
+) -> Dict[str, Any]:
     cfg = get_ptit_config()
     conn = get_db_connection(readonly=True)
     try:
-        rows = fetch_all_joined_rows(conn)
+        all_rows = fetch_all_joined_rows(conn)
     finally:
         conn.close()
+
+    total_all_db = len(all_rows)
+    open_count = sum(1 for r in all_rows if r["oj_visible"])
+    hidden_count = total_all_db - open_count
+
+    vis_norm = (visibility or "all").strip().lower()
+    if vis_norm == "open":
+        rows = [r for r in all_rows if r["oj_visible"]]
+    elif vis_norm == "hidden":
+        rows = [r for r in all_rows if not r["oj_visible"]]
+    else:
+        rows = all_rows
 
     total_problems = len(rows)
     analyzed_problems = sum(1 for r in rows if r["analyzed"])
@@ -345,6 +363,10 @@ def api_meta() -> Dict[str, Any]:
 
     return {
         "total_problems": total_problems,
+        "total_all_db": total_all_db,
+        "open_count": open_count,
+        "hidden_count": hidden_count,
+        "unique_problems": total_problems - duplicate_count,
         "analyzed_problems": analyzed_problems,
         "unclassified_count": unclassified_count,
         "duplicate_count": duplicate_count,
@@ -375,6 +397,7 @@ def api_problems(
     status: Optional[str] = Query(default=None, description="Progress status filter"),
     bookmarked: Optional[bool] = Query(default=None, description="Bookmarked filter"),
     hide_duplicates: bool = Query(default=False, description="Hide duplicate problems"),
+    visibility: str = Query(default="all", description="open | hidden | all"),
     sort: str = Query(default="level_asc", description="Sort order"),
 ) -> Dict[str, Any]:
     cfg = get_ptit_config()
@@ -382,9 +405,17 @@ def api_problems(
 
     conn = get_db_connection(readonly=True)
     try:
-        rows = fetch_all_joined_rows(conn)
+        all_rows = fetch_all_joined_rows(conn)
     finally:
         conn.close()
+
+    vis_norm = (visibility or "all").strip().lower()
+    if vis_norm == "open":
+        rows = [r for r in all_rows if r["oj_visible"]]
+    elif vis_norm == "hidden":
+        rows = [r for r in all_rows if not r["oj_visible"]]
+    else:
+        rows = all_rows
 
     total_all = len(rows)
 
@@ -522,6 +553,8 @@ def api_problems(
             "cluster_key": r["cluster_key"],
             "cluster_name": r["cluster_name"],
             "is_duplicate_of": r["is_duplicate_of"],
+            "oj_visible": r["oj_visible"],
+            "oj_checked_at": r["oj_checked_at"],
             "status": r["status"],
             "bookmarked": r["bookmarked"],
             "has_notes": r["has_notes"],
@@ -560,6 +593,8 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
                 pa.cluster_key,
                 pa.cluster_name,
                 pa.is_duplicate_of,
+                pa.oj_visible,
+                pa.oj_checked_at,
                 pa.updated_at AS analysis_updated_at,
                 up.status AS progress_status,
                 up.bookmarked AS progress_bookmarked,
@@ -758,6 +793,8 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         "cluster_key": cluster_key,
         "cluster_name": (row["cluster_name"] or "").strip() or None,
         "is_duplicate_of": is_dup_of,
+        "oj_visible": bool(1 if row["oj_visible"] is None else row["oj_visible"]),
+        "oj_checked_at": row["oj_checked_at"],
         "duplicate_of_info": duplicate_of_info,
         "analysis": analysis_obj,
         "related_problems": related_problems,
