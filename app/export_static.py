@@ -21,6 +21,7 @@ STATIC_DIR = APP_DIR / "static"
 DB_PATH = ROOT_DIR / "data" / "ptit_oj.db"
 DOCS_DIR = ROOT_DIR / "docs"
 DOCS_DATA_DIR = DOCS_DIR / "data"
+DOCS_JUDGE_DIR = DOCS_DATA_DIR / "judge"
 DOCS_UPLOAD_DIR = DOCS_DIR / "assets" / "upload"
 ROADMAP_PATH = ROOT_DIR / "PROBLEM_ROADMAP.md"
 
@@ -107,8 +108,26 @@ def export_static_site() -> None:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
 
+    has_judge_table = (
+        conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'problem_judge' LIMIT 1"
+        ).fetchone()
+        is not None
+    )
+
+    judge_select = (
+        "CASE WHEN pj.display_id IS NOT NULL THEN 1 ELSE 0 END AS has_judge"
+        if has_judge_table
+        else "0 AS has_judge"
+    )
+    judge_join = (
+        "LEFT JOIN problem_judge pj ON p.display_id = pj.display_id AND pj.status = 'verified'"
+        if has_judge_table
+        else ""
+    )
+
     rows = conn.execute(
-        """
+        f"""
         SELECT
             p.id, p.display_id, p.title, p.difficulty, p.time_limit, p.memory_limit,
             p.description, p.input_description, p.output_description,
@@ -117,16 +136,33 @@ def export_static_site() -> None:
             pa.tags_json AS analysis_tags_json, pa.old_tags_json,
             pa.basic_solution, pa.complexity, pa.pitfalls,
             pa.cluster_key, pa.cluster_name, pa.is_duplicate_of,
-            pa.oj_visible, pa.oj_checked_at, pa.updated_at AS analysis_updated_at
+            pa.oj_visible, pa.oj_checked_at, pa.updated_at AS analysis_updated_at,
+            {judge_select}
         FROM problems p
         LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
+        {judge_join}
         ORDER BY COALESCE(pa.level_rank, 99), pa.main_topic, pa.core_pattern, p.display_id
         """
     ).fetchall()
+
+    judge_rows = (
+        conn.execute(
+            """
+            SELECT display_id, reference_lang, reference_code, bruteforce_hint,
+                   edge_case_checklist_json, optimization_roadmap, tests_json, updated_at
+            FROM problem_judge
+            WHERE status = 'verified'
+            ORDER BY display_id
+            """
+        ).fetchall()
+        if has_judge_table
+        else []
+    )
     conn.close()
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_JUDGE_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
     img_cache: Dict[str, bool] = {}
@@ -168,6 +204,7 @@ def export_static_site() -> None:
             "is_duplicate_of": r["is_duplicate_of"],
             "oj_visible": bool(1 if r["oj_visible"] is None else r["oj_visible"]),
             "oj_checked_at": r["oj_checked_at"],
+            "has_judge": bool(r["has_judge"]),
             "description": rewrite_static_images(r["description"], img_cache),
             "input_description": rewrite_static_images(r["input_description"], img_cache),
             "output_description": rewrite_static_images(r["output_description"], img_cache),
@@ -206,9 +243,43 @@ def export_static_site() -> None:
         encoding="utf-8",
     )
 
+    # Export per-problem judge bundles into docs/data/judge/<display_id>.json
+    exported_judge_files = set()
+    for jr in judge_rows:
+        did = jr["display_id"]
+        tests = [t for t in safe_json_list(jr["tests_json"]) if isinstance(t, dict)]
+        checklist = [
+            str(x).strip()
+            for x in safe_json_list(jr["edge_case_checklist_json"])
+            if str(x).strip()
+        ]
+        judge_payload = {
+            "display_id": did,
+            "reference_lang": jr["reference_lang"] or "python3",
+            "reference_code": jr["reference_code"] or "",
+            "bruteforce_hint": jr["bruteforce_hint"] or "",
+            "edge_case_checklist": checklist,
+            "optimization_roadmap": jr["optimization_roadmap"] or "",
+            "tests": tests,
+            "updated_at": jr["updated_at"],
+        }
+        fname = f"{did}.json"
+        (DOCS_JUDGE_DIR / fname).write_text(
+            json.dumps(judge_payload, ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        exported_judge_files.add(fname)
+
+    # Clean stale judge files if any
+    for existing_file in DOCS_JUDGE_DIR.glob("*.json"):
+        if existing_file.name not in exported_judge_files:
+            existing_file.unlink(missing_ok=True)
+
     # Copy static frontend assets into docs/
-    for fname in ("index.html", "styles.css", "app.js"):
-        shutil.copy2(STATIC_DIR / fname, DOCS_DIR / fname)
+    for fname in ("index.html", "styles.css", "app.js", "sandbox.js", "sprint.js", "pyodide-worker.js"):
+        src = STATIC_DIR / fname
+        if src.exists():
+            shutil.copy2(src, DOCS_DIR / fname)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # Generate PROBLEM_ROADMAP.md
@@ -217,6 +288,7 @@ def export_static_site() -> None:
     downloaded_ok = sum(1 for v in img_cache.values() if v)
     json_kb = (DOCS_DATA_DIR / "problems.json").stat().st_size / 1024
     print(f"Exported {len(problems_out)} problems to docs/data/problems.json ({json_kb:.1f} KB)")
+    print(f"Exported {len(exported_judge_files)} judge bundles to docs/data/judge/")
     print(f"Downloaded {downloaded_ok}/{len(img_cache)} images into docs/assets/upload/")
     print(f"Generated {ROADMAP_PATH}")
 

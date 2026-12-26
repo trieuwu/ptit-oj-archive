@@ -1,6 +1,6 @@
 """PTIT OJ Local Study Web App - FastAPI Backend.
 
-Read-only on `problems`, `problem_analysis`, `submissions`.
+Read-only on `problems`, `problem_analysis`, `problem_judge`, `submissions`.
 Writes ONLY to `user_progress`.
 """
 
@@ -23,6 +23,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+from app.runner.judge import evaluate_submission
 
 # ---------------------------------------------------------------------------
 # Paths & Environment Config
@@ -103,6 +105,21 @@ def safe_json_list(raw: Optional[str]) -> List[Any]:
         return []
 
 
+def has_table(conn: sqlite3.Connection, table_name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ? LIMIT 1",
+        (table_name,),
+    ).fetchone()
+    return row is not None
+
+
+def has_column(conn: sqlite3.Connection, table_name: str, col_name: str) -> bool:
+    if not has_table(conn, table_name):
+        return False
+    cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table_name})").fetchall()}
+    return col_name in cols
+
+
 def strip_accents(text: str) -> str:
     if not text:
         return ""
@@ -141,8 +158,29 @@ def calc_ac_rate(accepted: Optional[int], total: Optional[int]) -> float:
 
 
 def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
-    """Fetch all problems LEFT JOINed with problem_analysis and user_progress."""
-    sql = """
+    """Fetch all problems LEFT JOINed with problem_analysis, problem_judge, and user_progress."""
+    judge_exists = has_table(conn, "problem_judge")
+    has_best = has_column(conn, "user_progress", "best_score")
+    has_unlock = has_column(conn, "user_progress", "hint_unlocked")
+
+    judge_select = (
+        "CASE WHEN pj.display_id IS NOT NULL THEN 1 ELSE 0 END AS has_judge"
+        if judge_exists
+        else "0 AS has_judge"
+    )
+    judge_join = (
+        "LEFT JOIN problem_judge pj ON p.display_id = pj.display_id AND pj.status = 'verified'"
+        if judge_exists
+        else ""
+    )
+    best_select = "COALESCE(up.best_score, 0) AS progress_best_score" if has_best else "0 AS progress_best_score"
+    unlock_select = (
+        "COALESCE(up.hint_unlocked, 0) AS progress_hint_unlocked"
+        if has_unlock
+        else "0 AS progress_hint_unlocked"
+    )
+
+    sql = f"""
         SELECT
             p.id,
             p.display_id,
@@ -167,12 +205,16 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
             pa.oj_visible,
             pa.oj_checked_at,
             pa.updated_at AS analysis_updated_at,
+            {judge_select},
             up.status AS progress_status,
             up.bookmarked AS progress_bookmarked,
             up.notes AS progress_notes,
+            {best_select},
+            {unlock_select},
             up.updated_at AS progress_updated_at
         FROM problems p
         LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
+        {judge_join}
         LEFT JOIN user_progress up ON p.display_id = up.display_id
     """
     rows = conn.execute(sql).fetchall()
@@ -186,6 +228,8 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
         is_dup_of = (r["is_duplicate_of"] or "").strip() or None
         level = r["level"]
         level_rank = int(r["level_rank"]) if r["level_rank"] is not None else LEVEL_RANK_MAP.get(level or "", 99)
+        best_score = int(r["progress_best_score"] or 0)
+        hint_unlocked = bool(r["progress_hint_unlocked"] or best_score >= 30)
 
         result.append(
             {
@@ -215,10 +259,13 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
                 "oj_visible": bool(1 if r["oj_visible"] is None else r["oj_visible"]),
                 "oj_checked_at": r["oj_checked_at"],
                 "analysis_updated_at": r["analysis_updated_at"],
+                "has_judge": bool(r["has_judge"]),
                 "status": status,
                 "bookmarked": bool(r["progress_bookmarked"]),
                 "notes": r["progress_notes"] or "",
                 "has_notes": bool((r["progress_notes"] or "").strip()),
+                "best_score": best_score,
+                "hint_unlocked": hint_unlocked,
                 "progress_updated_at": r["progress_updated_at"],
             }
         )
@@ -247,6 +294,14 @@ class ProgressUpdateRequest(BaseModel):
     status: Optional[Literal["todo", "doing", "done", "review"]] = None
     bookmarked: Optional[bool] = None
     notes: Optional[str] = Field(default=None, max_length=50000)
+    best_score: Optional[int] = Field(default=None, ge=0, le=100)
+    hint_unlocked: Optional[bool] = None
+
+
+class JudgeRunRequest(BaseModel):
+    language: Literal["cpp17", "c", "python3"] = "cpp17"
+    code: str = Field(..., min_length=1, max_length=200000)
+    mode: Literal["sample", "full"] = "full"
 
 
 @app.get("/api/health")
@@ -366,6 +421,7 @@ def api_meta(
         "total_all_db": total_all_db,
         "open_count": open_count,
         "hidden_count": hidden_count,
+        "judge_count": sum(1 for r in rows if r["has_judge"]),
         "unique_problems": total_problems - duplicate_count,
         "analyzed_problems": analyzed_problems,
         "unclassified_count": unclassified_count,
@@ -555,9 +611,13 @@ def api_problems(
             "is_duplicate_of": r["is_duplicate_of"],
             "oj_visible": r["oj_visible"],
             "oj_checked_at": r["oj_checked_at"],
+            "has_judge": r["has_judge"],
+            "best_score": r["best_score"],
+            "hint_unlocked": r["hint_unlocked"],
             "status": r["status"],
             "bookmarked": r["bookmarked"],
             "has_notes": r["has_notes"],
+            "progress_updated_at": r["progress_updated_at"],
             "submit_url": f"{base_url}/problem/{r['display_id']}",
         }
         for r in filtered
@@ -570,6 +630,33 @@ def api_problems(
     }
 
 
+@app.get("/api/sprint-data")
+def api_sprint_data() -> Dict[str, Any]:
+    """Read-only lightweight snapshot of all problems + progress status/timestamp for the Sprint Planner."""
+    conn = get_db_connection(readonly=True)
+    try:
+        all_rows = fetch_all_joined_rows(conn)
+    finally:
+        conn.close()
+
+    items = [
+        {
+            "display_id": r["display_id"],
+            "title": r["title"],
+            "level": r["level"],
+            "level_rank": r["level_rank"] if r["analyzed"] else 99,
+            "main_topic": r["main_topic"],
+            "core_pattern": r["core_pattern"],
+            "is_duplicate_of": r["is_duplicate_of"],
+            "oj_visible": r["oj_visible"],
+            "status": r["status"],
+            "updated_at": r["progress_updated_at"],
+        }
+        for r in all_rows
+    ]
+    return {"total": len(items), "items": items}
+
+
 @app.get("/api/problems/{display_id}")
 def api_problem_detail(display_id: str) -> Dict[str, Any]:
     cfg = get_ptit_config()
@@ -577,8 +664,28 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
 
     conn = get_db_connection(readonly=True)
     try:
+        judge_exists = has_table(conn, "problem_judge")
+        has_best = has_column(conn, "user_progress", "best_score")
+        has_unlock = has_column(conn, "user_progress", "hint_unlocked")
+        judge_select = (
+            "CASE WHEN pj.display_id IS NOT NULL THEN 1 ELSE 0 END AS has_judge"
+            if judge_exists
+            else "0 AS has_judge"
+        )
+        judge_join = (
+            "LEFT JOIN problem_judge pj ON p.display_id = pj.display_id AND pj.status = 'verified'"
+            if judge_exists
+            else ""
+        )
+        best_select = "COALESCE(up.best_score, 0) AS progress_best_score" if has_best else "0 AS progress_best_score"
+        unlock_select = (
+            "COALESCE(up.hint_unlocked, 0) AS progress_hint_unlocked"
+            if has_unlock
+            else "0 AS progress_hint_unlocked"
+        )
+
         row = conn.execute(
-            """
+            f"""
             SELECT
                 p.*,
                 pa.level,
@@ -596,12 +703,16 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
                 pa.oj_visible,
                 pa.oj_checked_at,
                 pa.updated_at AS analysis_updated_at,
+                {judge_select},
                 up.status AS progress_status,
                 up.bookmarked AS progress_bookmarked,
                 up.notes AS progress_notes,
+                {best_select},
+                {unlock_select},
                 up.updated_at AS progress_updated_at
             FROM problems p
             LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
+            {judge_join}
             LEFT JOIN user_progress up ON p.display_id = up.display_id
             WHERE p.display_id = ? COLLATE NOCASE
             LIMIT 1
@@ -795,6 +906,9 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         "is_duplicate_of": is_dup_of,
         "oj_visible": bool(1 if row["oj_visible"] is None else row["oj_visible"]),
         "oj_checked_at": row["oj_checked_at"],
+        "has_judge": bool(row["has_judge"]),
+        "best_score": int(row["progress_best_score"] or 0),
+        "hint_unlocked": bool(row["progress_hint_unlocked"] or int(row["progress_best_score"] or 0) >= 30),
         "duplicate_of_info": duplicate_of_info,
         "analysis": analysis_obj,
         "related_problems": related_problems,
@@ -802,9 +916,260 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
             "status": status,
             "bookmarked": bool(row["progress_bookmarked"]),
             "notes": row["progress_notes"] or "",
+            "best_score": int(row["progress_best_score"] or 0),
+            "hint_unlocked": bool(row["progress_hint_unlocked"] or int(row["progress_best_score"] or 0) >= 30),
             "updated_at": row["progress_updated_at"],
         },
     }
+
+
+def _summarize_tiers_for_meta(tests: List[Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
+    summary = {
+        "basic": {"count": 0, "weight": 0},
+        "edge": {"count": 0, "weight": 0},
+        "stress": {"count": 0, "weight": 0},
+    }
+    for t in tests:
+        tier = str(t.get("tier") or "basic").lower()
+        if tier not in summary:
+            tier = "basic"
+        summary[tier]["count"] += 1
+        summary[tier]["weight"] += int(t.get("weight") or 10)
+    return summary
+
+
+@app.get("/api/judge/{display_id}")
+def api_judge_meta(display_id: str) -> Dict[str, Any]:
+    conn = get_db_connection(readonly=True)
+    try:
+        prob = conn.execute(
+            "SELECT display_id, time_limit, memory_limit FROM problems WHERE display_id = ? COLLATE NOCASE LIMIT 1",
+            (display_id.strip(),),
+        ).fetchone()
+        if not prob:
+            raise HTTPException(status_code=404, detail=f"Problem '{display_id}' not found")
+        canonical_did = prob["display_id"]
+
+        has_best = has_column(conn, "user_progress", "best_score")
+        has_unlock = has_column(conn, "user_progress", "hint_unlocked")
+        prog_row = conn.execute(
+            f"""
+            SELECT status,
+                   {'COALESCE(best_score, 0) AS best_score' if has_best else '0 AS best_score'},
+                   {'COALESCE(hint_unlocked, 0) AS hint_unlocked' if has_unlock else '0 AS hint_unlocked'}
+            FROM user_progress
+            WHERE display_id = ?
+            LIMIT 1
+            """,
+            (canonical_did,),
+        ).fetchone()
+
+        best_score = int(prog_row["best_score"]) if prog_row else 0
+        hint_unlocked = bool((prog_row["hint_unlocked"] if prog_row else 0) or best_score >= 30)
+
+        judge_row = None
+        if has_table(conn, "problem_judge"):
+            judge_row = conn.execute(
+                """
+                SELECT display_id, status, reference_lang, reference_code,
+                       bruteforce_hint, edge_case_checklist_json, optimization_roadmap,
+                       tests_json, verified_samples, test_count, updated_at
+                FROM problem_judge
+                WHERE display_id = ? AND status = 'verified'
+                LIMIT 1
+                """,
+                (canonical_did,),
+            ).fetchone()
+    finally:
+        conn.close()
+
+    if not judge_row:
+        return {
+            "display_id": canonical_did,
+            "has_judge": False,
+            "time_limit": prob["time_limit"],
+            "memory_limit": prob["memory_limit"],
+            "best_score": best_score,
+            "hint_unlocked": hint_unlocked,
+            "test_count": 0,
+            "tier_summary": _summarize_tiers_for_meta([]),
+            "bruteforce_hint": "",
+            "edge_case_checklist": [],
+            "optimization_roadmap": "",
+            "reference_lang": "python3",
+            "reference_code": None,
+            "tests_preview": [],
+        }
+
+    tests = [t for t in safe_json_list(judge_row["tests_json"]) if isinstance(t, dict)]
+    checklist = [str(x).strip() for x in safe_json_list(judge_row["edge_case_checklist_json"]) if str(x).strip()]
+
+    tests_preview: List[Dict[str, Any]] = []
+    for idx, t in enumerate(tests, start=1):
+        tier = str(t.get("tier") or "basic").lower()
+        show_io = bool(t.get("show_io", tier == "basic"))
+        item: Dict[str, Any] = {
+            "id": int(t.get("id") or idx),
+            "tier": tier,
+            "weight": int(t.get("weight") or 10),
+            "label": str(t.get("label") or f"Test #{idx}"),
+            "case_desc": str(t.get("case_desc") or ""),
+            "show_io": show_io,
+        }
+        if show_io:
+            item["input"] = str(t.get("input") or "")
+            item["expected_output"] = str(t.get("expected_output") or "")
+        tests_preview.append(item)
+
+    return {
+        "display_id": canonical_did,
+        "has_judge": True,
+        "time_limit": prob["time_limit"],
+        "memory_limit": prob["memory_limit"],
+        "bruteforce_hint": judge_row["bruteforce_hint"] or "",
+        "edge_case_checklist": checklist if hint_unlocked else [],
+        "edge_case_count": len(checklist),
+        "optimization_roadmap": (judge_row["optimization_roadmap"] or "") if hint_unlocked else "",
+        "test_count": len(tests),
+        "tier_summary": _summarize_tiers_for_meta(tests),
+        "tests_preview": tests_preview,
+        "best_score": best_score,
+        "hint_unlocked": hint_unlocked,
+        "reference_lang": judge_row["reference_lang"] or "python3",
+        "reference_code": judge_row["reference_code"] if hint_unlocked else None,
+        "updated_at": judge_row["updated_at"],
+    }
+
+
+@app.post("/api/judge/{display_id}/run")
+def api_judge_run(display_id: str, payload: JudgeRunRequest) -> Dict[str, Any]:
+    conn = get_db_connection(readonly=True)
+    try:
+        prob = conn.execute(
+            "SELECT display_id, time_limit, memory_limit FROM problems WHERE display_id = ? COLLATE NOCASE LIMIT 1",
+            (display_id.strip(),),
+        ).fetchone()
+        if not prob:
+            raise HTTPException(status_code=404, detail=f"Problem '{display_id}' not found")
+        canonical_did = prob["display_id"]
+
+        if not has_table(conn, "problem_judge"):
+            raise HTTPException(status_code=404, detail=f"Sandbox judge is not initialized for '{canonical_did}'")
+
+        judge_row = conn.execute(
+            """
+            SELECT reference_lang, reference_code, bruteforce_hint,
+                   edge_case_checklist_json, optimization_roadmap, tests_json
+            FROM problem_judge
+            WHERE display_id = ? AND status = 'verified'
+            LIMIT 1
+            """,
+            (canonical_did,),
+        ).fetchone()
+        if not judge_row:
+            raise HTTPException(status_code=404, detail=f"No verified judge tests for '{canonical_did}'")
+    finally:
+        conn.close()
+
+    tests = [t for t in safe_json_list(judge_row["tests_json"]) if isinstance(t, dict)]
+    if not tests:
+        raise HTTPException(status_code=400, detail=f"Empty test suite for '{canonical_did}'")
+    checklist = [str(x).strip() for x in safe_json_list(judge_row["edge_case_checklist_json"]) if str(x).strip()]
+
+    result = evaluate_submission(
+        language=payload.language,
+        code=payload.code,
+        tests=tests,
+        mode=payload.mode,
+        time_limit_ms=prob["time_limit"],
+        bruteforce_hint=judge_row["bruteforce_hint"] or "",
+        optimization_roadmap=judge_row["optimization_roadmap"] or "",
+        edge_case_checklist=checklist,
+    )
+
+    # Read current progress & persist updates when mode == "full"
+    conn = get_db_connection(readonly=(payload.mode != "full"))
+    try:
+        has_best = has_column(conn, "user_progress", "best_score")
+        has_unlock = has_column(conn, "user_progress", "hint_unlocked")
+        existing = conn.execute(
+            f"""
+            SELECT status, bookmarked, notes,
+                   {'COALESCE(best_score, 0) AS best_score' if has_best else '0 AS best_score'},
+                   {'COALESCE(hint_unlocked, 0) AS hint_unlocked' if has_unlock else '0 AS hint_unlocked'}
+            FROM user_progress
+            WHERE display_id = ?
+            LIMIT 1
+            """,
+            (canonical_did,),
+        ).fetchone()
+
+        cur_status = existing["status"] if existing and existing["status"] in VALID_STATUSES else "todo"
+        cur_bookmarked = int(existing["bookmarked"]) if existing else 0
+        cur_notes = existing["notes"] if existing and existing["notes"] is not None else ""
+        old_best = int(existing["best_score"]) if existing else 0
+        old_unlocked = bool(existing["hint_unlocked"]) if existing else False
+
+        new_best = old_best
+        new_unlocked = bool(old_unlocked or old_best >= 30)
+        new_status = cur_status
+
+        if payload.mode == "full":
+            run_score = int(result["score"])
+            new_best = max(old_best, run_score)
+            new_unlocked = bool(old_unlocked or run_score >= 30 or new_best >= 30)
+            if run_score >= 100:
+                new_status = "done"
+            elif 0 < run_score < 100 and cur_status == "todo":
+                new_status = "doing"
+
+            if has_best and has_unlock:
+                conn.execute(
+                    """
+                    INSERT INTO user_progress (display_id, status, bookmarked, notes, best_score, hint_unlocked, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                    ON CONFLICT(display_id) DO UPDATE SET
+                        status = excluded.status,
+                        bookmarked = excluded.bookmarked,
+                        notes = excluded.notes,
+                        best_score = excluded.best_score,
+                        hint_unlocked = excluded.hint_unlocked,
+                        updated_at = CURRENT_TIMESTAMP
+                    """,
+                    (canonical_did, new_status, cur_bookmarked, cur_notes, new_best, int(new_unlocked)),
+                )
+            else:
+                conn.execute(
+                    """
+                    INSERT INTO user_progress (display_id, status, bookmarked, notes, updated_at)
+                    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+                    ON CONFLICT(display_id) DO UPDATE SET
+                        status = excluded.status,
+                        bookmarked = excluded.bookmarked,
+                        notes = excluded.notes,
+                        updated_at = CURRENT_TIMESTAMP
+                    """,
+                    (canonical_did, new_status, cur_bookmarked, cur_notes),
+                )
+            conn.commit()
+    finally:
+        conn.close()
+
+    result["display_id"] = canonical_did
+    result["best_score"] = new_best
+    result["hint_unlocked"] = new_unlocked
+    result["progress_status"] = new_status
+    if new_unlocked:
+        result["reference_lang"] = judge_row["reference_lang"] or "python3"
+        result["reference_code"] = judge_row["reference_code"]
+        result["edge_case_checklist"] = checklist
+        result["optimization_roadmap"] = judge_row["optimization_roadmap"] or ""
+    else:
+        result["reference_lang"] = judge_row["reference_lang"] or "python3"
+        result["reference_code"] = None
+        result["edge_case_checklist"] = []
+        result["optimization_roadmap"] = ""
+    return result
 
 
 @app.post("/api/progress/{display_id}")
@@ -819,45 +1184,87 @@ def api_update_progress(display_id: str, payload: ProgressUpdateRequest) -> Dict
             raise HTTPException(status_code=404, detail=f"Problem '{display_id}' not found")
         canonical_did = prob["display_id"]
 
+        has_best = has_column(conn, "user_progress", "best_score")
+        has_unlock = has_column(conn, "user_progress", "hint_unlocked")
+
         existing = conn.execute(
-            "SELECT status, bookmarked, notes FROM user_progress WHERE display_id = ?",
+            f"""
+            SELECT status, bookmarked, notes,
+                   {'COALESCE(best_score, 0) AS best_score' if has_best else '0 AS best_score'},
+                   {'COALESCE(hint_unlocked, 0) AS hint_unlocked' if has_unlock else '0 AS hint_unlocked'}
+            FROM user_progress
+            WHERE display_id = ?
+            """,
             (canonical_did,),
         ).fetchone()
 
         cur_status = existing["status"] if existing and existing["status"] in VALID_STATUSES else "todo"
         cur_bookmarked = int(existing["bookmarked"]) if existing else 0
         cur_notes = existing["notes"] if existing and existing["notes"] is not None else ""
+        cur_best = int(existing["best_score"]) if existing else 0
+        cur_unlocked = int(existing["hint_unlocked"]) if existing else 0
 
         new_status = payload.status if payload.status is not None else cur_status
         new_bookmarked = int(payload.bookmarked) if payload.bookmarked is not None else cur_bookmarked
         new_notes = payload.notes if payload.notes is not None else cur_notes
+        new_best = int(payload.best_score) if payload.best_score is not None else cur_best
+        if payload.hint_unlocked is not None:
+            new_unlocked = int(bool(payload.hint_unlocked) or new_best >= 30)
+        else:
+            new_unlocked = int(bool(cur_unlocked) or new_best >= 30)
 
-        conn.execute(
-            """
-            INSERT INTO user_progress (display_id, status, bookmarked, notes, updated_at)
-            VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
-            ON CONFLICT(display_id) DO UPDATE SET
-                status = excluded.status,
-                bookmarked = excluded.bookmarked,
-                notes = excluded.notes,
-                updated_at = CURRENT_TIMESTAMP
-            """,
-            (canonical_did, new_status, new_bookmarked, new_notes),
-        )
+        if has_best and has_unlock:
+            conn.execute(
+                """
+                INSERT INTO user_progress (display_id, status, bookmarked, notes, best_score, hint_unlocked, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(display_id) DO UPDATE SET
+                    status = excluded.status,
+                    bookmarked = excluded.bookmarked,
+                    notes = excluded.notes,
+                    best_score = excluded.best_score,
+                    hint_unlocked = excluded.hint_unlocked,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (canonical_did, new_status, new_bookmarked, new_notes, new_best, new_unlocked),
+            )
+        else:
+            conn.execute(
+                """
+                INSERT INTO user_progress (display_id, status, bookmarked, notes, updated_at)
+                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(display_id) DO UPDATE SET
+                    status = excluded.status,
+                    bookmarked = excluded.bookmarked,
+                    notes = excluded.notes,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (canonical_did, new_status, new_bookmarked, new_notes),
+            )
         conn.commit()
 
         updated = conn.execute(
-            "SELECT display_id, status, bookmarked, notes, updated_at FROM user_progress WHERE display_id = ?",
+            f"""
+            SELECT display_id, status, bookmarked, notes,
+                   {'COALESCE(best_score, 0) AS best_score' if has_best else '0 AS best_score'},
+                   {'COALESCE(hint_unlocked, 0) AS hint_unlocked' if has_unlock else '0 AS hint_unlocked'},
+                   updated_at
+            FROM user_progress
+            WHERE display_id = ?
+            """,
             (canonical_did,),
         ).fetchone()
     finally:
         conn.close()
 
+    best_out = int(updated["best_score"] or 0)
     return {
         "display_id": updated["display_id"],
         "status": updated["status"],
         "bookmarked": bool(updated["bookmarked"]),
         "notes": updated["notes"] or "",
+        "best_score": best_out,
+        "hint_unlocked": bool(updated["hint_unlocked"] or best_out >= 30),
         "updated_at": updated["updated_at"],
     }
 

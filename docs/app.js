@@ -6,6 +6,8 @@
   "use strict";
 
   const STORAGE_PROGRESS_KEY = "ptit_oj_user_progress_v1";
+  const STORAGE_DRAFTS_KEY = "ptit_oj_code_drafts_v1";
+  const STORAGE_LANG_KEY = "ptit_oj_sandbox_lang";
   const DEFAULT_PTIT_BASE_URL = "http://laptrinh.ptit.edu.vn";
   const LEVEL_ORDER = ["Beginner", "Easy", "Medium", "Hard"];
   const LEVEL_RANK_MAP = { Beginner: 1, Easy: 2, Medium: 3, Hard: 4 };
@@ -47,6 +49,14 @@
     notesTimer: null,
     searchTimer: null,
     detailReqSeq: 0,
+
+    // Sandbox & Judge state
+    activeJudge: null,
+    lastRunResult: null,
+    sandboxLang: localStorage.getItem(STORAGE_LANG_KEY) || "cpp17",
+    sandboxRunning: false,
+    refCodeOpen: false,
+    draftTimer: null,
   };
 
   // -------------------------------------------------------------------------
@@ -127,10 +137,33 @@
     sectionHint: $("section-hint"),
     detailHint: $("detail-hint"),
 
+    sectionSolution: $("section-solution"),
     spoilerToggle: $("spoiler-toggle"),
+    spoilerHeading: $("spoiler-heading"),
     spoilerSubtitle: $("spoiler-subtitle"),
     spoilerBtnLabel: $("spoiler-btn-label"),
     spoilerBody: $("spoiler-body"),
+
+    sectionSandbox: $("section-sandbox"),
+    sandboxEngineBadge: $("sandbox-engine-badge"),
+    sandboxLang: $("sandbox-lang"),
+    btnSandboxTemplate: $("btn-sandbox-template"),
+    btnSandboxClear: $("btn-sandbox-clear"),
+    sandboxBestPill: $("sandbox-best-pill"),
+    sandboxUnlockPill: $("sandbox-unlock-pill"),
+    sandboxProgressFill: $("sandbox-progress-fill"),
+    sandboxTierBasic: $("sandbox-tier-basic"),
+    sandboxTierEdge: $("sandbox-tier-edge"),
+    sandboxTierStress: $("sandbox-tier-stress"),
+    sandboxCode: $("sandbox-code"),
+    btnSandboxSample: $("btn-sandbox-sample"),
+    btnSandboxRun: $("btn-sandbox-run"),
+    sandboxRunStatus: $("sandbox-run-status"),
+    sandboxResultArea: $("sandbox-result-area"),
+    sandboxVerdictBanner: $("sandbox-verdict-banner"),
+    sandboxCeBox: $("sandbox-ce-box"),
+    sandboxDiagnosis: $("sandbox-diagnosis"),
+    sandboxTestsList: $("sandbox-tests-list"),
 
     sectionRelated: $("section-related"),
     detailRelated: $("detail-related"),
@@ -313,12 +346,46 @@
 
   function getStaticProgressFor(displayId) {
     const entry = state.staticProgress[displayId];
+    const bestScore = Number(entry?.best_score || 0);
     return {
       status: entry && VALID_STATUSES.has(entry.status) ? entry.status : "todo",
       bookmarked: Boolean(entry && entry.bookmarked),
       notes: entry && typeof entry.notes === "string" ? entry.notes : "",
+      best_score: Number.isFinite(bestScore) ? Math.max(0, Math.min(100, bestScore)) : 0,
+      hint_unlocked: Boolean(entry?.hint_unlocked || bestScore >= 30),
       updated_at: entry ? entry.updated_at || null : null,
     };
+  }
+
+  function loadCodeDraftsMap() {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFTS_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function getCodeDraft(displayId, lang) {
+    const map = loadCodeDraftsMap();
+    const key = `${displayId}::${lang}`;
+    return typeof map[key] === "string" ? map[key] : "";
+  }
+
+  function saveCodeDraft(displayId, lang, code) {
+    if (!displayId) return;
+    try {
+      const map = loadCodeDraftsMap();
+      const key = `${displayId}::${lang}`;
+      if (code && code.trim()) {
+        map[key] = code;
+      } else {
+        delete map[key];
+      }
+      localStorage.setItem(STORAGE_DRAFTS_KEY, JSON.stringify(map));
+    } catch (_) {}
   }
 
   function normalizeStaticProblem(raw, baseUrl) {
@@ -380,6 +447,7 @@
       is_duplicate_of: isDupOf,
       oj_visible: raw.oj_visible === undefined ? true : Boolean(raw.oj_visible),
       oj_checked_at: raw.oj_checked_at || null,
+      has_judge: Boolean(raw.has_judge),
       submit_url: raw.submit_url || `${baseUrl}/problem/${displayId}`,
       description: raw.description || "",
       input_description: raw.input_description || "",
@@ -485,6 +553,7 @@
       total_all_db: totalAllDb,
       open_count: openCount,
       hidden_count: hiddenCount,
+      judge_count: scoped.filter((p) => p.has_judge).length,
       analyzed_problems: analyzedCount,
       duplicate_count: duplicateCount,
       unique_problems: totalProblems - duplicateCount,
@@ -510,6 +579,8 @@
         status: prog.status,
         bookmarked: prog.bookmarked,
         has_notes: Boolean(prog.notes && prog.notes.trim()),
+        best_score: prog.best_score,
+        hint_unlocked: prog.hint_unlocked,
       };
     });
 
@@ -596,7 +667,14 @@
       duplicateOfInfo = { display_id: p.is_duplicate_of, title: target ? target.title : "" };
     }
 
-    return { ...p, progress: prog, duplicate_of_info: duplicateOfInfo, related_problems: related };
+    return {
+      ...p,
+      best_score: prog.best_score,
+      hint_unlocked: prog.hint_unlocked,
+      progress: prog,
+      duplicate_of_info: duplicateOfInfo,
+      related_problems: related,
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -664,7 +742,11 @@
     if (vis === "open") {
       dom.catalogSub.textContent = `${total} bài đang mở nộp trên PTIT OJ (${uniqueCount} bài độc lập) — phân loại theo mức độ & tư duy giải.`;
     } else if (vis === "hidden") {
-      dom.catalogSub.textContent = `${total} bài hiện đang bị ẩn trên PTIT OJ — lưu đề để ôn tư duy & chuẩn bị chấm cục bộ.`;
+      const jc = Number(meta.judge_count || 0);
+      dom.catalogSub.textContent =
+        jc > 0
+          ? `${total} bài bị ẩn trên PTIT OJ (${jc} bài đã sẵn sàng Sandbox 10 test phân tầng & chẩn đoán tư duy).`
+          : `${total} bài hiện đang bị ẩn trên PTIT OJ — lưu đề để ôn tư duy & chuẩn bị bộ test chấm Sandbox.`;
     } else {
       dom.catalogSub.textContent = `Toàn bộ ${total} bài (${meta.open_count ?? 0} đang mở, ${meta.hidden_count ?? 0} bị ẩn trên PTIT OJ).`;
     }
@@ -681,6 +763,75 @@
     renderTopicStrip(meta.topics || [], total);
     populateSelect(dom.filterPattern, meta.patterns || [], "Tất cả dạng tư duy", state.filters.pattern);
     populateSelect(dom.filterTag, meta.tags || [], "Tất cả tag", state.filters.tag);
+    await refreshSprintTracker();
+  }
+
+  async function refreshSprintTracker() {
+    if (!window.PTITSprint) return;
+    try {
+      let items = [];
+      if (state.mode === "api") {
+        const res = await apiFetch("./api/sprint-data");
+        items = res.items || [];
+      } else {
+        items = state.staticDataset.map((p) => {
+          const prog = getStaticProgressFor(p.display_id);
+          return {
+            display_id: p.display_id,
+            title: p.title,
+            level: p.level,
+            level_rank: p.level_rank,
+            main_topic: p.main_topic,
+            core_pattern: p.core_pattern,
+            is_duplicate_of: p.is_duplicate_of,
+            oj_visible: p.oj_visible,
+            status: prog.status,
+            updated_at: prog.updated_at,
+          };
+        });
+      }
+      window.PTITSprint.updateDataset(items);
+    } catch (_) {}
+  }
+
+  async function applySprintQuickFilter({ visibility, level, status, hideDuplicates, sort }) {
+    const nextVis = visibility || state.filters.visibility || "open";
+    const visChanged = nextVis !== state.filters.visibility;
+    state.filters.visibility = nextVis;
+    state.filters.q = "";
+    state.filters.topic = "";
+    state.filters.pattern = "";
+    state.filters.tag = "";
+    state.filters.bookmarked = null;
+    state.filters.level = level || "";
+    state.filters.status = status || "";
+    state.filters.hide_duplicates = Boolean(hideDuplicates);
+    state.filters.sort = sort || "level_asc";
+
+    dom.searchInput.value = "";
+    dom.btnClearSearch.classList.add("hidden");
+    dom.filterPattern.value = "";
+    dom.filterTag.value = "";
+    dom.filterStatus.value = state.filters.status;
+    dom.filterSort.value = state.filters.sort;
+    dom.toggleHideDuplicates.checked = state.filters.hide_duplicates;
+    dom.visSegmented.querySelectorAll(".vis-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.vis === nextVis);
+    });
+    dom.levelPills.querySelectorAll(".lvl-tab").forEach((b) => {
+      b.classList.toggle("active", (b.dataset.level || "") === state.filters.level);
+    });
+
+    if (visChanged) {
+      state.openRoadmapTopics.clear();
+      await loadMeta();
+    } else {
+      syncTopicChipsActive();
+      updatePatternOptionsByTopic();
+    }
+    setPage("catalog");
+    await loadProblems();
+    dom.catalogContent.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderTopicStrip(topics, total) {
@@ -795,6 +946,13 @@
     const hiddenHtml = p.oj_visible === false
       ? `<span class="hidden-oj-tag" title="Hiện bị ẩn trên laptrinh.ptit.edu.vn">Ẩn OJ</span>`
       : "";
+    const sandboxHtml = p.has_judge
+      ? `<span class="sandbox-tag" title="Có Sandbox chấm 10 test phân tầng & chẩn đoán">Sandbox</span>`
+      : "";
+    const scoreVal = Number(p.best_score || 0);
+    const scoreHtml = scoreVal > 0
+      ? `<span class="score-tag ${scoreVal >= 100 ? "score-ac" : scoreVal >= 30 ? "score-mid" : ""}" title="Điểm Sandbox cao nhất">${scoreVal}%</span>`
+      : "";
     const starHtml = p.bookmarked ? `<span class="star-mark" title="Đã đánh dấu">★</span>` : "";
 
     tr.innerHTML = `
@@ -804,7 +962,7 @@
       <td class="col-id"><span class="cell-id">${escapeHtml(p.display_id)}</span></td>
       <td class="col-title">
         <span class="cell-title-main">${escapeHtml(p.title)}</span>
-        <span class="cell-title-flags">${starHtml}${hiddenHtml}${dupHtml}</span>
+        <span class="cell-title-flags">${starHtml}${sandboxHtml}${scoreHtml}${hiddenHtml}${dupHtml}</span>
       </td>
       <td class="col-level">${lvlHtml}</td>
       <td class="col-logic">
@@ -1048,10 +1206,25 @@
 
       if (reqId !== state.detailReqSeq) return;
       state.activeDetail = detail;
+      state.activeJudge = null;
+      state.lastRunResult = null;
+      state.refCodeOpen = false;
       state.spoilerOpen = false;
       renderProblemDetail(detail);
       updateNavPosition();
       if (state.drawerOpen) renderQuickDrawer();
+
+      if (detail.has_judge && window.PTITSandbox) {
+        try {
+          const judgeMeta = await window.PTITSandbox.loadJudgeBundle(state.mode, detail.display_id, true);
+          if (reqId !== state.detailReqSeq) return;
+          state.activeJudge = judgeMeta;
+          renderSandboxSection(detail, judgeMeta);
+          renderSpoiler(detail);
+        } catch (jErr) {
+          showToast("Không tải được bộ test Sandbox", jErr.message, "error");
+        }
+      }
     } catch (err) {
       showToast(`Không tải được bài ${displayId}`, err.message, "error");
     }
@@ -1067,7 +1240,9 @@
     updateBookmarkUI(Boolean(d.progress?.bookmarked));
 
     if (d.oj_visible === false) {
-      dom.hiddenOjBanner.innerHTML = `<span>Bài <strong>${escapeHtml(d.display_id)}</strong> hiện đang bị ẩn trên <code>laptrinh.ptit.edu.vn</code> (trả về Problem does not exist). Bạn vẫn có thể xem đề và luyện tư duy tại đây.</span>`;
+      dom.hiddenOjBanner.innerHTML = d.has_judge
+        ? `<span>Bài <strong>${escapeHtml(d.display_id)}</strong> đang bị ẩn trên <code>laptrinh.ptit.edu.vn</code>. Bạn có thể <strong>code &amp; chấm trực tiếp 10 test phân tầng</strong> ngay trong khung Sandbox bên dưới!</span>`
+        : `<span>Bài <strong>${escapeHtml(d.display_id)}</strong> hiện đang bị ẩn trên <code>laptrinh.ptit.edu.vn</code> (trả về Problem does not exist). Bạn vẫn có thể xem đề và luyện tư duy tại đây.</span>`;
       dom.hiddenOjBanner.classList.remove("hidden");
     } else {
       dom.hiddenOjBanner.classList.add("hidden");
@@ -1154,6 +1329,7 @@
       dom.sectionHint.classList.add("hidden");
     }
 
+    renderSandboxSection(d, state.activeJudge);
     renderSpoiler(d);
     renderRelated(d.related_problems || []);
 
@@ -1205,16 +1381,476 @@
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Sandbox UI, Tiered Milestones, Coaching Diagnosis & Progressive Unlock
+  // -------------------------------------------------------------------------
+  function isSpoilerLockedFor(d) {
+    if (!d || d.oj_visible !== false || !d.has_judge) return false;
+    const best = Number(d.progress?.best_score ?? d.best_score ?? 0);
+    const unlocked = Boolean(d.progress?.hint_unlocked || d.hint_unlocked || best >= 30);
+    return !unlocked;
+  }
+
+  function updateSandboxMilestoneUI(d, tierScores = null) {
+    const best = Number(d?.progress?.best_score ?? d?.best_score ?? 0);
+    const unlocked = Boolean(d?.progress?.hint_unlocked || d?.hint_unlocked || best >= 30);
+    const currentScore = state.lastRunResult?.mode === "full" ? Number(state.lastRunResult.score || 0) : best;
+    const displayBar = Math.max(best, currentScore);
+
+    dom.sandboxBestPill.textContent = `Điểm cao nhất: ${best} / 100`;
+    dom.sandboxProgressFill.style.width = `${Math.max(0, Math.min(100, displayBar))}%`;
+    dom.sandboxUnlockPill.classList.toggle("locked", !unlocked);
+    dom.sandboxUnlockPill.classList.toggle("unlocked", unlocked);
+    dom.sandboxUnlockPill.textContent = unlocked
+      ? "🔓 Đã mở khóa Gợi ý tối ưu"
+      : `🔒 Đạt ≥ 30% để mở gợi ý tối ưu (${best}/30%)`;
+
+    const summary = state.activeJudge?.tier_summary || {
+      basic: { weight: 30 },
+      edge: { weight: 40 },
+      stress: { weight: 30 },
+    };
+
+    const setTierCard = (el, label, earned, total, passed, count) => {
+      if (!el) return;
+      el.classList.remove("tier-pass", "tier-partial", "tier-fail");
+      if (tierScores && count > 0) {
+        if (passed === count) el.classList.add("tier-pass");
+        else if (passed > 0) el.classList.add("tier-partial");
+        else el.classList.add("tier-fail");
+      }
+      el.innerHTML = `
+        <div class="tier-mini-name">${escapeHtml(label)}</div>
+        <div class="tier-mini-val">${earned} / ${total}</div>
+      `;
+    };
+
+    const b = tierScores?.basic;
+    const e = tierScores?.edge;
+    const s = tierScores?.stress;
+    setTierCard(dom.sandboxTierBasic, "Cơ bản (Bruteforce)", b ? b.earned : 0, b?.total || summary.basic?.weight || 30, b?.passed || 0, b?.count || 0);
+    setTierCard(dom.sandboxTierEdge, "Edge Cases", e ? e.earned : 0, e?.total || summary.edge?.weight || 40, e?.passed || 0, e?.count || 0);
+    setTierCard(dom.sandboxTierStress, "Giới hạn lớn (Stress)", s ? s.earned : 0, s?.total || summary.stress?.weight || 30, s?.passed || 0, s?.count || 0);
+  }
+
+  function renderSandboxSection(d, judgeMeta) {
+    if (!d || !d.has_judge) {
+      dom.sectionSandbox.classList.add("hidden");
+      return;
+    }
+
+    dom.sectionSandbox.classList.remove("hidden");
+    dom.sandboxEngineBadge.textContent =
+      state.mode === "api" ? "Local g++ / Python" : "Web Sandbox (Pyodide / Wandbox)";
+
+    dom.sandboxLang.value = state.sandboxLang;
+    const draft = getCodeDraft(d.display_id, state.sandboxLang);
+    dom.sandboxCode.value =
+      draft || (window.PTITSandbox ? window.PTITSandbox.getStarterCode(state.sandboxLang, d.display_id) : "");
+
+    updateSandboxMilestoneUI(d, state.lastRunResult?.tier_scores || null);
+
+    if (!state.lastRunResult) {
+      dom.sandboxResultArea.classList.add("hidden");
+      dom.sandboxVerdictBanner.innerHTML = "";
+      dom.sandboxCeBox.classList.add("hidden");
+      dom.sandboxDiagnosis.innerHTML = "";
+      dom.sandboxTestsList.innerHTML = "";
+    }
+    if (judgeMeta && judgeMeta.has_judge) {
+      const basicW = judgeMeta.tier_summary?.basic?.weight || 30;
+      const totalC = judgeMeta.test_count || 10;
+      dom.btnSandboxSample.textContent = `Chạy thử Cơ bản (${basicW}%)`;
+      dom.btnSandboxRun.textContent = `Chấm toàn bộ (${totalC} test phân tầng)`;
+    }
+  }
+
+  function setSandboxBusy(busy, message = "") {
+    state.sandboxRunning = busy;
+    dom.btnSandboxSample.disabled = busy;
+    dom.btnSandboxRun.disabled = busy;
+    dom.sandboxLang.disabled = busy;
+    if (busy) {
+      dom.sandboxRunStatus.classList.remove("hidden");
+      dom.sandboxRunStatus.innerHTML = `<span class="sandbox-spinner"></span><span>${escapeHtml(message || "Đang chấm...")}</span>`;
+    } else {
+      dom.sandboxRunStatus.classList.add("hidden");
+      dom.sandboxRunStatus.innerHTML = "";
+    }
+  }
+
+  function renderSandboxResults(res) {
+    dom.sandboxResultArea.classList.remove("hidden");
+
+    const v = res.overall_verdict || "WA";
+    const verdictLabels = {
+      AC: "AC — Đạt 100%",
+      PAC: "PAC — Đạt một phần",
+      WA: "WA — Sai kết quả",
+      TLE: "TLE — Quá thời gian",
+      RE: "RE — Lỗi thực thi",
+      CE: "CE — Lỗi biên dịch",
+    };
+    const scoreDenom = res.mode === "sample" ? res.total_weight || 30 : 100;
+    const milestone = res.diagnosis?.milestone || "";
+
+    dom.sandboxVerdictBanner.className = `sandbox-verdict-banner v-${escapeHtml(v)}`;
+    dom.sandboxVerdictBanner.innerHTML = `
+      <div class="verdict-main-left">
+        <span class="verdict-pill v-${escapeHtml(v)}">${escapeHtml(verdictLabels[v] || v)}</span>
+        <span class="verdict-score-big">${escapeHtml(res.score)} / ${escapeHtml(scoreDenom)} điểm</span>
+        <span class="verdict-meta-sub">${escapeHtml(res.passed_count)}/${escapeHtml(res.total_count)} test AC · Max ${escapeHtml(res.max_time_ms)} ms</span>
+      </div>
+      ${milestone ? `<span class="verdict-milestone-chip">${escapeHtml(milestone)}</span>` : ""}
+    `;
+
+    if (res.compile_error) {
+      dom.sandboxCeBox.classList.remove("hidden");
+      dom.sandboxCeBox.innerHTML = `
+        <div class="sandbox-ce-title">Chi tiết lỗi biên dịch / cú pháp</div>
+        <pre class="sandbox-ce-pre">${escapeHtml(res.compile_error)}</pre>
+      `;
+    } else {
+      dom.sandboxCeBox.classList.add("hidden");
+      dom.sandboxCeBox.innerHTML = "";
+    }
+
+    // 2-column Coaching Diagnosis
+    const solved = res.diagnosis?.solved_capabilities || [];
+    const steps = res.diagnosis?.next_steps || [];
+
+    const solvedHtml = solved.length
+      ? `<ul class="diag-list">${solved
+          .map(
+            (item) => `
+          <li class="diag-item${item.category === "tier" ? " is-tier" : ""}">
+            <div class="diag-item-title">✓ ${escapeHtml(item.title)}</div>
+            ${item.detail ? `<div class="diag-item-desc">${escapeHtml(item.detail)}</div>` : ""}
+          </li>`
+          )
+          .join("")}</ul>`
+      : `<div class="diag-item"><div class="diag-item-desc">Chưa vượt qua test nào ở lượt chạy này. Bắt đầu từ test Cơ bản #1 để kiểm tra đọc Input &amp; định dạng Output.</div></div>`;
+
+    const stepsHtml = steps
+      .map((st) => {
+        const failedHtml =
+          Array.isArray(st.failed_cases) && st.failed_cases.length
+            ? `<div class="step-failed-list">${st.failed_cases
+                .map(
+                  (fc) => `
+                <div class="step-failed-item">
+                  <div class="step-failed-top">
+                    <span>Test #${escapeHtml(fc.id)}: ${escapeHtml(fc.label)}</span>
+                    <span class="test-verdict-chip v-${escapeHtml(fc.verdict)}">${escapeHtml(fc.verdict)}</span>
+                  </div>
+                  ${fc.case_desc ? `<div class="diag-item-desc">${escapeHtml(fc.case_desc)}</div>` : ""}
+                  ${fc.thinking_nudge ? `<div class="step-failed-nudge">→ Gợi ý tư duy: ${escapeHtml(fc.thinking_nudge)}</div>` : ""}
+                  ${fc.diff_note ? `<div class="step-failed-diff">${escapeHtml(fc.diff_note)}</div>` : ""}
+                </div>`
+                )
+                .join("")}</div>`
+            : "";
+
+        return `
+          <div class="step-block sev-${escapeHtml(st.severity || "warn")}">
+            <div class="step-title">${escapeHtml(st.title)}</div>
+            ${st.summary ? `<div class="step-summary">${escapeHtml(st.summary)}</div>` : ""}
+            ${st.hint ? `<div class="step-hint"><strong>Định hướng:</strong> ${escapeHtml(st.hint)}</div>` : ""}
+            ${failedHtml}
+          </div>
+        `;
+      })
+      .join("");
+
+    dom.sandboxDiagnosis.innerHTML = `
+      <div class="diag-card diag-solved">
+        <div class="diag-card-title">Đã giải quyết được (${solved.length})</div>
+        ${solvedHtml}
+      </div>
+      <div class="diag-card diag-next">
+        <div class="diag-card-title">Cần cải thiện &amp; Định hướng tư duy</div>
+        ${stepsHtml}
+      </div>
+    `;
+
+    // Detailed test rows (expandable)
+    const tierNames = { basic: "Cơ bản", edge: "Edge", stress: "Stress" };
+    dom.sandboxTestsList.innerHTML = "";
+    for (const t of res.tests || []) {
+      const row = document.createElement("div");
+      row.className = "test-row";
+
+      const headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "test-row-head";
+      headBtn.innerHTML = `
+        <div class="test-row-left">
+          <span class="tier-chip t-${escapeHtml(t.tier)}">${escapeHtml(tierNames[t.tier] || t.tier)}</span>
+          <strong>#${escapeHtml(t.id)} ${escapeHtml(t.label)}</strong>
+        </div>
+        <div class="test-row-right">
+          <span>${t.passed ? `+${t.earned}` : "0"}/${t.weight}đ</span>
+          <span>${escapeHtml(t.time_ms)} ms</span>
+          <span class="test-verdict-chip v-${escapeHtml(t.verdict)}">${escapeHtml(t.verdict)}</span>
+        </div>
+      `;
+
+      const body = document.createElement("div");
+      body.className = "test-row-body hidden";
+      let bodyParts = [];
+      if (t.case_desc) {
+        bodyParts.push(`<div><strong>Mục tiêu kiểm thử:</strong> ${escapeHtml(t.case_desc)}</div>`);
+      }
+      if (!t.passed && t.diff_note) {
+        bodyParts.push(`<div><strong>Chẩn đoán:</strong> ${escapeHtml(t.diff_note)}</div>`);
+      }
+      if (!t.passed && t.thinking_nudge) {
+        bodyParts.push(`<div class="step-failed-nudge"><strong>Gợi ý tư duy:</strong> ${escapeHtml(t.thinking_nudge)}</div>`);
+      }
+      if (t.stderr) {
+        bodyParts.push(
+          `<div class="test-io-box"><div class="test-io-label">Stderr / Runtime Error</div><pre class="test-io-pre">${escapeHtml(t.stderr)}</pre></div>`
+        );
+      }
+      if (t.show_io && t.input_preview != null) {
+        bodyParts.push(`
+          <div class="test-io-grid">
+            <div class="test-io-box">
+              <div class="test-io-label">Input</div>
+              <pre class="test-io-pre">${escapeHtml(t.input_preview)}</pre>
+            </div>
+            <div class="test-io-box">
+              <div class="test-io-label">Expected Output</div>
+              <pre class="test-io-pre">${escapeHtml(t.expected_preview ?? "")}</pre>
+            </div>
+            <div class="test-io-box">
+              <div class="test-io-label">Your Output</div>
+              <pre class="test-io-pre">${escapeHtml(t.actual_preview ?? "")}</pre>
+            </div>
+          </div>
+        `);
+      } else if (!t.show_io) {
+        bodyParts.push(
+          `<div class="diag-item-desc"><em>Test ẩn dữ liệu I/O (Edge/Stress) — dựa vào mục tiêu kiểm thử và gợi ý tư duy ở trên để tự phân tích trường hợp biên.</em></div>`
+        );
+      }
+      body.innerHTML = bodyParts.join("");
+
+      headBtn.addEventListener("click", () => {
+        body.classList.toggle("hidden");
+      });
+
+      row.appendChild(headBtn);
+      row.appendChild(body);
+      dom.sandboxTestsList.appendChild(row);
+    }
+  }
+
+  async function handleSandboxRun(runMode) {
+    if (!state.activeDetail || !state.activeDetail.has_judge || state.sandboxRunning) return;
+    if (!window.PTITSandbox) {
+      showToast("Chưa nạp được động cơ Sandbox", "", "error");
+      return;
+    }
+
+    const d = state.activeDetail;
+    const code = dom.sandboxCode.value;
+    if (!code || !code.trim()) {
+      showToast("Vui lòng nhập mã nguồn trước khi chấm", "", "error");
+      dom.sandboxCode.focus();
+      return;
+    }
+
+    saveCodeDraft(d.display_id, state.sandboxLang, code);
+    setSandboxBusy(true, runMode === "sample" ? "Đang chạy thử Cơ bản..." : "Đang chấm toàn bộ...");
+
+    try {
+      const prevUnlocked = !isSpoilerLockedFor(d);
+      const res = await window.PTITSandbox.runSubmission({
+        mode: state.mode,
+        displayId: d.display_id,
+        language: state.sandboxLang,
+        code,
+        runMode,
+        timeLimitMs: d.time_limit || 1000,
+        judgeBundle: state.activeJudge,
+        onProgress: (msg) => setSandboxBusy(true, msg),
+      });
+
+      state.lastRunResult = res;
+
+      // Sync progress (API mode persists on server; static mode persists in localStorage)
+      if (runMode === "full") {
+        if (state.mode === "api") {
+          const newBest = Number(res.best_score ?? Math.max(d.progress?.best_score || 0, res.score || 0));
+          const newUnlock = Boolean(res.hint_unlocked || newBest >= 30);
+          const newStatus = res.progress_status || d.progress?.status || "todo";
+
+          d.best_score = newBest;
+          d.hint_unlocked = newUnlock;
+          d.progress = {
+            ...(d.progress || {}),
+            status: newStatus,
+            best_score: newBest,
+            hint_unlocked: newUnlock,
+          };
+          if (newUnlock && state.activeJudge) {
+            if (res.reference_code) state.activeJudge.reference_code = res.reference_code;
+            if (res.edge_case_checklist?.length) state.activeJudge.edge_case_checklist = res.edge_case_checklist;
+            if (res.optimization_roadmap) state.activeJudge.optimization_roadmap = res.optimization_roadmap;
+            state.activeJudge.hint_unlocked = true;
+            state.activeJudge.best_score = newBest;
+          }
+          const row = state.problems.find((p) => p.display_id === d.display_id);
+          if (row) {
+            row.status = newStatus;
+            row.best_score = newBest;
+            row.hint_unlocked = newUnlock;
+          }
+          if (window.PTITSprint) window.PTITSprint.recordDoneStatus(d.display_id, newStatus);
+          updateStatusUI(newStatus);
+          await loadMeta();
+          renderCatalog();
+          if (state.drawerOpen) renderQuickDrawer();
+        } else {
+          const cur = getStaticProgressFor(d.display_id);
+          const newBest = Math.max(cur.best_score || 0, Number(res.score || 0));
+          const newUnlock = Boolean(cur.hint_unlocked || res.score >= 30 || newBest >= 30);
+          let newStatus = cur.status;
+          if (res.score >= 100) newStatus = "done";
+          else if (res.score > 0 && cur.status === "todo") newStatus = "doing";
+
+          await saveProgress({
+            status: newStatus,
+            best_score: newBest,
+            hint_unlocked: newUnlock,
+          });
+        }
+
+        const nowUnlocked = !isSpoilerLockedFor(d);
+        if (!prevUnlocked && nowUnlocked) {
+          showToast("Đã mở khóa Gợi ý tối ưu!", `Đạt ${res.score}% điểm (≥ 30%)`, "success");
+        } else if (res.score >= 100) {
+          showToast(`Chúc mừng ${d.display_id}: 100% AC!`, "Vượt qua đủ 3 tầng kiểm thử", "success");
+        }
+      }
+
+      updateSandboxMilestoneUI(d, res.tier_scores);
+      renderSandboxResults(res);
+      renderSpoiler(d);
+    } catch (err) {
+      showToast("Lỗi khi chạy Sandbox", err.message || String(err), "error");
+    } finally {
+      setSandboxBusy(false);
+    }
+  }
+
+  async function unlockSpoilerManually() {
+    if (!state.activeDetail) return;
+    const ok = window.confirm(
+      "Mở khóa thủ công hộp Tư duy & Hướng solve tối ưu cho bài này trước khi đạt 30% điểm?"
+    );
+    if (!ok) return;
+    try {
+      await saveProgress({ hint_unlocked: true });
+      if (state.mode === "api" && window.PTITSandbox) {
+        state.activeJudge = await window.PTITSandbox.loadJudgeBundle(
+          "api",
+          state.activeDetail.display_id,
+          true
+        );
+      }
+      updateSandboxMilestoneUI(state.activeDetail, state.lastRunResult?.tier_scores || null);
+      renderSpoiler(state.activeDetail);
+      setSpoilerState(true);
+      showToast("Đã mở khóa gợi ý tối ưu", state.activeDetail.display_id, "info");
+    } catch (err) {
+      showToast("Không thể mở khóa", err.message, "error");
+    }
+  }
+
   function renderSpoiler(d) {
     setSpoilerState(false);
     const a = d.analysis;
+    const judge = state.activeJudge;
+    const locked = isSpoilerLockedFor(d);
+    const best = Number(d.progress?.best_score ?? d.best_score ?? 0);
+
+    dom.sectionSolution.classList.toggle("is-locked", locked);
+    dom.sectionSolution.classList.toggle("is-unlocked", !locked && Boolean(d.has_judge && d.oj_visible === false));
+
+    if (locked) {
+      const pctToUnlock = Math.min(100, Math.round((best / 30) * 100));
+      dom.spoilerHeading.textContent = "🔒 Tư duy & Hướng solve tối ưu (Đang khóa)";
+      dom.spoilerSubtitle.textContent = `Đạt tối thiểu 30% điểm (vượt nhóm Cơ bản) để mở khóa — Hiện tại: ${best}% / 30%`;
+      dom.spoilerBtnLabel.textContent = `Bước 1 (${best}/30%)`;
+
+      const bfHint = judge?.bruteforce_hint || "Hãy đọc kỹ yêu cầu đầu vào/đầu ra và thử viết lời giải thẳng (bruteforce) để vượt qua 3 test Cơ bản trước.";
+      dom.spoilerBody.innerHTML = `
+        <div class="lock-box">
+          <div class="lock-progress-row">
+            <div class="lock-progress-track">
+              <div class="lock-progress-fill" style="width:${pctToUnlock}%"></div>
+            </div>
+            <span class="lock-progress-label">${best}% / 30%</span>
+          </div>
+          <div class="bruteforce-callout">
+            <strong>Gợi ý Bước 1 — Định hướng Bruteforce ăn mốc 30%</strong>
+            ${escapeHtml(bfHint)}
+          </div>
+          <div class="manual-unlock-row">
+            <span>Gợi ý tối ưu, checklist Edge Cases &amp; lời giải tham khảo sẽ tự mở ngay khi đạt ≥ 30% điểm.</span>
+            <button type="button" class="ghost-btn" id="btn-manual-unlock">Mở khóa thủ công</button>
+          </div>
+        </div>
+      `;
+      $("btn-manual-unlock")?.addEventListener("click", unlockSpoilerManually);
+      renderMathIn(dom.spoilerBody);
+      return;
+    }
+
     if (!a) {
+      dom.spoilerHeading.textContent = "Tư duy & Hướng solve cơ bản";
       dom.spoilerSubtitle.textContent = "Chưa có phân tích tư duy cho bài này.";
       dom.spoilerBody.innerHTML = `<div class="sol-text">Dữ liệu phân tích chưa được cập nhật.</div>`;
       return;
     }
 
-    dom.spoilerSubtitle.textContent = "Mặc định ẩn để bạn tự suy nghĩ trước — nhấn để mở";
+    const isUnlockedSandbox = Boolean(d.has_judge && d.oj_visible === false);
+    dom.spoilerHeading.textContent = isUnlockedSandbox
+      ? "🔓 Tư duy & Hướng solve tối ưu"
+      : "Tư duy & Hướng solve cơ bản";
+    dom.spoilerSubtitle.textContent = isUnlockedSandbox
+      ? `Đã mở khóa (Điểm cao nhất: ${best}%) — Nhấn để xem hướng tối ưu, Checklist Edge Cases & Lời giải tham khảo`
+      : "Mặc định ẩn để bạn tự suy nghĩ trước — nhấn để mở";
+
+    const checklist = Array.isArray(judge?.edge_case_checklist) ? judge.edge_case_checklist : [];
+    const optRoadmap = judge?.optimization_roadmap || "";
+    const refCode = judge?.reference_code || "";
+    const refLang = judge?.reference_lang || "python3";
+
+    const roadmapHtml = optRoadmap
+      ? `<div class="sol-section-label">Lộ trình tối ưu lên 100%</div><div class="sol-text">${escapeHtml(optRoadmap)}</div>`
+      : "";
+
+    const checklistHtml = checklist.length
+      ? `<div class="sol-section-label">Checklist Edge Cases đặc biệt của bài (${checklist.length})</div>
+         <ul class="edge-checklist">${checklist.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : "";
+
+    const refCodeHtml = refCode
+      ? `<div class="ref-code-block">
+           <div class="ref-code-head">
+             <span>Lời giải tham khảo (${escapeHtml(refLang === "python3" ? "Python 3" : refLang)})</span>
+             <div style="display:flex;gap:6px">
+               <button type="button" class="copy-mini-btn" id="btn-toggle-ref-code">${state.refCodeOpen ? "Ẩn code" : "Xem lời giải tham khảo"}</button>
+               <button type="button" class="copy-mini-btn" id="btn-copy-ref-code">Copy</button>
+             </div>
+           </div>
+           <pre class="ref-code-pre${state.refCodeOpen ? "" : " hidden"}" id="ref-code-pre">${escapeHtml(refCode)}</pre>
+         </div>`
+      : "";
+
     dom.spoilerBody.innerHTML = `
       <div class="sol-meta-row">
         <div class="sol-meta-item">
@@ -1230,14 +1866,29 @@
           <div class="sol-meta-val mono">${escapeHtml(a.complexity || "—")}</div>
         </div>
       </div>
-      <div class="sol-section-label">Hướng solve cơ bản</div>
+      <div class="sol-section-label">${isUnlockedSandbox ? "Hướng solve tối ưu" : "Hướng solve cơ bản"}</div>
       <div class="sol-text" id="spoiler-sol-text">${escapeHtml(a.basic_solution || "Chưa có hướng dẫn.")}</div>
+      ${roadmapHtml}
+      ${checklistHtml}
       ${
         a.pitfalls && a.pitfalls.trim()
           ? `<div class="pitfall-callout" id="spoiler-pitfall"><strong>Lưu ý / Bẫy hay gặp</strong>${escapeHtml(a.pitfalls)}</div>`
           : ""
       }
+      ${refCodeHtml}
     `;
+
+    $("btn-toggle-ref-code")?.addEventListener("click", () => {
+      state.refCodeOpen = !state.refCodeOpen;
+      const pre = $("ref-code-pre");
+      const btn = $("btn-toggle-ref-code");
+      if (pre) pre.classList.toggle("hidden", !state.refCodeOpen);
+      if (btn) btn.textContent = state.refCodeOpen ? "Ẩn code" : "Xem lời giải tham khảo";
+    });
+    $("btn-copy-ref-code")?.addEventListener("click", () => {
+      copyToClipboard(refCode, "Đã copy lời giải tham khảo");
+    });
+
     renderMathIn(dom.spoilerBody);
   }
 
@@ -1245,7 +1896,13 @@
     state.spoilerOpen = open;
     dom.spoilerBody.classList.toggle("hidden", !open);
     dom.spoilerToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    dom.spoilerBtnLabel.textContent = open ? "Ẩn gợi ý" : "Hiện gợi ý";
+    const locked = isSpoilerLockedFor(state.activeDetail);
+    if (locked) {
+      const best = Number(state.activeDetail?.progress?.best_score ?? state.activeDetail?.best_score ?? 0);
+      dom.spoilerBtnLabel.textContent = open ? "Thu gọn" : `Bước 1 (${best}/30%)`;
+    } else {
+      dom.spoilerBtnLabel.textContent = open ? "Ẩn gợi ý" : "Hiện gợi ý";
+    }
   }
 
   function renderRelated(list) {
@@ -1301,14 +1958,30 @@
       });
     } else {
       const cur = getStaticProgressFor(displayId);
+      const nextBest =
+        patch.best_score !== undefined
+          ? Math.max(0, Math.min(100, Number(patch.best_score) || 0))
+          : cur.best_score;
+      const nextUnlock =
+        patch.hint_unlocked !== undefined
+          ? Boolean(patch.hint_unlocked || nextBest >= 30)
+          : Boolean(cur.hint_unlocked || nextBest >= 30);
       const next = {
         status: patch.status !== undefined && VALID_STATUSES.has(patch.status) ? patch.status : cur.status,
         bookmarked: patch.bookmarked !== undefined ? Boolean(patch.bookmarked) : cur.bookmarked,
         notes: patch.notes !== undefined ? String(patch.notes) : cur.notes,
+        best_score: nextBest,
+        hint_unlocked: nextUnlock,
         updated_at: new Date().toISOString(),
       };
       const map = { ...state.staticProgress };
-      if (next.status === "todo" && !next.bookmarked && !next.notes.trim()) {
+      if (
+        next.status === "todo" &&
+        !next.bookmarked &&
+        !next.notes.trim() &&
+        !next.best_score &&
+        !next.hint_unlocked
+      ) {
         delete map[displayId];
       } else {
         map[displayId] = next;
@@ -1319,12 +1992,19 @@
 
     if (state.activeDetail && state.activeDetail.display_id === displayId) {
       state.activeDetail.progress = saved;
+      state.activeDetail.best_score = Number(saved.best_score || 0);
+      state.activeDetail.hint_unlocked = Boolean(saved.hint_unlocked || state.activeDetail.best_score >= 30);
     }
     const row = state.problems.find((p) => p.display_id === displayId);
     if (row) {
       row.status = saved.status;
       row.bookmarked = saved.bookmarked;
       row.has_notes = Boolean(saved.notes && saved.notes.trim());
+      row.best_score = Number(saved.best_score || 0);
+      row.hint_unlocked = Boolean(saved.hint_unlocked || row.best_score >= 30);
+    }
+    if (patch.status !== undefined && window.PTITSprint) {
+      window.PTITSprint.recordDoneStatus(displayId, saved.status);
     }
     updateStatusUI(saved.status);
     updateBookmarkUI(saved.bookmarked);
@@ -1339,9 +2019,9 @@
   async function exportProgressJson() {
     let entries = {};
     if (state.mode === "api") {
-      const res = await apiFetch("./api/problems?sort=display_id");
+      const res = await apiFetch("./api/problems?visibility=all&sort=display_id");
       for (const p of res.items || []) {
-        if (p.status !== "todo" || p.bookmarked || p.has_notes) {
+        if (p.status !== "todo" || p.bookmarked || p.has_notes || p.best_score > 0 || p.hint_unlocked) {
           const d = await apiFetch(`./api/problems/${encodeURIComponent(p.display_id)}`);
           entries[p.display_id] = d.progress;
         }
@@ -1350,8 +2030,15 @@
       entries = { ...state.staticProgress };
     }
 
+    const exportPayload = {
+      exported_at: new Date().toISOString(),
+      progress: entries,
+    };
+    if (window.PTITSprint) {
+      exportPayload.sprint = window.PTITSprint.exportConfig();
+    }
     const blob = new Blob(
-      [JSON.stringify({ exported_at: new Date().toISOString(), progress: entries }, null, 2)],
+      [JSON.stringify(exportPayload, null, 2)],
       { type: "application/json" }
     );
     const url = URL.createObjectURL(blob);
@@ -1381,6 +2068,10 @@
               status: VALID_STATUSES.has(val.status) ? val.status : "todo",
               bookmarked: Boolean(val.bookmarked),
               notes: typeof val.notes === "string" ? val.notes : "",
+              best_score: Number.isFinite(Number(val.best_score))
+                ? Math.max(0, Math.min(100, Math.round(Number(val.best_score))))
+                : 0,
+              hint_unlocked: Boolean(val.hint_unlocked || Number(val.best_score || 0) >= 30),
             }),
           });
           count++;
@@ -1389,15 +2080,24 @@
         const nextMap = { ...state.staticProgress };
         for (const [did, val] of Object.entries(map)) {
           if (!val || typeof val !== "object") continue;
+          const bScore = Number.isFinite(Number(val.best_score))
+            ? Math.max(0, Math.min(100, Math.round(Number(val.best_score))))
+            : 0;
           nextMap[did] = {
             status: VALID_STATUSES.has(val.status) ? val.status : "todo",
             bookmarked: Boolean(val.bookmarked),
             notes: typeof val.notes === "string" ? val.notes : "",
+            best_score: bScore,
+            hint_unlocked: Boolean(val.hint_unlocked || bScore >= 30),
             updated_at: val.updated_at || new Date().toISOString(),
           };
           count++;
         }
         saveLocalProgressMap(nextMap);
+      }
+
+      if (parsed?.sprint && window.PTITSprint) {
+        window.PTITSprint.importConfig(parsed.sprint);
       }
 
       await loadMeta();
@@ -1591,6 +2291,64 @@
     // Spoiler toggle
     dom.spoilerToggle.addEventListener("click", () => setSpoilerState(!state.spoilerOpen));
 
+    // Sandbox controls
+    dom.sandboxLang.addEventListener("change", () => {
+      if (state.activeDetail) {
+        saveCodeDraft(state.activeDetail.display_id, state.sandboxLang, dom.sandboxCode.value);
+      }
+      state.sandboxLang = dom.sandboxLang.value || "cpp17";
+      localStorage.setItem(STORAGE_LANG_KEY, state.sandboxLang);
+      if (state.activeDetail) {
+        const draft = getCodeDraft(state.activeDetail.display_id, state.sandboxLang);
+        dom.sandboxCode.value =
+          draft ||
+          (window.PTITSandbox
+            ? window.PTITSandbox.getStarterCode(state.sandboxLang, state.activeDetail.display_id)
+            : "");
+      }
+    });
+
+    dom.btnSandboxTemplate.addEventListener("click", () => {
+      if (!state.activeDetail || !window.PTITSandbox) return;
+      const tpl = window.PTITSandbox.getStarterCode(state.sandboxLang, state.activeDetail.display_id);
+      dom.sandboxCode.value = tpl;
+      saveCodeDraft(state.activeDetail.display_id, state.sandboxLang, tpl);
+      showToast("Đã nạp khung code mẫu", state.sandboxLang.toUpperCase(), "info");
+    });
+
+    dom.btnSandboxClear.addEventListener("click", () => {
+      dom.sandboxCode.value = "";
+      if (state.activeDetail) {
+        saveCodeDraft(state.activeDetail.display_id, state.sandboxLang, "");
+      }
+      dom.sandboxCode.focus();
+    });
+
+    dom.sandboxCode.addEventListener("input", () => {
+      if (!state.activeDetail) return;
+      const did = state.activeDetail.display_id;
+      const lang = state.sandboxLang;
+      clearTimeout(state.draftTimer);
+      state.draftTimer = setTimeout(() => {
+        saveCodeDraft(did, lang, dom.sandboxCode.value);
+      }, 300);
+    });
+
+    // Tab inserts 4 spaces inside the code editor textarea only (no global shortcuts)
+    dom.sandboxCode.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const el = dom.sandboxCode;
+        const start = el.selectionStart;
+        const end = el.selectionEnd;
+        el.value = el.value.substring(0, start) + "    " + el.value.substring(end);
+        el.selectionStart = el.selectionEnd = start + 4;
+      }
+    });
+
+    dom.btnSandboxSample.addEventListener("click", () => handleSandboxRun("sample"));
+    dom.btnSandboxRun.addEventListener("click", () => handleSandboxRun("full"));
+
     // Notes auto-save
     dom.detailNotes.addEventListener("input", () => {
       dom.notesSaveState.textContent = "Đang lưu...";
@@ -1644,6 +2402,14 @@
     applyTheme(localStorage.getItem("ptit_theme") || "dark");
     setCatalogView(state.catalogView);
     bindEvents();
+
+    if (window.PTITSprint) {
+      window.PTITSprint.init({
+        openProblem: (displayId) => openProblem(displayId),
+        applyQuickFilter: (opts) => applySprintQuickFilter(opts),
+        goToCatalog: () => setPage("catalog"),
+      });
+    }
 
     const hasApi = await detectBackendMode();
     if (hasApi) {

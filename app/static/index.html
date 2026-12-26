@@ -31,6 +31,13 @@
         </div>
 
         <div class="topbar-right">
+          <button class="sprint-topbar-pill" id="sprint-topbar-pill" type="button" title="Xem tiến trình nước rút đến 12:00 ngày 30/12">
+            <span class="sprint-pill-dot" id="sprint-pill-dot" aria-hidden="true"></span>
+            <span class="sprint-pill-countdown" id="sprint-pill-countdown">--</span>
+            <span class="sprint-pill-sep hide-sm">·</span>
+            <span class="sprint-pill-today hide-sm" id="sprint-pill-today">Hôm nay 0/0</span>
+          </button>
+
           <div class="ac-meter" id="ac-meter" title="Tiến độ đã AC">
             <span class="ac-meter-text" id="progress-ac-text">0 / 440 AC</span>
             <div class="ac-meter-track">
@@ -79,6 +86,126 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M7 12h14"/><path d="M11 18h10"/></svg>
                 <span>Lộ trình</span>
               </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Adaptive Sprint Progress & Distribution Panel (Target: 12:00 30/12) -->
+        <section class="sprint-panel" id="sprint-panel" aria-label="Tiến trình nước rút đến 12:00 ngày 30/12">
+          <div class="sprint-head">
+            <div class="sprint-head-left">
+              <div class="sprint-title-row">
+                <h2 class="sprint-title" id="sprint-title">Tiến trình nước rút → 12:00 ngày 30/12</h2>
+                <span class="sprint-status-badge" id="sprint-status-badge">Đang tính...</span>
+              </div>
+              <div class="sprint-countdown-row">
+                <span class="sprint-countdown-clock" id="sprint-countdown-clock">-- ngày · -- giờ · -- phút</span>
+                <span class="sprint-countdown-meta" id="sprint-countdown-meta"></span>
+              </div>
+            </div>
+
+            <div class="sprint-head-actions">
+              <button class="btn-primary sprint-next-btn" id="btn-sprint-next" type="button" title="Mở ngay bài chưa AC tiếp theo theo thứ tự tối ưu">
+                <span>Làm bài tiếp theo →</span>
+              </button>
+              <button class="ghost-btn" id="btn-sprint-toggle" type="button" aria-expanded="true">
+                <span id="sprint-toggle-label">Thu gọn</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sprint-summary-bar" id="sprint-summary-bar">
+            <div class="sprint-bar-meta">
+              <span id="sprint-overall-text"><strong>0 / 0</strong> bài đã AC (0%)</span>
+              <span id="sprint-today-inline">Hôm nay: <strong>0 / 0</strong></span>
+            </div>
+            <div class="sprint-track-outer" title="Thanh tiến độ thực tế so với mốc thời gian đã trôi qua">
+              <div class="sprint-track-actual" id="sprint-overall-fill" style="width: 0%"></div>
+              <div class="sprint-track-pace" id="sprint-pace-marker" style="left: 0%" title="Mốc tiến độ kỳ vọng theo thời gian"></div>
+            </div>
+          </div>
+
+          <div class="sprint-body" id="sprint-body">
+            <div class="sprint-controls-row">
+              <div class="sprint-control-group">
+                <span class="sprint-ctrl-label">Mục tiêu:</span>
+                <div class="sprint-seg" id="sprint-scope-seg" role="group" aria-label="Phạm vi mục tiêu Sprint">
+                  <button class="sprint-seg-btn active" data-scope="all" type="button">Tất cả <span class="cnt" id="sprint-cnt-all">0</span></button>
+                  <button class="sprint-seg-btn" data-scope="open" type="button">Đang mở OJ <span class="cnt" id="sprint-cnt-open">0</span></button>
+                  <button class="sprint-seg-btn" data-scope="hidden" type="button">Bị ẩn <span class="cnt" id="sprint-cnt-hidden">0</span></button>
+                </div>
+                <label class="sprint-check" title="Bỏ qua các bài trùng đề để chỉ tính số bài độc lập">
+                  <input type="checkbox" id="sprint-exclude-dups" />
+                  <span>Chỉ tính bài độc lập</span>
+                </label>
+              </div>
+
+              <div class="sprint-control-group">
+                <select id="sprint-weight-mode" class="clean-select clean-select-sm" aria-label="Cách phân bổ bài">
+                  <option value="effort">Phân bổ theo độ khó (Khuyên dùng)</option>
+                  <option value="count">Chia đều theo số lượng bài</option>
+                </select>
+                <div class="sprint-deadline-box" title="Chỉnh mốc thời gian đích nếu cần">
+                  <label for="sprint-deadline-input" class="sprint-ctrl-label">Đích:</label>
+                  <input type="datetime-local" id="sprint-deadline-input" class="sprint-dt-input" />
+                  <button class="ghost-btn sprint-mini-btn" id="btn-sprint-reset-deadline" type="button" title="Đặt lại về 12:00 ngày 30/12">30/12 12:00</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sprint-metrics-grid">
+              <div class="sprint-metric-card">
+                <div class="sprint-metric-label">KPI Hôm nay</div>
+                <div class="sprint-metric-val" id="sprint-kpi-today">0 / 0 bài</div>
+                <div class="sprint-mini-track"><div class="sprint-mini-fill" id="sprint-today-fill" style="width: 0%"></div></div>
+                <div class="sprint-metric-sub" id="sprint-kpi-today-sub">Còn 0 bài hôm nay</div>
+              </div>
+
+              <div class="sprint-metric-card">
+                <div class="sprint-metric-label">Còn lại toàn Sprint</div>
+                <div class="sprint-metric-val" id="sprint-kpi-remaining">0 bài</div>
+                <div class="sprint-metric-sub" id="sprint-kpi-effort-sub">Ước tính -- giờ cày</div>
+              </div>
+
+              <div class="sprint-metric-card">
+                <div class="sprint-metric-label">Nhịp cần đạt</div>
+                <div class="sprint-metric-val" id="sprint-kpi-pace">-- bài/ngày</div>
+                <div class="sprint-metric-sub" id="sprint-kpi-pace-sub">-- bài/giờ còn lại</div>
+              </div>
+
+              <div class="sprint-metric-card">
+                <div class="sprint-metric-label">Cộng dồn &amp; Dự báo</div>
+                <div class="sprint-metric-val" id="sprint-kpi-forecast">--</div>
+                <div class="sprint-metric-sub" id="sprint-kpi-forecast-sub">Chỉnh mức từng ngày bên dưới để cộng dồn</div>
+              </div>
+            </div>
+
+            <div class="sprint-levels-row" id="sprint-levels-row"></div>
+
+            <div class="sprint-advisory hidden" id="sprint-advisory"></div>
+
+            <div class="sprint-schedule-section">
+              <div class="sprint-schedule-head">
+                <div>
+                  <h3 class="sprint-sub-heading">Phân bổ theo ngày &amp; Cộng dồn linh hoạt</h3>
+                  <p class="sprint-schedule-hint">Chọn sức cày từng ngày — ngày <strong>Nghỉ (0×)</strong> hoặc <strong>Bận (0.5×)</strong> sẽ tự động cộng dồn bài sang các ngày còn lại.</p>
+                </div>
+                <div class="sprint-presets">
+                  <button class="ghost-btn sprint-mini-btn" id="btn-preset-balanced" type="button" title="Phân bổ mặc định theo quỹ giờ từng ngày">Cân bằng tự động</button>
+                  <button class="ghost-btn sprint-mini-btn" id="btn-preset-early" type="button" title="Dồn xong 100% trước nửa đêm 29/12, giữ sáng 30/12 để dự phòng">Về đích sớm 29/12</button>
+                  <button class="ghost-btn sprint-mini-btn" id="btn-preset-busy-today" type="button" title="Giảm tải hôm nay xuống 0.5x và dồn sang các ngày sau">Hôm nay bận (dồn mai)</button>
+                </div>
+              </div>
+
+              <div class="sprint-days-grid" id="sprint-days-grid"></div>
+            </div>
+
+            <div class="sprint-footer-strip">
+              <div class="sprint-strategy-text" id="sprint-strategy-text"></div>
+              <div class="sprint-footer-actions">
+                <button class="btn-outline sprint-mini-btn" id="btn-sprint-filter-todo" type="button">Lọc bài chưa AC</button>
+                <button class="btn-outline sprint-mini-btn hidden" id="btn-sprint-filter-review" type="button">Bài cần ôn lại (<span id="sprint-review-cnt">0</span>)</button>
+              </div>
             </div>
           </div>
         </section>
@@ -296,13 +423,102 @@
               </section>
             </div>
 
-            <!-- Collapsible Solution Guide (Spoiler) -->
+            <!-- Interactive Tiered Sandbox & Coaching Panel (Shown for problems with Judge Suite) -->
+            <section class="sandbox-panel hidden" id="section-sandbox">
+              <div class="sandbox-head">
+                <div class="sandbox-head-left">
+                  <h2 class="panel-heading">Sandbox Chấm Code &amp; Kiểm Tra Case Đặc Biệt</h2>
+                  <span class="sandbox-engine-badge" id="sandbox-engine-badge">Sandbox</span>
+                </div>
+                <div class="sandbox-head-controls">
+                  <select id="sandbox-lang" class="clean-select clean-select-sm" aria-label="Chọn ngôn ngữ lập trình">
+                    <option value="cpp17">C++17 (g++)</option>
+                    <option value="python3">Python 3</option>
+                    <option value="c">C (gcc)</option>
+                  </select>
+                  <button class="ghost-btn" id="btn-sandbox-template" type="button" title="Chèn khung code mẫu">Mẫu code</button>
+                  <button class="ghost-btn" id="btn-sandbox-clear" type="button" title="Xóa nội dung trong khung code">Xóa</button>
+                </div>
+              </div>
+
+              <!-- Milestone & Tier Score Bar -->
+              <div class="sandbox-milestones">
+                <div class="sandbox-milestone-top">
+                  <span class="sandbox-best-pill" id="sandbox-best-pill">Điểm cao nhất: 0 / 100</span>
+                  <span class="sandbox-unlock-pill locked" id="sandbox-unlock-pill">🔒 Đạt ≥ 30% để mở khóa gợi ý tối ưu</span>
+                </div>
+
+                <div class="milestone-track-wrap">
+                  <div class="milestone-track">
+                    <div class="milestone-fill" id="sandbox-progress-fill" style="width: 0%"></div>
+                    <span class="milestone-tick" style="left: 30%" title="Mốc 30%: Mở khóa gợi ý tối ưu"></span>
+                    <span class="milestone-tick" style="left: 70%" title="Mốc 70%: Vượt qua Cơ bản + Edge Cases"></span>
+                  </div>
+                  <div class="milestone-labels">
+                    <span>0%</span>
+                    <span style="left: 30%">30% Mở gợi ý</span>
+                    <span style="left: 70%">70% Edge Cases</span>
+                    <span class="milestone-end">100% AC</span>
+                  </div>
+                </div>
+
+                <div class="tier-mini-grid">
+                  <div class="tier-mini-card tier-basic" id="sandbox-tier-basic">
+                    <div class="tier-mini-name">Cơ bản (Bruteforce)</div>
+                    <div class="tier-mini-val">0 / 30</div>
+                  </div>
+                  <div class="tier-mini-card tier-edge" id="sandbox-tier-edge">
+                    <div class="tier-mini-name">Edge Cases</div>
+                    <div class="tier-mini-val">0 / 40</div>
+                  </div>
+                  <div class="tier-mini-card tier-stress" id="sandbox-tier-stress">
+                    <div class="tier-mini-name">Giới hạn lớn (Stress)</div>
+                    <div class="tier-mini-val">0 / 30</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Code Editor -->
+              <div class="sandbox-editor-wrap">
+                <textarea
+                  id="sandbox-code"
+                  class="sandbox-editor"
+                  rows="13"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  placeholder="Viết hoặc dán mã nguồn C++17 / Python 3 / C của bạn tại đây..."
+                ></textarea>
+              </div>
+
+              <!-- Action Bar -->
+              <div class="sandbox-actions">
+                <div class="sandbox-action-btns">
+                  <button class="btn-outline" id="btn-sandbox-sample" type="button">Chạy thử Cơ bản (30%)</button>
+                  <button class="btn-primary" id="btn-sandbox-run" type="button">Chấm toàn bộ (10 test phân tầng)</button>
+                </div>
+                <div class="sandbox-run-status hidden" id="sandbox-run-status" aria-live="polite"></div>
+              </div>
+
+              <!-- Results & Capability Coaching Area -->
+              <div class="sandbox-result-area hidden" id="sandbox-result-area">
+                <div class="sandbox-verdict-banner" id="sandbox-verdict-banner"></div>
+                <div class="sandbox-ce-box hidden" id="sandbox-ce-box"></div>
+                <div class="sandbox-diagnosis-grid" id="sandbox-diagnosis"></div>
+                <div class="sandbox-tests-wrap">
+                  <div class="sandbox-tests-head">Chi tiết từng bộ test phân tầng</div>
+                  <div class="sandbox-tests-list" id="sandbox-tests-list"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Collapsible Solution Guide (Spoiler / Progressive Unlock) -->
             <section class="spoiler-panel" id="section-solution">
               <button class="spoiler-trigger" id="spoiler-toggle" type="button" aria-expanded="false">
                 <div class="spoiler-trigger-left">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                   <div>
-                    <div class="spoiler-heading">Tư duy &amp; Hướng solve cơ bản</div>
+                    <div class="spoiler-heading" id="spoiler-heading">Tư duy &amp; Hướng solve cơ bản</div>
                     <div class="spoiler-hint" id="spoiler-subtitle">Nhấn để mở gợi ý phân tích</div>
                   </div>
                 </div>
@@ -357,6 +573,8 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
+  <script src="./sandbox.js"></script>
+  <script src="./sprint.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
