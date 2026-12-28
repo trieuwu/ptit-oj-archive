@@ -166,10 +166,14 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
             pa.is_duplicate_of,
             pa.oj_visible,
             pa.oj_checked_at,
+            pa.oj_error,
+            pa.oj_error_note,
             pa.updated_at AS analysis_updated_at,
             up.status AS progress_status,
             up.bookmarked AS progress_bookmarked,
             up.notes AS progress_notes,
+            up.user_error AS progress_user_error,
+            up.user_error_note AS progress_user_error_note,
             up.updated_at AS progress_updated_at
         FROM problems p
         LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
@@ -186,6 +190,12 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
         is_dup_of = (r["is_duplicate_of"] or "").strip() or None
         level = r["level"]
         level_rank = int(r["level_rank"]) if r["level_rank"] is not None else LEVEL_RANK_MAP.get(level or "", 99)
+
+        raw_user_error = r["progress_user_error"]
+        user_error = None if raw_user_error is None else bool(raw_user_error)
+        user_error_note = (r["progress_user_error_note"] or "").strip()
+        sys_oj_error = bool(r["oj_error"])
+        effective_error = user_error if user_error is not None else sys_oj_error
 
         result.append(
             {
@@ -214,6 +224,11 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
                 "is_duplicate_of": is_dup_of,
                 "oj_visible": bool(1 if r["oj_visible"] is None else r["oj_visible"]),
                 "oj_checked_at": r["oj_checked_at"],
+                "oj_error": effective_error,
+                "system_oj_error": sys_oj_error,
+                "oj_error_note": (r["oj_error_note"] or "").strip(),
+                "user_error": user_error,
+                "user_error_note": user_error_note,
                 "analysis_updated_at": r["analysis_updated_at"],
                 "status": status,
                 "bookmarked": bool(r["progress_bookmarked"]),
@@ -247,6 +262,9 @@ class ProgressUpdateRequest(BaseModel):
     status: Optional[Literal["todo", "doing", "done", "review"]] = None
     bookmarked: Optional[bool] = None
     notes: Optional[str] = Field(default=None, max_length=50000)
+    user_error: Optional[bool] = None
+    clear_user_error: Optional[bool] = None
+    user_error_note: Optional[str] = Field(default=None, max_length=10000)
 
 
 @app.get("/api/health")
@@ -276,7 +294,7 @@ def api_health() -> Dict[str, Any]:
 
 @app.get("/api/meta")
 def api_meta(
-    visibility: str = Query(default="all", description="open | hidden | all"),
+    visibility: str = Query(default="all", description="open | error | hidden | all"),
 ) -> Dict[str, Any]:
     cfg = get_ptit_config()
     conn = get_db_connection(readonly=True)
@@ -286,12 +304,15 @@ def api_meta(
         conn.close()
 
     total_all_db = len(all_rows)
-    open_count = sum(1 for r in all_rows if r["oj_visible"])
-    hidden_count = total_all_db - open_count
+    open_count = sum(1 for r in all_rows if r["oj_visible"] and not r["oj_error"])
+    error_count = sum(1 for r in all_rows if r["oj_error"])
+    hidden_count = sum(1 for r in all_rows if not r["oj_visible"])
 
     vis_norm = (visibility or "all").strip().lower()
     if vis_norm == "open":
-        rows = [r for r in all_rows if r["oj_visible"]]
+        rows = [r for r in all_rows if r["oj_visible"] and not r["oj_error"]]
+    elif vis_norm == "error":
+        rows = [r for r in all_rows if r["oj_error"]]
     elif vis_norm == "hidden":
         rows = [r for r in all_rows if not r["oj_visible"]]
     else:
@@ -365,6 +386,7 @@ def api_meta(
         "total_problems": total_problems,
         "total_all_db": total_all_db,
         "open_count": open_count,
+        "error_count": error_count,
         "hidden_count": hidden_count,
         "unique_problems": total_problems - duplicate_count,
         "analyzed_problems": analyzed_problems,
@@ -397,7 +419,7 @@ def api_problems(
     status: Optional[str] = Query(default=None, description="Progress status filter"),
     bookmarked: Optional[bool] = Query(default=None, description="Bookmarked filter"),
     hide_duplicates: bool = Query(default=False, description="Hide duplicate problems"),
-    visibility: str = Query(default="all", description="open | hidden | all"),
+    visibility: str = Query(default="all", description="open | error | hidden | all"),
     sort: str = Query(default="level_asc", description="Sort order"),
 ) -> Dict[str, Any]:
     cfg = get_ptit_config()
@@ -411,7 +433,9 @@ def api_problems(
 
     vis_norm = (visibility or "all").strip().lower()
     if vis_norm == "open":
-        rows = [r for r in all_rows if r["oj_visible"]]
+        rows = [r for r in all_rows if r["oj_visible"] and not r["oj_error"]]
+    elif vis_norm == "error":
+        rows = [r for r in all_rows if r["oj_error"]]
     elif vis_norm == "hidden":
         rows = [r for r in all_rows if not r["oj_visible"]]
     else:
@@ -478,6 +502,8 @@ def api_problems(
                 r["core_pattern"] or "",
                 r["basic_solution"] or "",
                 r["cluster_name"] or "",
+                r["oj_error_note"] or "",
+                r["user_error_note"] or "",
                 " ".join(r["new_tags"]),
                 " ".join(r["old_tags"]),
             ]
@@ -555,6 +581,11 @@ def api_problems(
             "is_duplicate_of": r["is_duplicate_of"],
             "oj_visible": r["oj_visible"],
             "oj_checked_at": r["oj_checked_at"],
+            "oj_error": r["oj_error"],
+            "system_oj_error": r["system_oj_error"],
+            "oj_error_note": r["oj_error_note"],
+            "user_error": r["user_error"],
+            "user_error_note": r["user_error_note"],
             "status": r["status"],
             "bookmarked": r["bookmarked"],
             "has_notes": r["has_notes"],
@@ -595,10 +626,14 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
                 pa.is_duplicate_of,
                 pa.oj_visible,
                 pa.oj_checked_at,
+                pa.oj_error,
+                pa.oj_error_note,
                 pa.updated_at AS analysis_updated_at,
                 up.status AS progress_status,
                 up.bookmarked AS progress_bookmarked,
                 up.notes AS progress_notes,
+                up.user_error AS progress_user_error,
+                up.user_error_note AS progress_user_error_note,
                 up.updated_at AS progress_updated_at
             FROM problems p
             LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
@@ -763,6 +798,12 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         else None
     )
 
+    raw_user_error = row["progress_user_error"]
+    user_error_val = None if raw_user_error is None else bool(raw_user_error)
+    user_error_note_val = (row["progress_user_error_note"] or "").strip()
+    sys_oj_error_val = bool(row["oj_error"])
+    effective_error_val = user_error_val if user_error_val is not None else sys_oj_error_val
+
     return {
         "id": row["id"],
         "display_id": canonical_did,
@@ -795,6 +836,11 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         "is_duplicate_of": is_dup_of,
         "oj_visible": bool(1 if row["oj_visible"] is None else row["oj_visible"]),
         "oj_checked_at": row["oj_checked_at"],
+        "oj_error": effective_error_val,
+        "system_oj_error": sys_oj_error_val,
+        "oj_error_note": (row["oj_error_note"] or "").strip(),
+        "user_error": user_error_val,
+        "user_error_note": user_error_note_val,
         "duplicate_of_info": duplicate_of_info,
         "analysis": analysis_obj,
         "related_problems": related_problems,
@@ -802,6 +848,8 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
             "status": status,
             "bookmarked": bool(row["progress_bookmarked"]),
             "notes": row["progress_notes"] or "",
+            "user_error": user_error_val,
+            "user_error_note": user_error_note_val,
             "updated_at": row["progress_updated_at"],
         },
     }
@@ -820,34 +868,47 @@ def api_update_progress(display_id: str, payload: ProgressUpdateRequest) -> Dict
         canonical_did = prob["display_id"]
 
         existing = conn.execute(
-            "SELECT status, bookmarked, notes FROM user_progress WHERE display_id = ?",
+            "SELECT status, bookmarked, notes, user_error, user_error_note FROM user_progress WHERE display_id = ?",
             (canonical_did,),
         ).fetchone()
 
         cur_status = existing["status"] if existing and existing["status"] in VALID_STATUSES else "todo"
         cur_bookmarked = int(existing["bookmarked"]) if existing else 0
         cur_notes = existing["notes"] if existing and existing["notes"] is not None else ""
+        cur_user_error = existing["user_error"] if existing else None
+        cur_user_error_note = existing["user_error_note"] if existing and existing["user_error_note"] is not None else ""
 
         new_status = payload.status if payload.status is not None else cur_status
         new_bookmarked = int(payload.bookmarked) if payload.bookmarked is not None else cur_bookmarked
         new_notes = payload.notes if payload.notes is not None else cur_notes
+        if payload.clear_user_error:
+            new_user_error = None
+        elif payload.user_error is not None:
+            new_user_error = 1 if payload.user_error else 0
+        else:
+            new_user_error = cur_user_error
+        new_user_error_note = (
+            payload.user_error_note if payload.user_error_note is not None else cur_user_error_note
+        )
 
         conn.execute(
             """
-            INSERT INTO user_progress (display_id, status, bookmarked, notes, updated_at)
-            VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+            INSERT INTO user_progress (display_id, status, bookmarked, notes, user_error, user_error_note, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
             ON CONFLICT(display_id) DO UPDATE SET
                 status = excluded.status,
                 bookmarked = excluded.bookmarked,
                 notes = excluded.notes,
+                user_error = excluded.user_error,
+                user_error_note = excluded.user_error_note,
                 updated_at = CURRENT_TIMESTAMP
             """,
-            (canonical_did, new_status, new_bookmarked, new_notes),
+            (canonical_did, new_status, new_bookmarked, new_notes, new_user_error, new_user_error_note),
         )
         conn.commit()
 
         updated = conn.execute(
-            "SELECT display_id, status, bookmarked, notes, updated_at FROM user_progress WHERE display_id = ?",
+            "SELECT display_id, status, bookmarked, notes, user_error, user_error_note, updated_at FROM user_progress WHERE display_id = ?",
             (canonical_did,),
         ).fetchone()
     finally:
@@ -858,6 +919,8 @@ def api_update_progress(display_id: str, payload: ProgressUpdateRequest) -> Dict
         "status": updated["status"],
         "bookmarked": bool(updated["bookmarked"]),
         "notes": updated["notes"] or "",
+        "user_error": None if updated["user_error"] is None else bool(updated["user_error"]),
+        "user_error_note": updated["user_error_note"] or "",
         "updated_at": updated["updated_at"],
     }
 

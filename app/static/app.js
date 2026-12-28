@@ -40,11 +40,12 @@
       status: "",
       bookmarked: null,
       hide_duplicates: false,
-      visibility: "open", // "open" | "hidden" | "all"
+      visibility: "open", // "open" | "error" | "hidden" | "all"
       sort: "level_asc",
     },
     spoilerOpen: false,
     notesTimer: null,
+    errorNoteTimer: null,
     searchTimer: null,
     detailReqSeq: 0,
   };
@@ -92,6 +93,8 @@
     navPosition: $("nav-position"),
     statusSegmented: $("status-segmented"),
     btnBookmark: $("btn-bookmark"),
+    btnFlagError: $("btn-flag-error"),
+    btnFlagErrorLabel: $("btn-flag-error-label"),
     btnCopySubmitUrl: $("btn-copy-submit-url"),
     btnOpenSubmitUrl: $("btn-open-submit-url"),
 
@@ -103,6 +106,7 @@
     detailEmpty: $("detail-empty"),
     btnEmptyBack: $("btn-empty-back"),
     detailContent: $("detail-content"),
+    errorOjBanner: $("error-oj-banner"),
     hiddenOjBanner: $("hidden-oj-banner"),
     duplicateBanner: $("duplicate-banner"),
     detailTopicPill: $("detail-topic-pill"),
@@ -317,8 +321,25 @@
       status: entry && VALID_STATUSES.has(entry.status) ? entry.status : "todo",
       bookmarked: Boolean(entry && entry.bookmarked),
       notes: entry && typeof entry.notes === "string" ? entry.notes : "",
+      user_error:
+        entry && typeof entry.user_error === "boolean" ? entry.user_error : null,
+      user_error_note:
+        entry && typeof entry.user_error_note === "string" ? entry.user_error_note : "",
       updated_at: entry ? entry.updated_at || null : null,
     };
+  }
+
+  function resolveEffectiveError(problem, prog) {
+    const uErr = prog && typeof prog.user_error === "boolean" ? prog.user_error : null;
+    if (uErr !== null) return uErr;
+    return Boolean(problem.system_oj_error ?? problem.oj_error);
+  }
+
+  function composeErrorNote(systemNote, userNote) {
+    const s = String(systemNote || "").trim();
+    const u = String(userNote || "").trim();
+    if (u && s) return `Ghi chú của bạn: ${u} · Hệ thống: ${s}`;
+    return u || s;
   }
 
   function normalizeStaticProblem(raw, baseUrl) {
@@ -380,6 +401,9 @@
       is_duplicate_of: isDupOf,
       oj_visible: raw.oj_visible === undefined ? true : Boolean(raw.oj_visible),
       oj_checked_at: raw.oj_checked_at || null,
+      system_oj_error: Boolean(raw.oj_error),
+      oj_error: Boolean(raw.oj_error),
+      oj_error_note: String(raw.oj_error_note || "").trim(),
       submit_url: raw.submit_url || `${baseUrl}/problem/${displayId}`,
       description: raw.description || "",
       input_description: raw.input_description || "",
@@ -402,7 +426,15 @@
           }
         : null,
       _searchHaystack: stripAccents(
-        [displayId, raw.title || "", mainTopic || "", corePattern || "", basicSolution || "", ...tags].join(" ")
+        [
+          displayId,
+          raw.title || "",
+          mainTopic || "",
+          corePattern || "",
+          basicSolution || "",
+          raw.oj_error_note || "",
+          ...tags,
+        ].join(" ")
       ),
     };
   }
@@ -423,18 +455,37 @@
     state.staticProgress = loadLocalProgressMap();
   }
 
+  function withStaticOverlay(list) {
+    return list.map((p) => {
+      const prog = getStaticProgressFor(p.display_id);
+      const effErr = resolveEffectiveError(p, prog);
+      return {
+        ...p,
+        oj_error: effErr,
+        user_error: prog.user_error,
+        user_error_note: prog.user_error_note,
+        status: prog.status,
+        bookmarked: prog.bookmarked,
+        has_notes: Boolean(prog.notes && prog.notes.trim()),
+      };
+    });
+  }
+
   function filterByVisibility(list) {
     const vis = state.filters.visibility || "open";
-    if (vis === "open") return list.filter((p) => p.oj_visible !== false);
+    if (vis === "open") return list.filter((p) => p.oj_visible !== false && !p.oj_error);
+    if (vis === "error") return list.filter((p) => Boolean(p.oj_error));
     if (vis === "hidden") return list.filter((p) => p.oj_visible === false);
     return list;
   }
 
   function computeStaticMeta() {
-    const totalAllDb = state.staticDataset.length;
-    const openCount = state.staticDataset.filter((p) => p.oj_visible !== false).length;
-    const hiddenCount = totalAllDb - openCount;
-    const scoped = filterByVisibility(state.staticDataset);
+    const overlaid = withStaticOverlay(state.staticDataset);
+    const totalAllDb = overlaid.length;
+    const openCount = overlaid.filter((p) => p.oj_visible !== false && !p.oj_error).length;
+    const errorCount = overlaid.filter((p) => Boolean(p.oj_error)).length;
+    const hiddenCount = overlaid.filter((p) => p.oj_visible === false).length;
+    const scoped = filterByVisibility(overlaid);
 
     const totalProblems = scoped.length;
     let analyzedCount = 0;
@@ -484,6 +535,7 @@
       total_problems: totalProblems,
       total_all_db: totalAllDb,
       open_count: openCount,
+      error_count: errorCount,
       hidden_count: hiddenCount,
       analyzed_problems: analyzedCount,
       duplicate_count: duplicateCount,
@@ -501,17 +553,10 @@
     const f = state.filters;
     const tokens = f.q.trim() ? stripAccents(f.q.trim()).split(/\s+/).filter(Boolean) : [];
     const selectedTagLower = f.tag ? f.tag.toLowerCase() : "";
-    const scoped = filterByVisibility(state.staticDataset);
+    const overlaid = withStaticOverlay(state.staticDataset);
+    const scoped = filterByVisibility(overlaid);
 
-    let items = scoped.map((p) => {
-      const prog = getStaticProgressFor(p.display_id);
-      return {
-        ...p,
-        status: prog.status,
-        bookmarked: prog.bookmarked,
-        has_notes: Boolean(prog.notes && prog.notes.trim()),
-      };
-    });
+    let items = scoped;
 
     if (f.hide_duplicates) items = items.filter((p) => !p.is_duplicate_of);
     if (f.level) items = items.filter((p) => p.level === f.level);
@@ -520,7 +565,14 @@
     if (selectedTagLower) items = items.filter((p) => (p.tags || []).some((t) => t.toLowerCase() === selectedTagLower));
     if (f.status) items = items.filter((p) => p.status === f.status);
     if (f.bookmarked === true) items = items.filter((p) => p.bookmarked);
-    if (tokens.length) items = items.filter((p) => tokens.every((tok) => p._searchHaystack.includes(tok)));
+    if (tokens.length) {
+      items = items.filter((p) => {
+        const hay = p.user_error_note
+          ? `${p._searchHaystack} ${stripAccents(p.user_error_note)}`
+          : p._searchHaystack;
+        return tokens.every((tok) => hay.includes(tok));
+      });
+    }
 
     const sortKey = f.sort || "level_asc";
     if (sortKey === "level_desc") {
@@ -596,7 +648,16 @@
       duplicateOfInfo = { display_id: p.is_duplicate_of, title: target ? target.title : "" };
     }
 
-    return { ...p, progress: prog, duplicate_of_info: duplicateOfInfo, related_problems: related };
+    const effErr = resolveEffectiveError(p, prog);
+    return {
+      ...p,
+      oj_error: effErr,
+      user_error: prog.user_error,
+      user_error_note: prog.user_error_note,
+      progress: prog,
+      duplicate_of_info: duplicateOfInfo,
+      related_problems: related,
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -654,19 +715,23 @@
     dom.progressBarFill.style.width = `${pct}%`;
 
     const openEl = $("vis-count-open");
+    const errorEl = $("vis-count-error");
     const hiddenEl = $("vis-count-hidden");
     const allVisEl = $("vis-count-all");
     if (openEl) openEl.textContent = String(meta.open_count ?? total);
+    if (errorEl) errorEl.textContent = String(meta.error_count ?? 0);
     if (hiddenEl) hiddenEl.textContent = String(meta.hidden_count ?? 0);
     if (allVisEl) allVisEl.textContent = String(meta.total_all_db ?? total);
 
     const uniqueCount = meta.unique_problems ?? total;
     if (vis === "open") {
-      dom.catalogSub.textContent = `${total} bài đang mở nộp trên PTIT OJ (${uniqueCount} bài độc lập) — phân loại theo mức độ & tư duy giải.`;
+      dom.catalogSub.textContent = `${total} bài đang mở chuẩn trên PTIT OJ (${uniqueCount} bài độc lập) — đã lọc bỏ ${meta.error_count ?? 0} bài lỗi đề/test.`;
+    } else if (vis === "error") {
+      dom.catalogSub.textContent = `${total} bài đang mở trên PTIT OJ nhưng có lỗi đề bài, sai sample hoặc hỏng bộ test chấm — đã tách riêng để tránh mất thời gian.`;
     } else if (vis === "hidden") {
       dom.catalogSub.textContent = `${total} bài hiện đang bị ẩn trên PTIT OJ — lưu đề để ôn tư duy & chuẩn bị chấm cục bộ.`;
     } else {
-      dom.catalogSub.textContent = `Toàn bộ ${total} bài (${meta.open_count ?? 0} đang mở, ${meta.hidden_count ?? 0} bị ẩn trên PTIT OJ).`;
+      dom.catalogSub.textContent = `Toàn bộ ${total} bài (${meta.open_count ?? 0} đang mở chuẩn, ${meta.error_count ?? 0} bài lỗi, ${meta.hidden_count ?? 0} bị ẩn trên PTIT OJ).`;
     }
     dom.duplicateCountBadge.textContent = String(meta.duplicate_count || 0);
 
@@ -795,6 +860,15 @@
     const hiddenHtml = p.oj_visible === false
       ? `<span class="hidden-oj-tag" title="Hiện bị ẩn trên laptrinh.ptit.edu.vn">Ẩn OJ</span>`
       : "";
+    const combinedErrNote = composeErrorNote(p.oj_error_note, p.user_error_note);
+    const errBadgeLabel = p.user_error === true && !p.system_oj_error ? "Bạn báo lỗi" : "Lỗi";
+    const errorHtml = p.oj_error
+      ? `<span class="error-oj-tag" title="${escapeHtml(combinedErrNote || "Bài có lỗi đề hoặc bộ test chấm")}">${errBadgeLabel}</span>`
+      : "";
+    const errorNoteHtml =
+      p.oj_error && combinedErrNote && state.filters.visibility === "error"
+        ? `<div class="cell-error-note">${escapeHtml(combinedErrNote)}</div>`
+        : "";
     const starHtml = p.bookmarked ? `<span class="star-mark" title="Đã đánh dấu">★</span>` : "";
 
     tr.innerHTML = `
@@ -803,8 +877,11 @@
       </td>
       <td class="col-id"><span class="cell-id">${escapeHtml(p.display_id)}</span></td>
       <td class="col-title">
-        <span class="cell-title-main">${escapeHtml(p.title)}</span>
-        <span class="cell-title-flags">${starHtml}${hiddenHtml}${dupHtml}</span>
+        <div class="cell-title-line">
+          <span class="cell-title-main">${escapeHtml(p.title)}</span>
+          <span class="cell-title-flags">${starHtml}${errorHtml}${hiddenHtml}${dupHtml}</span>
+        </div>
+        ${errorNoteHtml}
       </td>
       <td class="col-level">${lvlHtml}</td>
       <td class="col-logic">
@@ -1065,6 +1142,7 @@
     dom.btnOpenSubmitUrl.href = d.submit_url;
     updateStatusUI(d.progress?.status || "todo");
     updateBookmarkUI(Boolean(d.progress?.bookmarked));
+    renderErrorBanner(d);
 
     if (d.oj_visible === false) {
       dom.hiddenOjBanner.innerHTML = `<span>Bài <strong>${escapeHtml(d.display_id)}</strong> hiện đang bị ẩn trên <code>laptrinh.ptit.edu.vn</code> (trả về Problem does not exist). Bạn vẫn có thể xem đề và luyện tư duy tại đây.</span>`;
@@ -1343,7 +1421,82 @@
     dom.btnBookmark.textContent = bookmarked ? "★" : "☆";
   }
 
-  async function saveProgress(patch) {
+  function updateFlagErrorUI(isError) {
+    dom.btnFlagError.classList.toggle("active", Boolean(isError));
+    dom.btnFlagError.setAttribute("aria-pressed", isError ? "true" : "false");
+    dom.btnFlagErrorLabel.textContent = isError ? "Đã báo lỗi" : "Báo lỗi";
+    dom.btnFlagError.title = isError
+      ? "Bỏ đánh dấu bài lỗi (đưa lại danh sách bình thường)"
+      : "Đánh dấu bài lỗi & ghi chú lỗi bạn gặp phải";
+  }
+
+  function renderErrorBanner(d, focusInput = false) {
+    const isError = Boolean(d.oj_error);
+    updateFlagErrorUI(isError);
+
+    if (!isError) {
+      dom.errorOjBanner.classList.add("hidden");
+      dom.errorOjBanner.innerHTML = "";
+      return;
+    }
+
+    const sysNote = (d.oj_error_note || "").trim();
+    const userNote = d.progress?.user_error_note ?? d.user_error_note ?? "";
+    const headerTitle =
+      d.user_error === true && !d.system_oj_error
+        ? `Bạn đã đánh dấu bài lỗi (${d.display_id})`
+        : `Bài lỗi (${d.display_id})`;
+
+    dom.errorOjBanner.innerHTML = `
+      <div class="error-banner-head">
+        <strong>${escapeHtml(headerTitle)}</strong>
+        <button type="button" class="error-unflag-btn" id="btn-unflag-error">Bỏ đánh dấu lỗi</button>
+      </div>
+      ${sysNote ? `<div class="error-sys-note"><strong>Hệ thống ghi nhận:</strong> ${escapeHtml(sysNote)}</div>` : ""}
+      <div class="error-note-editor">
+        <div class="error-note-label-row">
+          <label for="error-note-input">Ghi chú lỗi của bạn</label>
+          <span class="error-note-state" id="error-note-save-state">${userNote.trim() ? "Đã lưu" : ""}</span>
+        </div>
+        <textarea
+          id="error-note-input"
+          class="error-note-textarea"
+          rows="2"
+          placeholder="Ghi rõ lỗi bạn gặp khi làm bài (VD: sai sample, test chấm lỗi WA, thiếu điều kiện biên...)"
+        >${escapeHtml(userNote)}</textarea>
+      </div>
+    `;
+    dom.errorOjBanner.classList.remove("hidden");
+
+    const unflagBtn = $("btn-unflag-error");
+    const noteInput = $("error-note-input");
+    const saveState = $("error-note-save-state");
+
+    unflagBtn?.addEventListener("click", async () => {
+      await saveProgress({ user_error: false });
+      showToast(`Đã bỏ đánh dấu lỗi ${d.display_id}`, "Bài đã chuyển khỏi mục Bài lỗi", "info");
+    });
+
+    noteInput?.addEventListener("input", () => {
+      if (saveState) saveState.textContent = "Đang lưu...";
+      clearTimeout(state.errorNoteTimer);
+      state.errorNoteTimer = setTimeout(async () => {
+        try {
+          await saveProgress({ user_error_note: noteInput.value });
+          if (saveState) saveState.textContent = "Đã lưu";
+        } catch (err) {
+          if (saveState) saveState.textContent = "Lỗi lưu";
+          showToast("Không lưu được ghi chú lỗi", err.message, "error");
+        }
+      }, 450);
+    });
+
+    if (focusInput && noteInput) {
+      noteInput.focus();
+    }
+  }
+
+  async function saveProgress(patch, opts = {}) {
     if (!state.activeId) return;
     const displayId = state.activeId;
     let saved;
@@ -1356,14 +1509,28 @@
       });
     } else {
       const cur = getStaticProgressFor(displayId);
+      const nextUserError = patch.clear_user_error
+        ? null
+        : patch.user_error !== undefined
+        ? Boolean(patch.user_error)
+        : cur.user_error;
       const next = {
         status: patch.status !== undefined && VALID_STATUSES.has(patch.status) ? patch.status : cur.status,
         bookmarked: patch.bookmarked !== undefined ? Boolean(patch.bookmarked) : cur.bookmarked,
         notes: patch.notes !== undefined ? String(patch.notes) : cur.notes,
+        user_error: nextUserError,
+        user_error_note:
+          patch.user_error_note !== undefined ? String(patch.user_error_note) : cur.user_error_note,
         updated_at: new Date().toISOString(),
       };
       const map = { ...state.staticProgress };
-      if (next.status === "todo" && !next.bookmarked && !next.notes.trim()) {
+      if (
+        next.status === "todo" &&
+        !next.bookmarked &&
+        !next.notes.trim() &&
+        next.user_error === null &&
+        !next.user_error_note.trim()
+      ) {
         delete map[displayId];
       } else {
         map[displayId] = next;
@@ -1372,20 +1539,37 @@
       saved = next;
     }
 
+    const errorFlagChanged =
+      patch.user_error !== undefined || patch.clear_user_error !== undefined;
+    const errorNoteChanged = patch.user_error_note !== undefined;
+
     if (state.activeDetail && state.activeDetail.display_id === displayId) {
       state.activeDetail.progress = saved;
+      state.activeDetail.user_error = saved.user_error;
+      state.activeDetail.user_error_note = saved.user_error_note || "";
+      state.activeDetail.oj_error = resolveEffectiveError(state.activeDetail, saved);
     }
     const row = state.problems.find((p) => p.display_id === displayId);
     if (row) {
       row.status = saved.status;
       row.bookmarked = saved.bookmarked;
       row.has_notes = Boolean(saved.notes && saved.notes.trim());
+      row.user_error = saved.user_error;
+      row.user_error_note = saved.user_error_note || "";
+      row.oj_error = resolveEffectiveError(row, saved);
     }
     updateStatusUI(saved.status);
     updateBookmarkUI(saved.bookmarked);
+    if (errorFlagChanged && state.activeDetail && state.activeDetail.display_id === displayId) {
+      renderErrorBanner(state.activeDetail, Boolean(opts.focusErrorInput));
+    }
     await loadMeta();
-    renderCatalog();
-    if (state.drawerOpen) renderQuickDrawer();
+    if (errorFlagChanged || errorNoteChanged) {
+      await loadProblems();
+    } else {
+      renderCatalog();
+      if (state.drawerOpen) renderQuickDrawer();
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -1394,9 +1578,15 @@
   async function exportProgressJson() {
     let entries = {};
     if (state.mode === "api") {
-      const res = await apiFetch("./api/problems?sort=display_id");
+      const res = await apiFetch("./api/problems?visibility=all&sort=display_id");
       for (const p of res.items || []) {
-        if (p.status !== "todo" || p.bookmarked || p.has_notes) {
+        if (
+          p.status !== "todo" ||
+          p.bookmarked ||
+          p.has_notes ||
+          p.user_error !== null ||
+          Boolean(p.user_error_note)
+        ) {
           const d = await apiFetch(`./api/problems/${encodeURIComponent(p.display_id)}`);
           entries[p.display_id] = d.progress;
         }
@@ -1429,14 +1619,21 @@
       if (state.mode === "api") {
         for (const [did, val] of Object.entries(map)) {
           if (!val || typeof val !== "object") continue;
+          const body = {
+            status: VALID_STATUSES.has(val.status) ? val.status : "todo",
+            bookmarked: Boolean(val.bookmarked),
+            notes: typeof val.notes === "string" ? val.notes : "",
+            user_error_note: typeof val.user_error_note === "string" ? val.user_error_note : "",
+          };
+          if (typeof val.user_error === "boolean") {
+            body.user_error = val.user_error;
+          } else {
+            body.clear_user_error = true;
+          }
           await apiFetch(`./api/progress/${encodeURIComponent(did)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              status: VALID_STATUSES.has(val.status) ? val.status : "todo",
-              bookmarked: Boolean(val.bookmarked),
-              notes: typeof val.notes === "string" ? val.notes : "",
-            }),
+            body: JSON.stringify(body),
           });
           count++;
         }
@@ -1448,6 +1645,8 @@
             status: VALID_STATUSES.has(val.status) ? val.status : "todo",
             bookmarked: Boolean(val.bookmarked),
             notes: typeof val.notes === "string" ? val.notes : "",
+            user_error: typeof val.user_error === "boolean" ? val.user_error : null,
+            user_error_note: typeof val.user_error_note === "string" ? val.user_error_note : "",
             updated_at: val.updated_at || new Date().toISOString(),
           };
           count++;
@@ -1609,6 +1808,19 @@
     dom.btnBookmark.addEventListener("click", () => {
       const cur = Boolean(state.activeDetail?.progress?.bookmarked);
       saveProgress({ bookmarked: !cur });
+    });
+    dom.btnFlagError.addEventListener("click", async () => {
+      if (!state.activeDetail) return;
+      const curIsError = Boolean(state.activeDetail.oj_error);
+      const nextIsError = !curIsError;
+      await saveProgress({ user_error: nextIsError }, { focusErrorInput: nextIsError });
+      showToast(
+        nextIsError
+          ? `Đã đánh dấu bài lỗi ${state.activeDetail.display_id}`
+          : `Đã bỏ đánh dấu lỗi ${state.activeDetail.display_id}`,
+        nextIsError ? "Đã chuyển sang mục Bài lỗi — bạn có thể ghi chú lỗi ngay bên dưới" : "Đã chuyển khỏi mục Bài lỗi",
+        nextIsError ? "info" : "success"
+      );
     });
 
     dom.btnCopySubmitUrl.addEventListener("click", () => {
