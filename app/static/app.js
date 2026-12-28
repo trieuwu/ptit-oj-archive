@@ -1166,6 +1166,61 @@
     renderMathIn(dom.detailHint);
   }
 
+  const flashTimers = new WeakMap();
+
+  function flashElement(el) {
+    if (!el) return;
+    const prev = flashTimers.get(el);
+    if (prev) clearTimeout(prev);
+    el.classList.remove("copy-flash");
+    void el.offsetWidth;
+    el.classList.add("copy-flash");
+    flashTimers.set(
+      el,
+      setTimeout(() => {
+        el.classList.remove("copy-flash");
+        flashTimers.delete(el);
+      }, 550)
+    );
+  }
+
+  function isTypingTarget(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+    if (el.isContentEditable) return true;
+    return Boolean(el.closest && el.closest("input, textarea, select, [contenteditable='true']"));
+  }
+
+  function copyActiveDisplayId() {
+    if (!state.activeDetail) return;
+    const did = state.activeDetail.display_id;
+    copyToClipboard(did, `Đã copy mã bài ${did}`);
+    flashElement(dom.btnCopyDisplayId);
+  }
+
+  function copyActiveSample(idx, isOutput) {
+    if (!state.activeDetail) return;
+    const samples = state.activeDetail.samples || [];
+    if (!samples.length) {
+      showToast("Bài này không có test mẫu", "", "info");
+      return;
+    }
+    if (idx < 0 || idx >= samples.length) {
+      showToast(`Bài này chỉ có ${samples.length} test mẫu`, "", "info");
+      return;
+    }
+    const sample = samples[idx];
+    const kind = isOutput ? "output" : "input";
+    const text = isOutput ? sample?.output ?? "" : sample?.input ?? "";
+    const label = isOutput ? `Đã copy Output #${idx + 1}` : `Đã copy Input #${idx + 1}`;
+    copyToClipboard(text, label);
+    const box = dom.detailSamples.querySelector(
+      `.sample-box[data-sample-index="${idx}"][data-sample-kind="${kind}"]`
+    );
+    flashElement(box);
+  }
+
   function renderSamples(samples) {
     dom.detailSamples.innerHTML = "";
     if (!samples.length) {
@@ -1177,30 +1232,30 @@
     samples.forEach((s, idx) => {
       const inp = s?.input ?? "";
       const out = s?.output ?? "";
+      const hasShortcut = idx < 9;
+      const num = idx + 1;
+      const inKbd = hasShortcut ? `<kbd class="kbd-hint">${num}</kbd>` : "";
+      const outKbd = hasShortcut ? `<kbd class="kbd-hint">Shift+${num}</kbd>` : "";
       const pair = document.createElement("div");
       pair.className = "sample-pair";
       pair.innerHTML = `
-        <div class="sample-box">
+        <div class="sample-box" data-sample-index="${idx}" data-sample-kind="input">
           <div class="sample-box-head">
-            <span>Input ${samples.length > 1 ? `#${idx + 1}` : ""}</span>
-            <button class="copy-mini-btn js-copy-in" type="button">Copy</button>
+            <span>Input ${samples.length > 1 ? `#${num}` : ""}</span>
+            <button class="copy-mini-btn js-copy-in" type="button" title="${hasShortcut ? `Copy Input #${num} (Phím ${num})` : `Copy Input #${num}`}">Copy ${inKbd}</button>
           </div>
           <pre class="sample-pre">${escapeHtml(inp)}</pre>
         </div>
-        <div class="sample-box">
+        <div class="sample-box" data-sample-index="${idx}" data-sample-kind="output">
           <div class="sample-box-head">
-            <span>Output ${samples.length > 1 ? `#${idx + 1}` : ""}</span>
-            <button class="copy-mini-btn js-copy-out" type="button">Copy</button>
+            <span>Output ${samples.length > 1 ? `#${num}` : ""}</span>
+            <button class="copy-mini-btn js-copy-out" type="button" title="${hasShortcut ? `Copy Output #${num} (Phím Shift+${num})` : `Copy Output #${num}`}">Copy ${outKbd}</button>
           </div>
           <pre class="sample-pre">${escapeHtml(out)}</pre>
         </div>
       `;
-      pair.querySelector(".js-copy-in").addEventListener("click", () =>
-        copyToClipboard(inp, `Đã copy Sample Input ${idx + 1}`)
-      );
-      pair.querySelector(".js-copy-out").addEventListener("click", () =>
-        copyToClipboard(out, `Đã copy Sample Output ${idx + 1}`)
-      );
+      pair.querySelector(".js-copy-in").addEventListener("click", () => copyActiveSample(idx, false));
+      pair.querySelector(".js-copy-out").addEventListener("click", () => copyActiveSample(idx, true));
       dom.detailSamples.appendChild(pair);
     });
   }
@@ -1561,9 +1616,30 @@
         copyToClipboard(state.activeDetail.submit_url, `Đã copy link nộp bài ${state.activeDetail.display_id}`, true);
       }
     });
-    dom.btnCopyDisplayId.addEventListener("click", () => {
-      if (state.activeDetail) {
-        copyToClipboard(state.activeDetail.display_id, `Đã copy mã bài ${state.activeDetail.display_id}`);
+    dom.btnCopyDisplayId.addEventListener("click", copyActiveDisplayId);
+
+    // Quick copy shortcuts in Reader view:
+    //   1..9        -> Copy Sample Input #1..#9
+    //   Shift+1..9  -> Copy Sample Output #1..#9
+    //   C           -> Copy Problem Display ID (e.g. KTSTRING001)
+    document.addEventListener("keydown", (e) => {
+      if (e.isComposing || e.repeat) return;
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      if (state.page !== "reader" || !state.activeDetail) return;
+      if (!dom.backupModal.classList.contains("hidden")) return;
+      if (isTypingTarget(e.target) || isTypingTarget(document.activeElement)) return;
+
+      if (e.code === "KeyC" && !e.shiftKey) {
+        e.preventDefault();
+        copyActiveDisplayId();
+        return;
+      }
+
+      const digitMatch = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
+      if (digitMatch) {
+        e.preventDefault();
+        const idx = Number(digitMatch[1]) - 1;
+        copyActiveSample(idx, e.shiftKey);
       }
     });
 
