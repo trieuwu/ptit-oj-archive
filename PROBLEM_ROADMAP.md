@@ -29,6 +29,28 @@ Tài liệu tổng hợp toàn bộ **440 bài tập** được phân tích theo
 | Số lớn (BigInt) | 12 |
 | Chuỗi & Xử lý văn bản | 9 |
 
+## Phân bố theo Tech Stack cơ bản (C++ / OOP / Struct / STL)
+
+| Tech Stack | Số bài |
+| --- | ---: |
+| Mảng 1D & Vector | 229 |
+| Số học & Modulo (long long) | 141 |
+| Chuỗi (string & stringstream) | 124 |
+| Hàm & Đệ quy | 119 |
+| Vòng lặp & Toán sơ cấp | 86 |
+| Custom Sort & Binary Search | 65 |
+| STL Queue (FIFO / BFS) | 60 |
+| Mảng 2D & Ma trận | 60 |
+| Đồ thị & DSU (Adj List / Union-Find) | 50 |
+| Con trỏ & Node (Pointer) | 49 |
+| STL Stack & Deque | 41 |
+| Class / OOP | 36 |
+| STL Set & Map (Hash / Tree) | 25 |
+| Struct (Bản ghi / Comparator) | 21 |
+| STL Priority Queue (Heap) | 13 |
+| Bitwise & Bitmask | 12 |
+| File I/O & Đọc EOF | 5 |
+
 ---
 
 ## Beginner (Nhập môn) (56 bài)

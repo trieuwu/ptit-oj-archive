@@ -93,7 +93,7 @@
               <input
                 type="text"
                 id="search-input"
-                placeholder="Tìm mã bài (COBAN022), tên bài, dạng giải hoặc tag..."
+                placeholder="Tìm mã bài (COBAN022), tên bài, struct/class, dạng giải hoặc tag..."
                 autocomplete="off"
                 spellcheck="false"
               />
@@ -111,6 +111,12 @@
 
           <!-- Row 2: Horizontal Topic Chips -->
           <div class="topic-strip" id="topic-strip" role="group" aria-label="Lọc theo chủ đề"></div>
+
+          <!-- Row 2b: Tech Stack / Struct & Class Practice Chips -->
+          <div class="tech-strip-wrap">
+            <span class="tech-strip-label">Tech Stack</span>
+            <div class="tech-strip" id="tech-strip" role="group" aria-label="Lọc theo Tech Stack cơ bản"></div>
+          </div>
 
           <!-- Row 3: Compact Secondary Controls -->
           <div class="filter-row-sub">
@@ -275,6 +281,7 @@
                 <span class="meta-item">AC <strong id="detail-ac-stats">-</strong></span>
               </div>
 
+              <div class="article-tech-stack hidden" id="detail-tech-stack"></div>
               <div class="article-tags" id="detail-tags"></div>
             </header>
 

@@ -168,6 +168,10 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
             pa.oj_checked_at,
             pa.oj_error,
             pa.oj_error_note,
+            pa.tech_stack_json,
+            pa.oop_struct_role,
+            pa.struct_class_design,
+            pa.practice_note,
             pa.updated_at AS analysis_updated_at,
             up.status AS progress_status,
             up.bookmarked AS progress_bookmarked,
@@ -184,6 +188,10 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
     for r in rows:
         old_tags = [str(t).strip() for t in safe_json_list(r["old_tags_json"]) if str(t).strip()]
         new_tags = [str(t).strip() for t in safe_json_list(r["new_tags_json"]) if str(t).strip()]
+        tech_stacks = [str(t).strip() for t in safe_json_list(r["tech_stack_json"]) if str(t).strip()]
+        oop_struct_role = (r["oop_struct_role"] or "none").strip() or "none"
+        struct_class_design = (r["struct_class_design"] or "").strip()
+        practice_note = (r["practice_note"] or "").strip()
         analyzed = r["level"] is not None
         effective_tags = new_tags if analyzed and new_tags else old_tags
         status = r["progress_status"] if r["progress_status"] in VALID_STATUSES else "todo"
@@ -211,6 +219,10 @@ def fetch_all_joined_rows(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
                 "old_tags": old_tags,
                 "new_tags": new_tags,
                 "tags": effective_tags,
+                "tech_stacks": tech_stacks,
+                "oop_struct_role": oop_struct_role,
+                "struct_class_design": struct_class_design,
+                "practice_note": practice_note,
                 "analyzed": analyzed,
                 "level": level,
                 "level_rank": level_rank,
@@ -327,6 +339,8 @@ def api_meta(
     topic_counts: Counter[str] = Counter()
     pattern_counts: Counter[tuple[str, str]] = Counter()
     tag_counts: Counter[str] = Counter()
+    tech_stack_counts: Counter[str] = Counter()
+    oop_struct_all_count = 0
     new_tag_counts: Counter[str] = Counter()
     old_tag_counts: Counter[str] = Counter()
     status_counts: Counter[str] = Counter()
@@ -346,6 +360,13 @@ def api_meta(
 
         for t in r["tags"]:
             tag_counts[t] += 1
+        for ts in r["tech_stacks"]:
+            tech_stack_counts[ts] += 1
+        if r["oop_struct_role"] != "none" or any(
+            ts in ("Class / OOP", "Struct (Bản ghi / Comparator)", "Con trỏ & Node (Pointer)")
+            for ts in r["tech_stacks"]
+        ):
+            oop_struct_all_count += 1
         for t in r["new_tags"]:
             new_tag_counts[t] += 1
         for t in r["old_tags"]:
@@ -373,6 +394,10 @@ def api_meta(
         {"name": name, "count": cnt}
         for name, cnt in sorted(tag_counts.items(), key=lambda x: (-x[1], x[0].lower()))
     ]
+    tech_stacks = [
+        {"name": name, "count": cnt}
+        for name, cnt in sorted(tech_stack_counts.items(), key=lambda x: (-x[1], x[0].lower()))
+    ]
     new_tags = [
         {"name": name, "count": cnt}
         for name, cnt in sorted(new_tag_counts.items(), key=lambda x: (-x[1], x[0].lower()))
@@ -397,6 +422,8 @@ def api_meta(
         "topics": topics,
         "patterns": patterns,
         "tags": tags,
+        "tech_stacks": tech_stacks,
+        "oop_struct_all_count": oop_struct_all_count,
         "new_tags": new_tags,
         "old_tags": old_tags,
         "progress": {
@@ -416,6 +443,7 @@ def api_problems(
     topic: Optional[str] = Query(default=None, description="Main topic filter"),
     pattern: Optional[str] = Query(default=None, description="Core pattern filter"),
     tag: Optional[str] = Query(default=None, description="Tag filter"),
+    tech_stack: Optional[str] = Query(default=None, description="Tech stack filter"),
     status: Optional[str] = Query(default=None, description="Progress status filter"),
     bookmarked: Optional[bool] = Query(default=None, description="Bookmarked filter"),
     hide_duplicates: bool = Query(default=False, description="Hide duplicate problems"),
@@ -455,6 +483,8 @@ def api_problems(
     )
     pattern_q = pattern.strip().lower() if pattern else ""
     tag_q = tag.strip().lower() if tag else ""
+    tech_stack_q = tech_stack.strip() if tech_stack else ""
+    tech_stack_q_lower = tech_stack_q.lower()
     status_set = (
         {s.strip().lower() for s in status.split(",") if s.strip()}
         if status
@@ -488,6 +518,19 @@ def api_problems(
             if tag_q not in all_item_tags:
                 continue
 
+        if tech_stack_q:
+            if tech_stack_q == "__oop_struct_all__":
+                is_oop_struct = r["oop_struct_role"] != "none" or any(
+                    ts in ("Class / OOP", "Struct (Bản ghi / Comparator)", "Con trỏ & Node (Pointer)")
+                    for ts in r["tech_stacks"]
+                )
+                if not is_oop_struct:
+                    continue
+            else:
+                item_ts = {ts.lower() for ts in r["tech_stacks"]}
+                if tech_stack_q_lower not in item_ts:
+                    continue
+
         if status_set and r["status"].lower() not in status_set:
             continue
 
@@ -506,6 +549,9 @@ def api_problems(
                 r["user_error_note"] or "",
                 " ".join(r["new_tags"]),
                 " ".join(r["old_tags"]),
+                " ".join(r["tech_stacks"]),
+                r["struct_class_design"] or "",
+                r["practice_note"] or "",
             ]
             haystack_raw = " ".join(haystack_parts).lower()
             if q_raw not in haystack_raw:
@@ -570,6 +616,10 @@ def api_problems(
             "tags": r["tags"],
             "new_tags": r["new_tags"],
             "old_tags": r["old_tags"],
+            "tech_stacks": r["tech_stacks"],
+            "oop_struct_role": r["oop_struct_role"],
+            "struct_class_design": r["struct_class_design"],
+            "practice_note": r["practice_note"],
             "analyzed": r["analyzed"],
             "level": r["level"],
             "level_rank": r["level_rank"] if r["analyzed"] else None,
@@ -628,6 +678,10 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
                 pa.oj_checked_at,
                 pa.oj_error,
                 pa.oj_error_note,
+                pa.tech_stack_json,
+                pa.oop_struct_role,
+                pa.struct_class_design,
+                pa.practice_note,
                 pa.updated_at AS analysis_updated_at,
                 up.status AS progress_status,
                 up.bookmarked AS progress_bookmarked,
@@ -650,6 +704,10 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         canonical_did = row["display_id"]
         old_tags = [str(t).strip() for t in safe_json_list(row["tags_json"]) if str(t).strip()]
         new_tags = [str(t).strip() for t in safe_json_list(row["new_tags_json"]) if str(t).strip()]
+        tech_stacks = [str(t).strip() for t in safe_json_list(row["tech_stack_json"]) if str(t).strip()]
+        oop_struct_role = (row["oop_struct_role"] or "none").strip() or "none"
+        struct_class_design = (row["struct_class_design"] or "").strip()
+        practice_note = (row["practice_note"] or "").strip()
         analyzed = row["level"] is not None
         effective_tags = new_tags if analyzed and new_tags else old_tags
 
@@ -786,6 +844,10 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
             "core_pattern": core_pattern,
             "tags": new_tags,
             "old_tags": old_tags,
+            "tech_stacks": tech_stacks,
+            "oop_struct_role": oop_struct_role,
+            "struct_class_design": struct_class_design,
+            "practice_note": practice_note,
             "basic_solution": row["basic_solution"] or "",
             "complexity": (row["complexity"] or "").strip() or None,
             "pitfalls": row["pitfalls"] or "",
@@ -819,6 +881,10 @@ def api_problem_detail(display_id: str) -> Dict[str, Any]:
         "tags": effective_tags,
         "new_tags": new_tags,
         "old_tags": old_tags,
+        "tech_stacks": tech_stacks,
+        "oop_struct_role": oop_struct_role,
+        "struct_class_design": struct_class_design,
+        "practice_note": practice_note,
         "total_submission": int(row["total_submission"] or 0),
         "accepted_number": int(row["accepted_number"] or 0),
         "ac_rate": calc_ac_rate(row["accepted_number"], row["total_submission"]),

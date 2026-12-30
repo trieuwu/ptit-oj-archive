@@ -118,6 +118,7 @@ def export_static_site() -> None:
             pa.basic_solution, pa.complexity, pa.pitfalls,
             pa.cluster_key, pa.cluster_name, pa.is_duplicate_of,
             pa.oj_visible, pa.oj_checked_at, pa.oj_error, pa.oj_error_note,
+            pa.tech_stack_json, pa.oop_struct_role, pa.struct_class_design, pa.practice_note,
             pa.updated_at AS analysis_updated_at
         FROM problems p
         LEFT JOIN problem_analysis pa ON p.display_id = pa.display_id
@@ -137,6 +138,10 @@ def export_static_site() -> None:
         did = r["display_id"]
         tags = safe_json_list(r["analysis_tags_json"]) or safe_json_list(r["tags_json"])
         old_tags = safe_json_list(r["old_tags_json"])
+        tech_stacks = safe_json_list(r["tech_stack_json"])
+        oop_struct_role = (r["oop_struct_role"] or "none").strip() or "none"
+        struct_class_design = (r["struct_class_design"] or "").strip()
+        practice_note = (r["practice_note"] or "").strip()
         samples = safe_json_list(r["samples_json"])
         accepted = int(r["accepted_number"] or 0)
         total_sub = int(r["total_submission"] or 0)
@@ -156,6 +161,10 @@ def export_static_site() -> None:
             "tags": tags,
             "new_tags": tags,
             "old_tags": old_tags,
+            "tech_stacks": tech_stacks,
+            "oop_struct_role": oop_struct_role,
+            "struct_class_design": struct_class_design,
+            "practice_note": practice_note,
             "analyzed": analyzed,
             "level": r["level"],
             "level_rank": r["level_rank"],
@@ -184,6 +193,10 @@ def export_static_site() -> None:
                     "core_pattern": r["core_pattern"],
                     "tags": tags,
                     "old_tags": old_tags,
+                    "tech_stacks": tech_stacks,
+                    "oop_struct_role": oop_struct_role,
+                    "struct_class_design": struct_class_design,
+                    "practice_note": practice_note,
                     "basic_solution": r["basic_solution"] or "",
                     "complexity": r["complexity"] or "",
                     "pitfalls": r["pitfalls"] or "",
@@ -251,6 +264,21 @@ def write_roadmap(problems: List[Dict[str, Any]]) -> None:
     ]
     for topic, cnt in topic_counts.most_common():
         lines.append(f"| {topic} | {cnt} |")
+
+    ts_counts: Counter[str] = Counter()
+    for p in problems:
+        for ts in p.get("tech_stacks") or []:
+            ts_counts[ts] += 1
+    if ts_counts:
+        lines.extend([
+            "",
+            "## Phân bố theo Tech Stack cơ bản (C++ / OOP / Struct / STL)",
+            "",
+            "| Tech Stack | Số bài |",
+            "| --- | ---: |",
+        ])
+        for ts_name, cnt in ts_counts.most_common():
+            lines.append(f"| {ts_name} | {cnt} |")
 
     # Group by Level -> Main Topic
     by_level_topic: Dict[str, Dict[str, List[Dict[str, Any]]]] = defaultdict(lambda: defaultdict(list))

@@ -37,6 +37,7 @@
       topic: "",
       pattern: "",
       tag: "",
+      tech_stack: "",
       status: "",
       bookmarked: null,
       hide_duplicates: false,
@@ -76,6 +77,7 @@
     btnClearSearch: $("btn-clear-search"),
     levelPills: $("level-pills"),
     topicStrip: $("topic-strip"),
+    techStrip: $("tech-strip"),
     filterPattern: $("filter-pattern"),
     filterTag: $("filter-tag"),
     filterStatus: $("filter-status"),
@@ -119,6 +121,7 @@
     detailTimeLimit: $("detail-time-limit"),
     detailMemoryLimit: $("detail-memory-limit"),
     detailAcStats: $("detail-ac-stats"),
+    detailTechStack: $("detail-tech-stack"),
     detailTags: $("detail-tags"),
 
     detailDescription: $("detail-description"),
@@ -367,6 +370,14 @@
       ? analysis.tags
       : [];
     const tags = Array.isArray(raw.tags) && raw.tags.length ? raw.tags : newTags.length ? newTags : oldTags;
+    const techStacks = Array.isArray(raw.tech_stacks)
+      ? raw.tech_stacks
+      : Array.isArray(analysis?.tech_stacks)
+      ? analysis.tech_stacks
+      : [];
+    const oopStructRole = String(raw.oop_struct_role ?? analysis?.oop_struct_role ?? "none").trim() || "none";
+    const structClassDesign = String(raw.struct_class_design ?? analysis?.struct_class_design ?? "").trim();
+    const practiceNote = String(raw.practice_note ?? analysis?.practice_note ?? "").trim();
 
     const accepted = Number(raw.accepted_number || 0);
     const totalSub = Number(raw.total_submission || 0);
@@ -388,6 +399,10 @@
       accepted_number: accepted,
       ac_rate: acRate,
       tags,
+      tech_stacks: techStacks,
+      oop_struct_role: oopStructRole,
+      struct_class_design: structClassDesign,
+      practice_note: practiceNote,
       analyzed,
       level,
       level_rank: levelRank,
@@ -417,6 +432,10 @@
             main_topic: mainTopic,
             core_pattern: corePattern,
             tags,
+            tech_stacks: techStacks,
+            oop_struct_role: oopStructRole,
+            struct_class_design: structClassDesign,
+            practice_note: practiceNote,
             basic_solution: basicSolution,
             complexity,
             pitfalls,
@@ -433,7 +452,10 @@
           corePattern || "",
           basicSolution || "",
           raw.oj_error_note || "",
+          structClassDesign || "",
+          practiceNote || "",
           ...tags,
+          ...techStacks,
         ].join(" ")
       ),
     };
@@ -479,6 +501,17 @@
     return list;
   }
 
+  function isOopStructProblem(p) {
+    if (!p) return false;
+    if (p.oop_struct_role && p.oop_struct_role !== "none") return true;
+    const ts = p.tech_stacks || [];
+    return (
+      ts.includes("Class / OOP") ||
+      ts.includes("Struct (Bản ghi / Comparator)") ||
+      ts.includes("Con trỏ & Node (Pointer)")
+    );
+  }
+
   function computeStaticMeta() {
     const overlaid = withStaticOverlay(state.staticDataset);
     const totalAllDb = overlaid.length;
@@ -490,15 +523,18 @@
     const totalProblems = scoped.length;
     let analyzedCount = 0;
     let duplicateCount = 0;
+    let oopStructAllCount = 0;
     const levelCounts = new Map();
     const topicCounts = new Map();
     const patternCounts = new Map();
     const tagCounts = new Map();
+    const techStackCounts = new Map();
     const progressCounts = { todo: 0, doing: 0, done: 0, review: 0, bookmarked: 0 };
 
     for (const p of scoped) {
       if (p.analyzed) analyzedCount += 1;
       if (p.is_duplicate_of) duplicateCount += 1;
+      if (isOopStructProblem(p)) oopStructAllCount += 1;
       if (p.level) levelCounts.set(p.level, (levelCounts.get(p.level) || 0) + 1);
       if (p.main_topic) topicCounts.set(p.main_topic, (topicCounts.get(p.main_topic) || 0) + 1);
       if (p.core_pattern) {
@@ -507,6 +543,9 @@
       }
       for (const t of p.tags || []) {
         tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+      }
+      for (const ts of p.tech_stacks || []) {
+        techStackCounts.set(ts, (techStackCounts.get(ts) || 0) + 1);
       }
       const prog = getStaticProgressFor(p.display_id);
       progressCounts[prog.status] = (progressCounts[prog.status] || 0) + 1;
@@ -530,6 +569,9 @@
     const tags = Array.from(tagCounts.entries())
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .map(([name, count]) => ({ name, count }));
+    const techStacks = Array.from(techStackCounts.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([name, count]) => ({ name, count }));
 
     return {
       total_problems: totalProblems,
@@ -545,6 +587,8 @@
       topics,
       patterns,
       tags,
+      tech_stacks: techStacks,
+      oop_struct_all_count: oopStructAllCount,
       progress: progressCounts,
     };
   }
@@ -563,6 +607,14 @@
     if (f.topic) items = items.filter((p) => p.main_topic === f.topic);
     if (f.pattern) items = items.filter((p) => p.core_pattern === f.pattern);
     if (selectedTagLower) items = items.filter((p) => (p.tags || []).some((t) => t.toLowerCase() === selectedTagLower));
+    if (f.tech_stack) {
+      if (f.tech_stack === "__oop_struct_all__") {
+        items = items.filter((p) => isOopStructProblem(p));
+      } else {
+        const tsLower = f.tech_stack.toLowerCase();
+        items = items.filter((p) => (p.tech_stacks || []).some((t) => t.toLowerCase() === tsLower));
+      }
+    }
     if (f.status) items = items.filter((p) => p.status === f.status);
     if (f.bookmarked === true) items = items.filter((p) => p.bookmarked);
     if (tokens.length) {
@@ -744,6 +796,7 @@
     }
 
     renderTopicStrip(meta.topics || [], total);
+    renderTechStrip(meta.tech_stacks || [], meta.oop_struct_all_count || 0, total);
     populateSelect(dom.filterPattern, meta.patterns || [], "Tất cả dạng tư duy", state.filters.pattern);
     populateSelect(dom.filterTag, meta.tags || [], "Tất cả tag", state.filters.tag);
   }
@@ -783,6 +836,64 @@
     });
   }
 
+  function techChipVariant(name) {
+    if (name === "__oop_struct_all__") return "tech-chip-highlight";
+    if (name === "Class / OOP") return "tech-chip-oop";
+    if (name === "Struct (Bản ghi / Comparator)") return "tech-chip-struct";
+    if (name === "Con trỏ & Node (Pointer)") return "tech-chip-node";
+    return "";
+  }
+
+  function renderTechStrip(techStacks, oopStructCount, total) {
+    if (!dom.techStrip) return;
+    dom.techStrip.innerHTML = "";
+    const countMap = new Map(techStacks.map((t) => [t.name, t.count]));
+    const pinned = [
+      "Class / OOP",
+      "Struct (Bản ghi / Comparator)",
+      "Con trỏ & Node (Pointer)",
+    ];
+    const ordered = [];
+    for (const name of pinned) {
+      const cnt = countMap.get(name) || 0;
+      if (cnt > 0) ordered.push({ name, count: cnt });
+    }
+    for (const t of techStacks) {
+      if (!pinned.includes(t.name)) ordered.push(t);
+    }
+
+    const mkChip = (label, value, count) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const variant = techChipVariant(value);
+      btn.className = `tech-chip${variant ? ` ${variant}` : ""}${state.filters.tech_stack === value ? " active" : ""}`;
+      btn.dataset.tech = value;
+      btn.innerHTML = `<span>${escapeHtml(label)}</span><span class="cnt">${count}</span>`;
+      btn.addEventListener("click", () => {
+        state.filters.tech_stack = state.filters.tech_stack === value ? "" : value;
+        syncTechChipsActive();
+        loadProblems();
+      });
+      return btn;
+    };
+
+    dom.techStrip.appendChild(mkChip("Tất cả", "", total));
+    if (oopStructCount > 0) {
+      dom.techStrip.appendChild(mkChip("★ Struct / Class / Node", "__oop_struct_all__", oopStructCount));
+    }
+    for (const t of ordered) {
+      dom.techStrip.appendChild(mkChip(t.name, t.name, t.count));
+    }
+  }
+
+  function syncTechChipsActive() {
+    if (!dom.techStrip) return;
+    dom.techStrip.querySelectorAll(".tech-chip").forEach((ch) => {
+      const val = ch.dataset.tech || "";
+      ch.classList.toggle("active", state.filters.tech_stack === val);
+    });
+  }
+
   function populateSelect(selectEl, items, defaultLabel, currentVal) {
     selectEl.innerHTML = "";
     const def = document.createElement("option");
@@ -810,7 +921,9 @@
 
   function hasActiveFilters() {
     const f = state.filters;
-    return Boolean(f.q || f.level || f.topic || f.pattern || f.tag || f.status || f.bookmarked || f.hide_duplicates);
+    return Boolean(
+      f.q || f.level || f.topic || f.pattern || f.tag || f.tech_stack || f.status || f.bookmarked || f.hide_duplicates
+    );
   }
 
   async function loadProblems() {
@@ -823,6 +936,7 @@
       if (f.topic) params.set("topic", f.topic);
       if (f.pattern) params.set("pattern", f.pattern);
       if (f.tag) params.set("tag", f.tag);
+      if (f.tech_stack) params.set("tech_stack", f.tech_stack);
       if (f.status) params.set("status", f.status);
       if (f.bookmarked === true) params.set("bookmarked", "true");
       if (f.hide_duplicates) params.set("hide_duplicates", "true");
@@ -870,6 +984,24 @@
         ? `<div class="cell-error-note">${escapeHtml(combinedErrNote)}</div>`
         : "";
     const starHtml = p.bookmarked ? `<span class="star-mark" title="Đã đánh dấu">★</span>` : "";
+    const tsList = p.tech_stacks || [];
+    const tsBadges = [];
+    if (tsList.includes("Class / OOP")) {
+      tsBadges.push(
+        `<span class="ts-mini-badge ts-badge-oop" title="Luyện Class / OOP${p.struct_class_design ? `: ${escapeHtml(p.struct_class_design)}` : ""}">Class/OOP</span>`
+      );
+    }
+    if (tsList.includes("Struct (Bản ghi / Comparator)")) {
+      tsBadges.push(
+        `<span class="ts-mini-badge ts-badge-struct" title="Luyện Struct${p.struct_class_design ? `: ${escapeHtml(p.struct_class_design)}` : ""}">Struct</span>`
+      );
+    }
+    if (tsList.includes("Con trỏ & Node (Pointer)")) {
+      tsBadges.push(
+        `<span class="ts-mini-badge ts-badge-node" title="Luyện Con trỏ & Node*${p.struct_class_design ? `: ${escapeHtml(p.struct_class_design)}` : ""}">Node*</span>`
+      );
+    }
+    const tsMiniHtml = tsBadges.join("");
 
     tr.innerHTML = `
       <td class="col-status">
@@ -879,7 +1011,7 @@
       <td class="col-title">
         <div class="cell-title-line">
           <span class="cell-title-main">${escapeHtml(p.title)}</span>
-          <span class="cell-title-flags">${starHtml}${errorHtml}${hiddenHtml}${dupHtml}</span>
+          <span class="cell-title-flags">${starHtml}${tsMiniHtml}${errorHtml}${hiddenHtml}${dupHtml}</span>
         </div>
         ${errorNoteHtml}
       </td>
@@ -1187,6 +1319,35 @@
     dom.detailMemoryLimit.textContent = d.memory_limit != null ? String(d.memory_limit) : "-";
     dom.detailAcStats.textContent = `${d.ac_rate}% (${d.accepted_number}/${d.total_submission})`;
 
+    if (dom.detailTechStack) {
+      dom.detailTechStack.innerHTML = "";
+      const tsList = d.tech_stacks || d.analysis?.tech_stacks || [];
+      if (tsList.length) {
+        dom.detailTechStack.classList.remove("hidden");
+        const lbl = document.createElement("span");
+        lbl.className = "detail-ts-label";
+        lbl.textContent = "Tech Stack:";
+        dom.detailTechStack.appendChild(lbl);
+        for (const ts of tsList) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const variant = techChipVariant(ts);
+          btn.className = `tech-chip tech-chip-sm${variant ? ` ${variant}` : ""}`;
+          btn.textContent = ts;
+          btn.title = `Lọc danh sách theo Tech Stack "${ts}"`;
+          btn.addEventListener("click", () => {
+            state.filters.tech_stack = ts;
+            syncTechChipsActive();
+            setPage("catalog");
+            loadProblems();
+          });
+          dom.detailTechStack.appendChild(btn);
+        }
+      } else {
+        dom.detailTechStack.classList.add("hidden");
+      }
+    }
+
     dom.detailTags.innerHTML = "";
     for (const tag of d.tags || []) {
       const btn = document.createElement("button");
@@ -1347,6 +1508,22 @@
       return;
     }
 
+    const design = (a.struct_class_design || d.struct_class_design || "").trim();
+    const practiceNote = (a.practice_note || d.practice_note || "").trim();
+    const designHtml = design
+      ? `
+      <div class="struct-design-box">
+        <div class="struct-design-head">
+          <span>Gợi ý khung Struct / Class (C++)</span>
+          <button type="button" class="copy-mini-btn" id="btn-copy-struct-design">Copy</button>
+        </div>
+        <pre class="struct-design-code">${escapeHtml(design)}</pre>
+      </div>`
+      : "";
+    const practiceHtml = practiceNote
+      ? `<div class="practice-note-box"><strong>Kỹ năng nền tảng cần rèn:</strong> ${escapeHtml(practiceNote)}</div>`
+      : "";
+
     dom.spoilerSubtitle.textContent = "Mặc định ẩn để bạn tự suy nghĩ trước — nhấn để mở";
     dom.spoilerBody.innerHTML = `
       <div class="sol-meta-row">
@@ -1363,6 +1540,8 @@
           <div class="sol-meta-val mono">${escapeHtml(a.complexity || "—")}</div>
         </div>
       </div>
+      ${practiceHtml}
+      ${designHtml}
       <div class="sol-section-label">Hướng solve cơ bản</div>
       <div class="sol-text" id="spoiler-sol-text">${escapeHtml(a.basic_solution || "Chưa có hướng dẫn.")}</div>
       ${
@@ -1371,6 +1550,9 @@
           : ""
       }
     `;
+    $("btn-copy-struct-design")?.addEventListener("click", () => {
+      copyToClipboard(design, "Đã copy khung Struct / Class");
+    });
     renderMathIn(dom.spoilerBody);
   }
 
@@ -1682,6 +1864,7 @@
       topic: "",
       pattern: "",
       tag: "",
+      tech_stack: "",
       status: "",
       bookmarked: null,
       hide_duplicates: false,
@@ -1699,6 +1882,7 @@
       b.classList.toggle("active", b.dataset.level === "");
     });
     syncTopicChipsActive();
+    syncTechChipsActive();
     updatePatternOptionsByTopic();
     loadProblems();
   }
